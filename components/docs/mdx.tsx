@@ -1,0 +1,267 @@
+import Link from "next/link"
+import Image, { type ImageProps } from "next/image"
+import { MDXRemote, type MDXRemoteProps } from "next-mdx-remote/rsc"
+import React, { type ComponentPropsWithoutRef, type ReactNode } from "react"
+import { Route } from "next"
+import remarkGfm from "remark-gfm"
+import { MDXCodeBlock } from "@/components/docs/mdx-code-block"
+import { DocTopics } from "@/components/docs/doc-topics"
+import { cn } from "cn"
+import { getIconForLanguageExtension } from "./icons"
+import { Note } from "./note"
+
+type TableData = {
+  headers: string[]
+  rows: ReactNode[][]
+}
+
+function Table({ data }: { data: TableData }) {
+  const headers = data.headers.map((header, index) => (
+    <th key={index}>{header}</th>
+  ))
+  const rows = data.rows.map((row, index) => (
+    <tr key={index}>
+      {row.map((cell, cellIndex) => (
+        <td key={cellIndex}>{cell}</td>
+      ))}
+    </tr>
+  ))
+
+  return (
+    <table>
+      <thead>
+        <tr className="text-foreground">{headers}</tr>
+      </thead>
+      <tbody>{rows}</tbody>
+    </table>
+  )
+}
+
+type AnchorProps = ComponentPropsWithoutRef<"a">
+
+type CodeElementProps = {
+  className?: string
+  children?: ReactNode
+  "data-meta"?: string
+}
+
+type MarkdownNode = {
+  type: string
+  meta?: string | null
+  data?: {
+    hProperties?: Record<string, unknown>
+  }
+  children?: MarkdownNode[]
+}
+
+function remarkCodeMeta() {
+  return (tree: MarkdownNode) => {
+    const visit = (node: MarkdownNode) => {
+      if (node.type === "code" && node.meta) {
+        node.data = {
+          ...node.data,
+          hProperties: {
+            ...node.data?.hProperties,
+            "data-meta": node.meta,
+          },
+        }
+      }
+
+      node.children?.forEach(visit)
+    }
+
+    visit(tree)
+  }
+}
+
+function parseCodeMeta(meta: string) {
+  const titleMatch = /(?:^|\s)title=(?:"([^"]*)"|'([^']*)'|([^\s]+))/.exec(meta)
+
+  return {
+    title: titleMatch?.[1] ?? titleMatch?.[2] ?? titleMatch?.[3],
+    showLineNumbers: /(?:^|\s)showLineNumbers(?:\s|$)/.test(meta),
+  }
+}
+
+type CodeCaptionProps = ComponentPropsWithoutRef<"figcaption"> & {
+  "data-language"?: string
+}
+
+function CodeCaption(props: CodeCaptionProps) {
+  const iconExtension = props["data-language"]
+    ? getIconForLanguageExtension({ extension: props["data-language"] })
+    : null
+
+  return (
+    <figcaption
+      className={cn(
+        "font-code not-typeset flex animate-fade-in-blur items-center gap-2 rounded-t-lg border-b px-4 py-2 text-base text-muted-foreground"
+      )}
+      {...props}
+    >
+      {iconExtension}
+      {props.children}
+    </figcaption>
+  )
+}
+
+function MarkdownCodeBlock({ children }: ComponentPropsWithoutRef<"pre">) {
+  if (!React.isValidElement<CodeElementProps>(children)) {
+    return <pre>{children}</pre>
+  }
+
+  const { className, children: code, "data-meta": meta = "" } = children.props
+  if (typeof code !== "string") {
+    return <pre>{children}</pre>
+  }
+
+  const language = /\blanguage-([^\s]+)/.exec(className ?? "")?.[1] ?? "text"
+  const { title, showLineNumbers } = parseCodeMeta(meta)
+  const icon = title
+    ? getIconForLanguageExtension({
+        extension: title.split(".").pop() ?? language,
+        name: title,
+        className: "size-3.5",
+      })
+    : null
+
+  return (
+    <MDXCodeBlock
+      code={code}
+      icon={icon}
+      language={language}
+      showLineNumbers={showLineNumbers}
+      title={title}
+    />
+  )
+}
+
+function CustomLink(props: AnchorProps) {
+  const href = props.href
+
+  if (!href) {
+    return <a {...props} />
+  }
+
+  if (href.startsWith("/")) {
+    // Next's Link requires href: string, which we've narrowed above
+    return (
+      <Link {...props} href={href as Route}>
+        {props.children}
+      </Link>
+    )
+  }
+
+  if (href.startsWith("#")) {
+    return <a {...props} />
+  }
+
+  return <a target="_blank" rel="noopener noreferrer" {...props} />
+}
+
+function RoundedImage(props: ImageProps) {
+  return <Image {...props} alt={props.alt} className="rounded-lg" />
+}
+
+function slugify(str: ReactNode): string {
+  return String(str ?? "")
+    .toString()
+    .toLowerCase()
+    .trim() // Remove whitespace from both ends of a string
+    .replace(/\s+/g, "-") // Replace spaces with -
+    .replace(/&/g, "-and-") // Replace & with 'and'
+    .replace(/[^\w\-]+/g, "") // Remove all non-word characters except for -
+    .replace(/\-\-+/g, "-") // Replace multiple - with single -
+}
+
+type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6
+
+function createHeading(level: HeadingLevel) {
+  const Heading = ({ children }: { children?: ReactNode }) => {
+    const slug = slugify(children)
+    return React.createElement(
+      `h${level}`,
+      { id: slug },
+      [
+        React.createElement("a", {
+          href: `#${slug}`,
+          key: `link-${slug}`,
+          className: "anchor",
+        }),
+      ],
+      children
+    )
+  }
+
+  Heading.displayName = `Heading${level}`
+
+  return Heading
+}
+
+function Code({ className, children }: CodeElementProps) {
+  return (
+    <code
+      className={cn(
+        "font-code not-typeset rounded bg-muted px-1 py-1 text-sm text-foreground ring ring-neutral-500/40 trim-both",
+        className
+      )}
+    >
+      {children}
+    </code>
+  )
+}
+
+function Blockquote({
+  children,
+  ...props
+}: ComponentPropsWithoutRef<"blockquote">) {
+  const childNodes = React.Children.toArray(children)
+  const onlyChild = childNodes[0]
+  const content =
+    childNodes.length === 1 &&
+    React.isValidElement<{ children?: ReactNode }>(onlyChild) &&
+    onlyChild.type === "p"
+      ? onlyChild.props.children
+      : children
+
+  return <blockquote {...props}>{content}</blockquote>
+}
+
+const components = {
+  h1: createHeading(1),
+  h2: createHeading(2),
+  h3: createHeading(3),
+  h4: createHeading(4),
+  h5: createHeading(5),
+  h6: createHeading(6),
+  blockquote: Blockquote,
+  pre: MarkdownCodeBlock,
+  Image: RoundedImage,
+  a: CustomLink,
+  code: Code,
+  Table,
+  Note,
+  Code,
+  DocTopics,
+  figcaption: CodeCaption,
+}
+
+export function CustomMDX(props: MDXRemoteProps) {
+  return (
+    <MDXRemote
+      {...props}
+      options={{
+        ...props.options,
+        mdxOptions: {
+          ...props.options?.mdxOptions,
+          remarkPlugins: [
+            ...(props.options?.mdxOptions?.remarkPlugins ?? []),
+            remarkGfm,
+            remarkCodeMeta,
+          ],
+        },
+      }}
+      components={{ ...components, ...(props.components || {}) }}
+    />
+  )
+}

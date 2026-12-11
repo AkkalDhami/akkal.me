@@ -1,15 +1,13 @@
-import { Section } from "@/components/ui/section"
-import { SubHeading } from "@/components/ui/sub-heading"
+import { PageSection } from "@/components/shared/page-section"
 
 export function HeroSection() {
   return (
-    <Section>
-      <div className="space-y-5">
-        <SubHeading>
-          I design scalable web systems focused on performance, maintainability,
-          and real-world impact.
-        </SubHeading>
-      </div>
-    </Section>
+    <PageSection
+      id="hero-section"
+      title="Full Stack Developer"
+      description="I design scalable web systems focused on performance, maintainability, and real-world impact."
+    >
+      <div className="space-y-5"></div>
+    </PageSection>
   )
 }
