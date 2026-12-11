@@ -1,11 +1,19 @@
 import { Geist_Mono, Inter } from "next/font/google"
+import { GeistSerif } from "geist/font/serif/variable"
 
-import "./globals.css"
+import "./styles/globals.css"
+
+import { Analytics } from "@vercel/analytics/next"
 import { ThemeProvider } from "@/components/providers/theme-provider"
 import { cn } from "@/lib/utils"
-import { siteConfig } from "@/lib/site"
-import { PORTFOLIO_URL, X_USERNAME } from "@/lib/constants"
-import { Metadata, Viewport } from "next"
+import {
+  APP_NAME,
+  createMetadata,
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  SITE_JSON_LD,
+} from "@/lib/site"
+import type { Metadata, Viewport } from "next"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
 
@@ -24,42 +32,15 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
+  ...createMetadata({
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    path: "/",
+    imageLabel: "Full-stack developer",
+  }),
   title: {
-    default: siteConfig.name,
-    template: `%s | ${siteConfig.name}`,
-  },
-  description: siteConfig.description,
-  keywords: siteConfig.keywords,
-  authors: [
-    {
-      name: siteConfig.author,
-      url: siteConfig.url,
-    },
-  ],
-  creator: siteConfig.author,
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: siteConfig.url,
-    title: siteConfig.name,
-    description: siteConfig.description,
-    siteName: siteConfig.name,
-    images: [
-      {
-        url: `/images/og.png`,
-        width: 1200,
-        height: 630,
-        alt: siteConfig.name,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.name,
-    description: siteConfig.description,
-    images: [`${PORTFOLIO_URL}/images/og.png`],
-    creator: `@${X_USERNAME}`,
+    default: DEFAULT_TITLE,
+    template: `%s | ${APP_NAME}`,
   },
   icons: {
     icon: [
@@ -86,17 +67,6 @@ export const metadata: Metadata = {
       sizes: "180x180",
     },
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
 }
 
 export default function RootLayout({
@@ -112,10 +82,18 @@ export default function RootLayout({
         "antialiased",
         fontMono.variable,
         "font-sans",
-        inter.variable
+        inter.variable,
+        GeistSerif.variable
       )}
     >
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(SITE_JSON_LD).replace(/</g, "\\u003c"),
+          }}
+        />
+        <Analytics />
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
