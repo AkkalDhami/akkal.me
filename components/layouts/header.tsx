@@ -3,7 +3,7 @@ import { Profile } from "@/components/shared/profile"
 
 export function Header() {
   return (
-    <header className="space-y-5 max-w-2xl mx-auto">
+    <header className="mx-auto max-w-2xl space-y-4">
       <Profile />
       <Heading as="h1">Akkal Dhami</Heading>
     </header>
