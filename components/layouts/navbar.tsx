@@ -13,9 +13,9 @@ interface MenuItem {
 }
 
 export const menuItems: MenuItem[] = [
+  { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
-  { label: "Dev Setup", href: "/dev-setup" },
-  { label: "Playbook", href: "/playbook" },
+  { label: "Writing", href: "/writing" },
   { label: "Templates", href: "/templates" },
 ]
 
@@ -23,7 +23,7 @@ export function Navbar() {
   const pathname = usePathname()
 
   return (
-    <nav className="item-center flexr-wrap mx-auto mt-4 flex max-w-2xl justify-between gap-3">
+    <nav className="sticky top-0 left-0 z-40 mx-auto mt-4 flex w-full max-w-2xl flex-wrap items-center justify-between gap-3 bg-background py-2">
       <div className="flex items-center gap-4">
         {menuItems.map((item) => {
           const isActive = isActiveLink(pathname, item.href)
