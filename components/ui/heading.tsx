@@ -20,9 +20,9 @@ export function Heading({
     <Tag
       {...props}
       className={cn(
-        "font-heading font-medium trim-both",
-        as === "h1" && "text-2xl",
-        as === "h2" && "text-xl",
+        "font-heading font-medium tracking-wide trim-both",
+        as === "h1" && "text-xl sm:text-2xl",
+        as === "h2" && "text-lg sm:text-xl",
         className
       )}
     >
