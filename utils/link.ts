@@ -1,39 +1,39 @@
 export function isActiveLink(pathname: string, href: string) {
-  if (href === "/") return pathname === "/";
+  if (href === "/") return pathname === "/"
 
   if (pathname.startsWith("/docs")) {
-    return false;
+    return false
   }
 
-  const escaped = href.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const regex = new RegExp(`^${escaped}(/|$)`);
+  const escaped = href.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+  const regex = new RegExp(`^${escaped}(/|$)`)
 
-  return regex.test(pathname);
+  return regex.test(pathname)
 }
 
 export function withUTM(href: string) {
   try {
     if (typeof window === "undefined") {
-      const url = new URL(href);
+      const url = new URL(href)
 
       if (!url.searchParams.has("utm_source")) {
-        url.searchParams.set("utm_source", "akkal.com.np");
+        url.searchParams.set("utm_source", "akkal.me")
       }
 
-      return url.toString();
+      return url.toString()
     }
 
-    const url = new URL(href);
+    const url = new URL(href)
 
     if (
       url.hostname !== window.location.hostname &&
       !url.searchParams.has("utm_source")
     ) {
-      url.searchParams.set("utm_source", "akkal.com.np");
+      url.searchParams.set("utm_source", "akkal.me")
     }
 
-    return url.toString();
+    return url.toString()
   } catch {
-    return href;
+    return href
   }
 }
