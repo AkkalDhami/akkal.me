@@ -8,7 +8,10 @@ export function Container({
 }: React.ComponentProps<"section">) {
   return (
     <section
-      className={cn(`animate-fade-in-blur container mx-auto max-w-2xl`, className)}
+      className={cn(
+        `container mx-auto max-w-2xl animate-fade-in-blur`,
+        className
+      )}
       {...props}
     >
       {children}

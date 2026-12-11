@@ -1,7 +1,7 @@
 import { cn } from "cn"
 
 type SubHeadingProps = {
-  as?: "p" | "h3" | "h4"
+  as?: "p" | "h3" | "h4" | "h5"
 } & React.HTMLAttributes<HTMLElement>
 
 export function SubHeading({
@@ -13,9 +13,10 @@ export function SubHeading({
   return (
     <Tag
       className={cn(
-        "max-w-2xl font-sans text-base font-normal text-muted-foreground trim-both",
-        Tag === "h3" && "text-lg font-medium text-foreground",
-        Tag === "h4" && "text-base font-medium text-foreground",
+        "max-w-2xl font-sans text-sm font-normal text-muted-foreground trim-both sm:text-base",
+        Tag === "h3" && "text-base font-medium text-foreground sm:text-lg",
+        Tag === "h4" && "text-sm font-medium text-foreground sm:text-base",
+        Tag === "h5" && "text-xs font-normal text-muted-foreground sm:text-sm",
         className
       )}
       {...props}
