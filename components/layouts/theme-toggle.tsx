@@ -32,7 +32,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       variant="ghost"
       size={"icon-sm"}
       className={cn(
-        "relative hover:bg-transparent dark:hover:bg-transparent",
+        "relative text-muted-foreground hover:bg-transparent hover:text-foreground dark:hover:bg-transparent",
         className
       )}
       aria-label="Toggle theme"
@@ -46,14 +46,14 @@ export function ThemeToggle({ className }: { className?: string }) {
             size={20}
             strokeWidth="2px"
             weight="duotone"
-            className="size-4 text-foreground"
+            className="size-4"
           />
         ) : (
           <MoonIcon
             size={20}
             strokeWidth="2px"
             weight="duotone"
-            className="size-4 text-foreground"
+            className="size-4"
           />
         )}
       </div>

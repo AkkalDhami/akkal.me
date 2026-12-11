@@ -1,11 +1,11 @@
 import { Heading } from "@/components/ui/heading"
-import { Profile } from "../shared/profile"
+import { Profile } from "@/components/shared/profile"
 
 export function Header() {
   return (
-    <div className="space-y-5">
+    <header className="space-y-5 max-w-2xl mx-auto">
       <Profile />
       <Heading as="h1">Akkal Dhami</Heading>
-    </div>
+    </header>
   )
 }
