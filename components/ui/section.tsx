@@ -8,7 +8,7 @@ export function Section({
 }: React.ComponentProps<"section">) {
   return (
     <section
-      className={cn(`space-y-6 px-4 py-8 sm:py-12`, className)}
+      className={cn(`space-y-6 py-8 sm:py-12`, className)}
       {...props}
     >
       {children}
