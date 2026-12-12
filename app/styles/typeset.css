@@ -9,8 +9,8 @@
     --typeset-font-heading: var(--font-heading);
     --typeset-font-mono: var(--font-mono);
     --typeset-size: 0.9375em;
-    --typeset-leading: 1.6;
-    --typeset-flow: 1em;
+    --typeset-leading: 1.75;
+    --typeset-flow: 1.25em;
   }
 }
 
@@ -394,7 +394,6 @@
       font-variant-numeric: tabular-nums;
       border-collapse: separate;
       border-spacing: 0;
-      border-block-end: 1px solid var(--typeset-rule);
       margin-block-start: var(--typeset-flow);
       margin-block-end: 0;
       color: var(--typeset-muted);
