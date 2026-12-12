@@ -25,7 +25,9 @@ const SOCIAL_LINKS = [
 
 export function Footer({ className }: { className?: string }) {
   return (
-    <footer className={cn("mx-auto w-full max-w-2xl space-y-3", className)}>
+    <footer
+      className={cn("mx-auto mt-4 w-full max-w-2xl space-y-3", className)}
+    >
       <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-3">
           <div className="flex items-center gap-2">

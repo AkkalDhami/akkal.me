@@ -78,6 +78,7 @@ interface CreateMetadataOptions {
   path?: string
   image?: string | null
   imageAlt?: string
+  imageDimensions?: { width: number; height: number }
   imageLabel?: string
   keywords?: string[]
   authors?: string[]
@@ -94,6 +95,7 @@ export function createMetadata({
   path = "",
   image,
   imageAlt,
+  imageDimensions,
   imageLabel,
   keywords: pageKeywords,
   authors,
@@ -118,8 +120,8 @@ export function createMetadata({
     ? [
         {
           url: imageUrl,
-          width: 1200,
-          height: 630,
+          width: imageDimensions?.width ?? 1200,
+          height: imageDimensions?.height ?? 630,
           alt: imageAlt ?? `${title} — ${APP_NAME}`,
         },
       ]
