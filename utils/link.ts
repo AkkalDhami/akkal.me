@@ -1,8 +1,8 @@
 export function isActiveLink(pathname: string, href: string) {
   if (href === "/") return pathname === "/"
 
-  if (pathname.startsWith("/docs")) {
-    return false
+  if (pathname === "/docs" || pathname.startsWith("/docs/")) {
+    return href === "/playbook"
   }
 
   const escaped = href.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")

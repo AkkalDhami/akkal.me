@@ -90,7 +90,7 @@ export function Writings() {
   }, new Map<DocSectionType, ReturnType<typeof getDocs>>())
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {Array.from(docsBySection, ([section, docs]) => {
         const sectionIndex = docs.find(
           (doc) => doc.isIndex && doc.slug === section
