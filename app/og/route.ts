@@ -7,6 +7,12 @@ import { getWebsiteHostname } from "@/lib/site"
 
 export const runtime = "nodejs"
 
+type OgImageParams = {
+  title: string | null
+  description: string | null
+  label: string | null
+}
+
 const avatarSrc = `data:image/png;base64,${await readFile(
   path.join(process.cwd(), "public", "images", "profile.png"),
   "base64"
@@ -14,17 +20,22 @@ const avatarSrc = `data:image/png;base64,${await readFile(
 
 export function GET(request: Request) {
   const searchParams = new URL(request.url).searchParams
+  const imageParams = getOgImageParams(searchParams)
+  if (!imageParams) {
+    return new Response("Invalid OG image data", { status: 400 })
+  }
+
   const title = getText(
-    searchParams.get("title"),
+    imageParams.title,
     "Akkal Dhami | Full-Stack Developer",
     100
   )
   const description = getText(
-    searchParams.get("description"),
+    imageParams.description,
     "Akkal Dhami is a full-stack developer in Kathmandu, Nepal.",
     240
   )
-  const label = getText(searchParams.get("label"), "Full-stack developer", 60)
+  const label = getText(imageParams.label, "Full-stack developer", 60)
   const titleSize = title.length > 54 ? 52 : title.length > 32 ? 60 : 68
 
   return new ImageResponse(
@@ -36,7 +47,9 @@ export function GET(request: Request) {
           height: "100%",
           display: "flex",
           padding: 24,
-          backgroundColor: "#09090b",
+          // backgroundColor: "#09090b",
+          backgroundImage:
+            "linear-gradient(to bottom, #000000, #111113, #121212, #09090b, #000000)",
           color: "#fafafa",
           fontFamily: "Arial, sans-serif",
         },
@@ -53,7 +66,8 @@ export function GET(request: Request) {
             padding: "48px 56px",
             border: "1px solid #27272a",
             borderRadius: 28,
-            backgroundColor: "#111113",
+            backgroundImage:
+              "linear-gradient(to bottom, #111113, #09090b, #27272a, #121212, #09090b)",
           },
         },
         createElement(
@@ -69,8 +83,8 @@ export function GET(request: Request) {
             src: avatarSrc,
             alt: NAME,
             style: {
-              width: 56,
-              height: 56,
+              width: 80,
+              height: 80,
               borderRadius: "50%",
               objectFit: "cover",
             },
@@ -80,7 +94,7 @@ export function GET(request: Request) {
             { style: { display: "flex", flexDirection: "column", gap: 4 } },
             createElement(
               "div",
-              { style: { fontSize: 20, fontWeight: 700 } },
+              { style: { fontSize: 26, fontWeight: 700 } },
               NAME
             ),
             createElement(
@@ -88,7 +102,7 @@ export function GET(request: Request) {
               {
                 style: {
                   color: "#bdbdbe",
-                  fontSize: 14,
+                  fontSize: 20,
                   letterSpacing: "1.5px",
                 },
               },
@@ -152,7 +166,7 @@ export function GET(request: Request) {
               {
                 style: {
                   color: "#71717a",
-                  fontSize: 13,
+                  fontSize: 16,
                   letterSpacing: "2px",
                 },
               },
@@ -160,13 +174,13 @@ export function GET(request: Request) {
             ),
             createElement(
               "div",
-              { style: { fontSize: 21, fontWeight: 600 } },
+              { style: { fontSize: 22, fontWeight: 600 } },
               NAME
             )
           ),
           createElement(
             "div",
-            { style: { color: "#71717a", fontSize: 16 } },
+            { style: { color: "#71717a", fontSize: 18 } },
             getWebsiteHostname(PORTFOLIO_URL)
           )
         )
@@ -174,6 +188,43 @@ export function GET(request: Request) {
     ),
     { width: 1200, height: 630 }
   )
+}
+
+function getOgImageParams(searchParams: URLSearchParams): OgImageParams | null {
+  const data = searchParams.get("data")
+  if (data === null) {
+    return {
+      title: searchParams.get("title"),
+      description: searchParams.get("description"),
+      label: searchParams.get("label"),
+    }
+  }
+
+  let parsedData: unknown
+  try {
+    parsedData = JSON.parse(data)
+  } catch {
+    return null
+  }
+
+  if (
+    typeof parsedData !== "object" ||
+    parsedData === null ||
+    Array.isArray(parsedData)
+  ) {
+    return null
+  }
+
+  const { title, description, label } = parsedData as Record<string, unknown>
+  if (
+    typeof title !== "string" ||
+    typeof description !== "string" ||
+    typeof label !== "string"
+  ) {
+    return null
+  }
+
+  return { title, description, label }
 }
 
 function getText(value: string | null, fallback: string, limit: number) {
