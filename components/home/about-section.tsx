@@ -9,9 +9,12 @@ import {
   EMAIL,
   GITHUB_URL,
   LINKEDIN_URL,
+  LOCATION,
+  NAME,
   X_URL,
 } from "@/lib/constants"
 import { Route } from "next"
+import { PageSection } from "@/components/shared/page-section"
 
 type InlineLinkProps = {
   href: string
@@ -27,7 +30,7 @@ function InlineLink({ href, children, className }: InlineLinkProps) {
       href={href as Route}
       {...(!isMail && { target: "_blank", rel: "noopener noreferrer" })}
       className={cn(
-        "font-medium text-foreground underline decoration-foreground underline-offset-4",
+        "font-medium text-foreground underline decoration-foreground decoration-solid underline-offset-4 hover:decoration-dashed",
         "transition-colors hover:decoration-foreground",
         "rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none",
         className
@@ -51,10 +54,11 @@ function Strong({
 
 export function AboutSection({ className }: { className?: string }) {
   return (
-    <div
-      id="about"
-      aria-labelledby="about-heading"
-      className={cn("w-full", className)}
+    <PageSection
+      id="hero-section"
+      title={`Hi, I’m ${NAME}`}
+      description={`Full-stack Developer and second-year BSc.CSIT student based in ${LOCATION}.`}
+      className={cn(className)}
     >
       <div className="space-y-5 text-base leading-7 text-muted-foreground">
         <p>
@@ -100,6 +104,6 @@ export function AboutSection({ className }: { className?: string }) {
           email me at <InlineLink href={`mailto:${EMAIL}`}>{EMAIL}</InlineLink>.
         </p>
       </div>
-    </div>
+    </PageSection>
   )
 }
