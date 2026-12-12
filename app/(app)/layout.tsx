@@ -7,7 +7,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     <>
       {/* <Navbar /> */}
 
-      <div className="relative max-w-svw animate-fade-in-blur overflow-x-clip px-4 py-10">
+      <div className="relative max-w-svw animate-fade-in-blur overflow-x-clip px-4 py-10 pb-20">
         <Header />
         <Navbar />
         <main id="main-content">{children}</main>

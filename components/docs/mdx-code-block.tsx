@@ -33,7 +33,7 @@ export function MDXCodeBlock({
       {title && (
         <figcaption className="font-code not-typeset flex items-center gap-2 border-b border-neutral-500/10 px-3 py-1.5 text-sm text-muted-foreground">
           {icon}
-          <span className="min-w-0 truncate">{title}</span>
+          <span className="min-w-0 truncate font-mono">{title}</span>
           <CodeBlockActions className="my-0 me-0">
             <CodeBlockCopyButton value={code} />
           </CodeBlockActions>
@@ -46,7 +46,7 @@ export function MDXCodeBlock({
           </CodeBlockActions>
         )}
         <CodeBlockContent
-          className={cn("max-h-100 scroll-fade px-3 py-3", !title && "pt-2")}
+          className={cn("max-h-100 scroll-fade p-4", !title && "pt-2")}
           lineNumbers={showLineNumbers}
         >
           {lines.map((line, index) => (

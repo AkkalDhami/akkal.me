@@ -5,7 +5,9 @@ export function Header() {
   return (
     <header className="mx-auto max-w-2xl space-y-4">
       <Profile />
-      <Heading as="h1">Akkal Dhami</Heading>
+      <Heading as="h1" className="font-serif">
+        Akkal Dhami
+      </Heading>
     </header>
   )
 }
