@@ -20,7 +20,7 @@ function ResponsiveTable({
   ...props
 }: ComponentPropsWithoutRef<"table">) {
   return (
-    <div className="typeset-scroll scroll-fade-x scrollbar-thin">
+    <div className="typeset-scroll scroll-fade-x scrollbar-thin px-0.5">
       <table {...props}>{children}</table>
     </div>
   )
@@ -210,7 +210,10 @@ function createHeading(level: HeadingLevel) {
       { id: slug },
       React.createElement(
         "a",
-        { href: `#${slug}`, className: "no-underline hover:underline" },
+        {
+          href: `#${slug}`,
+          className: "no-underline hover:underline hover:underline-offset-4",
+        },
         children
       )
     )
