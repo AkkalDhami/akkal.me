@@ -169,7 +169,7 @@ export function DocsFolderAccordion({
   }, [open])
 
   return (
-    <div className={cn("space-y-5 ps-3 sm:ps-5", className)}>
+    <div className={cn("space-y-5 ps-0 sm:ps-2", className)}>
       <div className="group flex items-start gap-3">
         {href ? (
           <div className="flex w-full min-w-0 flex-1 flex-col gap-1">
@@ -220,7 +220,7 @@ export function DocsFolderAccordion({
                 animate={{ opacity: 1, height: "auto", y: 0 }}
                 exit={{ opacity: 0, height: 0, y: 8 }}
                 transition={{ duration: 0.25, ease: "easeInOut" }}
-                className="space-y-3 overflow-hidden ps-3 sm:ps-5"
+                className="space-y-3 overflow-hidden ps-0 sm:ps-0"
               >
                 {children}
               </motion.div>

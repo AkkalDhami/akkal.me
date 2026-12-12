@@ -105,7 +105,7 @@ export default async function DocsPage({ params }: DocsPageProps) {
       />
       <div className="space-y-6">
         <DocBreadcrumbs doc={doc} />
-        <div className="space-y-5">
+        <div className="space-y-4">
           <Heading className="tracking-tighter">{doc.metadata.title}</Heading>
           <SubHeading>{doc.metadata.description}</SubHeading>
           {doc.metadata.publishedAt && (
