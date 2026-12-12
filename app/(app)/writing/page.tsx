@@ -2,6 +2,7 @@ import { Container } from "@/components/ui/container"
 import { PageSection } from "@/components/shared/page-section"
 import { Writings } from "@/components/shared/writing"
 import { createMetadata } from "@/lib/site"
+import { redirect } from "next/navigation"
 
 export const metadata = createMetadata({
   title: "Writing",
@@ -13,6 +14,8 @@ export const metadata = createMetadata({
 })
 
 export default function WritingPage() {
+  return redirect("/docs/writing")
+
   return (
     <Container>
       <PageSection
