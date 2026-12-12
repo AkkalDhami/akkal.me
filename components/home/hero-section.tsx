@@ -1,13 +1,15 @@
 import { PageSection } from "@/components/shared/page-section"
+import { AboutSection } from "./about-section"
+import { LOCATION, NAME } from "@/lib/constants"
 
 export function HeroSection() {
   return (
     <PageSection
       id="hero-section"
-      title="Full Stack Developer"
-      description="I design scalable web systems focused on performance, maintainability, and real-world impact."
+      title={`Hi, I’m ${NAME}`}
+      description={`Full-stack Developer and second-year BSc.CSIT student based in ${LOCATION}.`}
     >
-      <div className="space-y-5"></div>
+      <AboutSection />
     </PageSection>
   )
 }

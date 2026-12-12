@@ -7,10 +7,8 @@ import {
   ArticleIcon,
   BlueprintIcon,
   BookOpenTextIcon,
-  DatabaseIcon,
   DesktopIcon,
   NetworkIcon,
-  TreeStructureIcon,
 } from "@phosphor-icons/react"
 import { AnimatePresence, motion } from "motion/react"
 import {
@@ -19,6 +17,7 @@ import {
 } from "@/components/ui/chevrons-up-down-icon"
 import type { DocSectionType } from "@/lib/docs"
 import { SubHeading } from "@/components/ui/sub-heading"
+import { cn } from "cn"
 
 export function DocsSectionAccordion({
   children,
@@ -41,12 +40,8 @@ export function DocsSectionAccordion({
   const sectionIcon =
     section === "networking" ? (
       <NetworkIcon />
-    ) : section === "dsa" ? (
-      <TreeStructureIcon />
     ) : section === "writing" ? (
       <ArticleIcon />
-    ) : section === "sql" ? (
-      <DatabaseIcon />
     ) : section === "os" ? (
       <DesktopIcon />
     ) : section === "system-design" ? (
@@ -64,7 +59,7 @@ export function DocsSectionAccordion({
   }, [open])
 
   return (
-    <section aria-labelledby={`docs-${section}`} className="space-y-4">
+    <section aria-labelledby={`docs-${section}`} className="space-y-2">
       <div className="group flex w-full items-start gap-3">
         {href ? (
           <Link
@@ -152,9 +147,11 @@ export function DocsFolderAccordion({
   expandable,
   href,
   label,
+  className,
 }: {
   children?: ReactNode
   description?: string
+  className?: string
   expandable: boolean
   href?: Route
   label: string
@@ -172,7 +169,7 @@ export function DocsFolderAccordion({
   }, [open])
 
   return (
-    <div className="space-y-3 ps-3 sm:ps-5">
+    <div className={cn("space-y-5 ps-3 sm:ps-5", className)}>
       <div className="group flex items-start gap-3">
         {href ? (
           <div className="flex w-full min-w-0 flex-1 flex-col gap-1">
@@ -223,7 +220,7 @@ export function DocsFolderAccordion({
                 animate={{ opacity: 1, height: "auto", y: 0 }}
                 exit={{ opacity: 0, height: 0, y: 8 }}
                 transition={{ duration: 0.25, ease: "easeInOut" }}
-                className="space-y-3 overflow-hidden"
+                className="space-y-3 overflow-hidden ps-3 sm:ps-5"
               >
                 {children}
               </motion.div>

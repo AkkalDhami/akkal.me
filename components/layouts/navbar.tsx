@@ -15,7 +15,7 @@ interface MenuItem {
 export const menuItems: MenuItem[] = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
-  { label: "Writing", href: "/writing" },
+  { label: "Playbook", href: "/playbook" },
   { label: "Templates", href: "/templates" },
 ]
 

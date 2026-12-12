@@ -36,8 +36,8 @@ export function DocBreadcrumbs({ doc }: { doc: DocEntry }) {
 
   const items: BreadcrumbItem[] = [
     {
-      label: isWritingIndex ? "Home" : "Writing",
-      href: isWritingIndex ? "/" : "/writing",
+      label: isWritingIndex ? "Playbook" : "Playbook",
+      href: isWritingIndex ? "/playbook" : "/playbook",
     },
   ]
   const pathParts: string[] = []
