@@ -4,9 +4,7 @@ import type { DocEntry, DocSectionType } from "@/lib/docs"
 
 const sectionLabels: Record<DocSectionType, string> = {
   networking: "Networking",
-  dsa: "DSA",
   writing: "Writing",
-  sql: "SQL",
   os: "OS",
   "system-design": "System Design",
 }
