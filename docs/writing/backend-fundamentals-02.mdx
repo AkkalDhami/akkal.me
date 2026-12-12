@@ -16,28 +16,6 @@ publishedAt: 2026-08-15
 - PostgreSQL
 - Microsoft SQL Server
 
-```tsx showLineNumbers title="Chat.tsx"
-"use client"
-
-import { useChat } from "@ai-sdk/react"
-
-export default function Chat() {
-  const { messages, sendMessage, status } = useChat()
-
-  return (
-    <>
-      {messages.map((message) => (
-        <Message key={message.id} message={message} />
-      ))}
-      <ChatInput
-        onSubmit={(text) => sendMessage({ text })}
-        disabled={status !== "ready"}
-      />
-    </>
-  )
-}
-```
-
 #### Key Characteristics
 
 - Structured schema (schema-on-write)
