@@ -7,7 +7,7 @@ import { Profile } from "@/components/shared/profile"
 import { getWebsiteHostname } from "@/lib/site"
 import { menuItems } from "@/lib/menu-items"
 import type { Route } from "next"
-import { SocialLinks } from "../shared/social-links"
+import { SocialLinks } from "@/components/shared/social-links"
 
 export const QUICK_LINKS = [
   ...menuItems,
@@ -43,7 +43,7 @@ export function Footer({ className }: { className?: string }) {
                   href={"https://www.akkal.com.np"}
                   rel="noopener noreferrer"
                   target="_blank"
-                  className="font-normal hover:text-foreground"
+                  className="font-normal hover:text-foreground hover:underline"
                 >
                   {getWebsiteHostname("https://www.akkal.com.np")}
                 </Link>
@@ -59,7 +59,6 @@ export function Footer({ className }: { className?: string }) {
                 <li key={label}>
                   <Link
                     href={href as Route}
-
                     className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
                   >
                     {label}

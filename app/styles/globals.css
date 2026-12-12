@@ -158,16 +158,13 @@
   }
 }
 
-@utility animate-fade-in-blur {
+@utility animate-fade-in-blurr {
   animation: fadeInBlur 0.1s ease-out forwards;
   animation-delay: 0.1s;
   opacity: 0.4;
   filter: blur(3px);
 }
 
-html {
-  scroll-behavior: smooth;
-}
 
 h2,
 h3 {

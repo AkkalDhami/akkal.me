@@ -66,9 +66,10 @@ export function createOgImageUrl(
   label = siteConfig.tagline
 ) {
   const imageUrl = new URL("/og", SITE_URL)
-  imageUrl.searchParams.set("title", title)
-  imageUrl.searchParams.set("description", description)
-  imageUrl.searchParams.set("label", label)
+  imageUrl.searchParams.set(
+    "data",
+    JSON.stringify({ title, description, label })
+  )
   return imageUrl.toString()
 }
 

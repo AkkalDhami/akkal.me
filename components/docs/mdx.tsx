@@ -106,7 +106,7 @@ function CodeCaption(props: CodeCaptionProps) {
   return (
     <figcaption
       className={cn(
-        "font-code not-typeset flex animate-fade-in-blur items-center gap-2 rounded-t-lg border-b px-4 py-2 text-base text-muted-foreground"
+        "font-code not-typeset animate-fade-in-blur flex items-center gap-2 rounded-t-lg border-b px-4 py-2 text-base text-muted-foreground"
       )}
       {...props}
     >
@@ -174,9 +174,24 @@ function RoundedImage(props: ImageProps) {
   return <Image {...props} alt={props.alt} className="rounded-lg" />
 }
 
-function slugify(str: ReactNode): string {
-  return String(str ?? "")
-    .toString()
+function getTextContent(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") {
+    return String(node)
+  }
+
+  if (Array.isArray(node)) {
+    return node.map(getTextContent).join("")
+  }
+
+  if (React.isValidElement<{ children?: ReactNode }>(node)) {
+    return getTextContent(node.props.children)
+  }
+
+  return ""
+}
+
+function slugify(node: ReactNode): string {
+  return getTextContent(node)
     .toLowerCase()
     .trim() // Remove whitespace from both ends of a string
     .replace(/\s+/g, "-") // Replace spaces with -
@@ -193,14 +208,11 @@ function createHeading(level: HeadingLevel) {
     return React.createElement(
       `h${level}`,
       { id: slug },
-      [
-        React.createElement("a", {
-          href: `#${slug}`,
-          key: `link-${slug}`,
-          className: "anchor",
-        }),
-      ],
-      children
+      React.createElement(
+        "a",
+        { href: `#${slug}`, className: "no-underline hover:underline" },
+        children
+      )
     )
   }
 
