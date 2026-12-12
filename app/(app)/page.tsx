@@ -1,4 +1,4 @@
-import { HeroSection } from "@/components/home/hero-section"
+import { AboutSection } from "@/components/home/about-section"
 import { Container } from "@/components/ui/container"
 import {
   createMetadata,
@@ -25,7 +25,7 @@ export default function Page() {
         }}
       />
       <Container>
-        <HeroSection />
+        <AboutSection />
       </Container>
     </>
   )

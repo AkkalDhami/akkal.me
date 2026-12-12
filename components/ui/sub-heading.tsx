@@ -13,10 +13,10 @@ export function SubHeading({
   return (
     <Tag
       className={cn(
-        "max-w-2xl font-sans text-sm font-normal text-muted-foreground trim-both sm:text-base",
-        Tag === "h3" && "text-base font-medium text-foreground sm:text-lg",
-        Tag === "h4" && "text-sm font-medium text-foreground sm:text-base",
-        Tag === "h5" && "text-xs font-normal text-muted-foreground sm:text-sm",
+        "max-w-2xl font-sans text-base font-normal text-muted-foreground trim-both",
+        Tag === "h3" && "text-lg font-medium text-foreground",
+        Tag === "h4" && "text-base font-medium text-foreground",
+        Tag === "h5" && "text-sm font-normal text-muted-foreground",
         className
       )}
       {...props}
