@@ -28,7 +28,7 @@ export const QUICK_LINKS = [
 export function Footer({ className }: { className?: string }) {
   return (
     <footer
-      className={cn("mx-auto mt-4 w-full max-w-2xl space-y-3", className)}
+      className={cn("mx-auto mt-4 w-full max-w-2xl space-y-4", className)}
     >
       <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-3">
@@ -50,14 +50,10 @@ export function Footer({ className }: { className?: string }) {
               </SubHeading>
             </div>
           </div>
-          <p className="max-w-xs text-sm text-muted-foreground">
-            Building modern web experiences with a focus on performance,
-            scalability, and clean architecture.
-          </p>
         </div>
 
         <nav aria-label="Social links">
-          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm sm:max-w-xs sm:justify-end">
+          <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm sm:max-w-xs sm:justify-end">
             {QUICK_LINKS.map(({ label, href }) => {
               return (
                 <li key={label}>
