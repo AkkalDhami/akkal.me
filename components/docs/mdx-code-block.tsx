@@ -46,7 +46,7 @@ export function MDXCodeBlock({
           </CodeBlockActions>
         )}
         <CodeBlockContent
-          className={cn("max-h-100 scroll-fade p-4", !title && "pt-2")}
+          className={cn("max-h-120 scroll-fade p-4", !title && "pt-2")}
           lineNumbers={showLineNumbers}
         >
           {lines.map((line, index) => (
