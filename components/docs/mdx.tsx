@@ -15,6 +15,17 @@ type TableData = {
   rows: ReactNode[][]
 }
 
+function ResponsiveTable({
+  children,
+  ...props
+}: ComponentPropsWithoutRef<"table">) {
+  return (
+    <div className="typeset-scroll scroll-fade-x scrollbar-thin">
+      <table {...props}>{children}</table>
+    </div>
+  )
+}
+
 function Table({ data }: { data: TableData }) {
   const headers = data.headers.map((header, index) => (
     <th key={index}>{header}</th>
@@ -28,12 +39,12 @@ function Table({ data }: { data: TableData }) {
   ))
 
   return (
-    <table>
+    <ResponsiveTable>
       <thead>
         <tr className="text-foreground">{headers}</tr>
       </thead>
       <tbody>{rows}</tbody>
-    </table>
+    </ResponsiveTable>
   )
 }
 
@@ -235,6 +246,7 @@ const components = {
   h5: createHeading(5),
   h6: createHeading(6),
   blockquote: Blockquote,
+  table: ResponsiveTable,
   pre: MarkdownCodeBlock,
   Image: RoundedImage,
   a: CustomLink,

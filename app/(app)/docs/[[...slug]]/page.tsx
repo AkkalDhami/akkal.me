@@ -1,5 +1,9 @@
 import { CustomMDX } from "@/components/docs/mdx"
 import { DocBreadcrumbs } from "@/components/docs/doc-breadcrumbs"
+import {
+  DocNavigationBottom,
+  DocNavigationTop,
+} from "@/components/docs/doc-navigation"
 import { Heading } from "@/components/ui/heading"
 import { Section } from "@/components/ui/section"
 import { SubHeading } from "@/components/ui/sub-heading"
@@ -10,7 +14,7 @@ import {
   siteConfig,
   WEBSITE_ID,
 } from "@/lib/site"
-import { formatDate, getDocBySlug, getDocs } from "@/lib/docs"
+import { formatDate, getDocBySlug, getDocs, getDocsBySection } from "@/lib/docs"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
@@ -64,6 +68,20 @@ export default async function DocsPage({ params }: DocsPageProps) {
     notFound()
   }
 
+  const sectionDocs = getDocsBySection(doc.section)
+  const currentIndex = sectionDocs.findIndex(
+    (sectionDoc) => sectionDoc.slug === doc.slug
+  )
+  const previousDoc =
+    currentIndex > 0 ? sectionDocs[currentIndex - 1] : undefined
+  const nextDoc = currentIndex >= 0 ? sectionDocs[currentIndex + 1] : undefined
+  const previous = previousDoc
+    ? { slug: previousDoc.slug, title: previousDoc.metadata.title }
+    : undefined
+  const next = nextDoc
+    ? { slug: nextDoc.slug, title: nextDoc.metadata.title }
+    : undefined
+
   const url = getDocUrl(doc.slug)
   const ogImageUrl = createOgImageUrl(
     doc.metadata.title,
@@ -105,8 +123,11 @@ export default async function DocsPage({ params }: DocsPageProps) {
       />
       <div className="space-y-6">
         <DocBreadcrumbs doc={doc} />
-        <div className="space-y-4">
-          <Heading className="tracking-tighter">{doc.metadata.title}</Heading>
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <Heading className="tracking-tighter">{doc.metadata.title}</Heading>
+            <DocNavigationTop previous={previous} next={next} />
+          </div>
           <SubHeading>{doc.metadata.description}</SubHeading>
           {doc.metadata.publishedAt && (
             <SubHeading as="h5" className="text-right">
@@ -118,6 +139,7 @@ export default async function DocsPage({ params }: DocsPageProps) {
       <article className="typeset typeset-docs">
         <CustomMDX source={doc.content} />
       </article>
+      <DocNavigationBottom previous={previous} next={next} />
     </Section>
   )
 }
