@@ -52,15 +52,14 @@ function Strong({
   )
 }
 
-export function AboutSection({ className }: { className?: string }) {
+export function AboutSection() {
   return (
     <PageSection
       id="hero-section"
       title={`Hi, I’m ${NAME}`}
       description={`Full-stack Developer and second-year BSc.CSIT student based in ${LOCATION}.`}
-      className={cn(className)}
     >
-      <div className="space-y-5 text-base leading-7 text-muted-foreground">
+      <div className="space-y-5 text-base leading-7 text-muted-foreground [&_p]:text-pretty">
         <p>
           I enjoy building software that solves real-world problems, exploring
           how systems work under the hood, and continuously improving my

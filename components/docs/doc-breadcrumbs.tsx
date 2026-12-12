@@ -1,13 +1,13 @@
 import Link from "next/link"
 import type { Route } from "next"
-import type { DocEntry, DocSectionType } from "@/lib/docs"
+import type { DocEntry } from "@/lib/docs"
 
-const sectionLabels: Record<DocSectionType, string> = {
-  networking: "Networking",
-  writing: "Writing",
-  os: "OS",
-  "system-design": "System Design",
-}
+// const sectionLabels: Record<DocSectionType, string> = {
+//   networking: "Networking",
+//   writing: "Writing",
+//   os: "OS",
+//   "system-design": "System Design",
+// }
 
 type BreadcrumbItem = {
   label: string
@@ -30,12 +30,12 @@ function formatSegment(segment: string) {
 
 export function DocBreadcrumbs({ doc }: { doc: DocEntry }) {
   const segments = doc.slug.split("/")
-  const isWritingIndex = segments.length === 1 && doc.section === "writing"
+  // const isWritingIndex = segments.length === 1 && doc.section === "writing"
 
   const items: BreadcrumbItem[] = [
     {
-      label: isWritingIndex ? "Playbook" : "Playbook",
-      href: isWritingIndex ? "/playbook" : "/playbook",
+      label: "Playbook",
+      href: "/playbook",
     },
   ]
   const pathParts: string[] = []
@@ -43,17 +43,17 @@ export function DocBreadcrumbs({ doc }: { doc: DocEntry }) {
   segments.forEach((segment, index) => {
     pathParts.push(segment)
 
-    if (index === 0) {
-      if (segment !== "writing") {
-        items.push({
-          label: sectionLabels[doc.section],
-          href: getDocHref(segment),
-        })
-      } else if (isWritingIndex) {
-        items.push({ label: doc.metadata.title })
-      }
-      return
-    }
+    // if (index === 0) {
+    //   if (segment !== "writing") {
+    //     items.push({
+    //       label: sectionLabels[doc.section],
+    //       href: getDocHref(segment),
+    //     })
+    //   } else if (isWritingIndex) {
+    //     items.push({ label: doc.metadata.title })
+    //   }
+    //   return
+    // }
 
     const isCurrentPage = index === segments.length - 1
     items.push({

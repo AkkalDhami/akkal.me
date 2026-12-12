@@ -11,7 +11,9 @@ export const metadata = createMetadata({
   title: DEFAULT_TITLE,
   description: DEFAULT_DESCRIPTION,
   path: "/",
-  imageLabel: "Full-stack developer",
+  image: "/images/og.png",
+  imageAlt: "About Akkal Dhami",
+  imageDimensions: { width: 1267, height: 843 },
   absoluteTitle: true,
 })
 

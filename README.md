@@ -3,7 +3,9 @@
 Personal portfolio and technical writing site for Akkal Dhami, a full-stack
 developer based in Kathmandu, Nepal.
 
-**Live site:** [akkal.me](https://www.akkal.me)
+[**Live site** ](https://www.akkaldot.vercel.app)
+
+![Screenshot of Akkal Dhami's personal portfolio and technical writing site](./public/images/hero.png)
 
 ## Features
 
