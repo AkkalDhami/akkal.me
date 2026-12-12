@@ -6,8 +6,6 @@ import { BackToTop } from "@/components/ui/back-to-top"
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      {/* <Navbar /> */}
-
       <div className="relative max-w-svw animate-fade-in-blur overflow-x-clip px-4 py-10 pb-20">
         <Header />
         <Navbar />

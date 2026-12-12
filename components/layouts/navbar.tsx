@@ -1,23 +1,11 @@
 "use client"
 
-import { Route } from "next"
+import { menuItems } from "@/lib/menu-items"
 import { ThemeToggle } from "./theme-toggle"
 import { isActiveLink } from "@/utils/link"
 import Link from "next/link"
 import { cn } from "cn"
 import { usePathname } from "next/navigation"
-
-interface MenuItem {
-  label: string
-  href: Route
-}
-
-export const menuItems: MenuItem[] = [
-  { label: "Home", href: "/" },
-  { label: "Projects", href: "/projects" },
-  { label: "Playbook", href: "/playbook" },
-  { label: "Templates", href: "/templates" },
-]
 
 export function Navbar() {
   const pathname = usePathname()

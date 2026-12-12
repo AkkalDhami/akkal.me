@@ -1,27 +1,29 @@
 import Link from "next/link"
 
 import { cn } from "@/lib/utils"
-import {
-  DAILY_DEV_URL,
-  DISCORD_URL,
-  EMAIL,
-  GITHUB_URL,
-  LINKEDIN_URL,
-  NAME,
-  X_URL,
-} from "@/lib/constants"
+import { NAME } from "@/lib/constants"
 import { SubHeading } from "@/components/ui/sub-heading"
 import { Profile } from "@/components/shared/profile"
 import { getWebsiteHostname } from "@/lib/site"
+import { menuItems } from "@/lib/menu-items"
+import type { Route } from "next"
+import { SocialLinks } from "../shared/social-links"
 
-const SOCIAL_LINKS = [
-  { label: "GitHub", href: GITHUB_URL },
-  { label: "X(Twitter)", href: X_URL },
-  { label: "Discord", href: DISCORD_URL },
-  { label: "LinkedIn", href: LINKEDIN_URL },
-  { label: "daily.dev", href: DAILY_DEV_URL },
-  { label: "Email", href: `mailto:${EMAIL}` },
-] as const
+export const QUICK_LINKS = [
+  ...menuItems,
+  {
+    label: "Writing",
+    href: "/docs/writing",
+  },
+  {
+    label: "Networking",
+    href: "/docs/networking",
+  },
+  {
+    label: "OS",
+    href: "/docs/os",
+  },
+]
 
 export function Footer({ className }: { className?: string }) {
   return (
@@ -33,8 +35,10 @@ export function Footer({ className }: { className?: string }) {
           <div className="flex items-center gap-2">
             <Profile size="md" />
             <div className="space-y-2">
-              <SubHeading as="h4">{NAME}</SubHeading>
-              <SubHeading as="h5">
+              <SubHeading as="h3" className="text-base">
+                {NAME}
+              </SubHeading>
+              <SubHeading as="h4" className="text-sm text-muted-foreground">
                 <Link
                   href={"https://www.akkal.com.np"}
                   rel="noopener noreferrer"
@@ -54,17 +58,13 @@ export function Footer({ className }: { className?: string }) {
 
         <nav aria-label="Social links">
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm sm:max-w-xs sm:justify-end">
-            {SOCIAL_LINKS.map(({ label, href }) => {
-              const isMail = href.startsWith("mailto:")
+            {QUICK_LINKS.map(({ label, href }) => {
               return (
                 <li key={label}>
                   <Link
-                    href={href}
-                    {...(!isMail && {
-                      target: "_blank",
-                      rel: "noopener noreferrer",
-                    })}
-                    className="rounded-sm text-muted-foreground underline decoration-dashed underline-offset-4 hover:text-foreground hover:decoration-solid focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+                    href={href as Route}
+
+                    className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
                   >
                     {label}
                   </Link>
@@ -74,6 +74,8 @@ export function Footer({ className }: { className?: string }) {
           </ul>
         </nav>
       </div>
+
+      <SocialLinks />
 
       <p className="text-sm text-muted-foreground">
         © {new Date().getFullYear()} {NAME}. All rights reserved.
