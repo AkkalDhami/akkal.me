@@ -78,7 +78,7 @@ export function DocsSectionAccordion({
               <SubHeading
                 as="h3"
                 id={`docs-${section}`}
-                className="w-full max-w-full text-lg font-medium tracking-tight underline-offset-4 group-hover:underline"
+                className="w-full max-w-full underline-offset-4 group-hover:underline"
               >
                 {label}
               </SubHeading>
@@ -95,7 +95,7 @@ export function DocsSectionAccordion({
               <SubHeading
                 as="h3"
                 id={`docs-${section}`}
-                className="w-full max-w-full text-lg font-medium tracking-tight"
+                className="w-full max-w-full"
               >
                 {label}
               </SubHeading>
@@ -182,7 +182,7 @@ export function DocsFolderAccordion({
             >
               <SubHeading
                 as="h4"
-                className="font-medium text-foreground group-hover:text-primary"
+                className="text-foreground group-hover:text-primary"
               >
                 {label}
               </SubHeading>
@@ -191,7 +191,7 @@ export function DocsFolderAccordion({
           </div>
         ) : (
           <div className="flex-1 space-y-5 py-2">
-            <SubHeading as="h4" className="font-medium text-foreground">
+            <SubHeading as="h4" className="text-foreground">
               {label}
             </SubHeading>
             {description && <SubHeading as="p">{description}</SubHeading>}

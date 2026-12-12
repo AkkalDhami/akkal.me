@@ -4,7 +4,7 @@ export const X_USERNAME = "_akkal_dhami"
 
 export const LINKEDIN_USERNAME = "akkal-dhami"
 
-export const PORTFOLIO_URL = "https://www.akkal.com.np"
+export const PORTFOLIO_URL = "https://www.akkal.me"
 
 export const GITHUB_URL = `https://github.com/${GITHUB_USERNAME}`
 
