@@ -7,13 +7,7 @@ import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
 import { cn } from "@/lib/utils"
 import { CheckIcon, CopyIcon, XCircleIcon } from "@phosphor-icons/react"
 
-export function CopyStateIcon({
-  state,
-  docs = false,
-}: {
-  state: CopyState
-  docs: boolean
-}) {
+export function CopyStateIcon({ state }: { state: CopyState }) {
   return state === "idle" ? (
     <span key="idle">
       <CopyIcon
@@ -22,9 +16,7 @@ export function CopyStateIcon({
         className={cn(
           "transition-all",
           "scale-100 opacity-100",
-          docs
-            ? "stroke-neutral-400 group-hover/icon:stroke-white"
-            : "stroke-muted-foreground group-hover/icon:stroke-primary"
+          "stroke-muted-foreground group-hover/icon:stroke-primary"
         )}
       />
     </span>
@@ -34,10 +26,7 @@ export function CopyStateIcon({
         size={16}
         className={cn(
           "stroke-primary transition-all group-hover:text-primary",
-          "scale-100 opacity-100",
-          docs
-            ? "stroke-white group-hover/icon:stroke-white"
-            : "stroke-primary group-hover/icon:stroke-primary"
+          "scale-100 opacity-100"
         )}
       />
     </span>
@@ -59,7 +48,6 @@ export type CopyButtonProps = ComponentProps<"button"> & {
   onCopySuccess?: (text: string) => void
   onCopyError?: (error: Error) => void
   children?: React.ReactNode
-  docs: boolean
 }
 
 export function CopyButton({
@@ -69,7 +57,6 @@ export function CopyButton({
   onCopyError,
   onClick,
   className,
-  docs,
   ...props
 }: CopyButtonProps) {
   const { state, copy } = useCopyToClipboard({
@@ -95,7 +82,7 @@ export function CopyButton({
       aria-label="Copy"
       {...props}
     >
-      <CopyStateIcon state={state} docs={docs} />
+      <CopyStateIcon state={state} />
       {children}
     </button>
   )

@@ -7,7 +7,6 @@ export function Note({ text }: { text: string }) {
 
       <CopyButton
         text={text}
-        docs={false}
         className={
           "absolute right-1.25 bottom-1.5 opacity-0 duration-200 group-hover:opacity-100"
         }

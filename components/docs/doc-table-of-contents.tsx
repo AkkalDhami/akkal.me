@@ -93,7 +93,7 @@ export function DocTableOfContents() {
   const progress = (activeIndex + 1) / items.length
 
   return (
-    <div className="pointer-events-none fixed inset-x-4 bottom-6 z-50 flex max-w-[calc(100vw-2rem)] flex-col items-center gap-2">
+    <div className="pointer-events-none fixed inset-x-4 bottom-12 z-50 flex max-w-[calc(100vw-2rem)] flex-col items-center gap-2">
       <AnimatePresence initial={false}>
         {open && (
           <motion.nav

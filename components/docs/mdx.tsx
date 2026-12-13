@@ -6,6 +6,7 @@ import { Route } from "next"
 import remarkGfm from "remark-gfm"
 import { MDXCodeBlock } from "@/components/docs/mdx-code-block"
 import { DocTopics } from "@/components/docs/doc-topics"
+import { ImageZoom } from "@/components/shared/image-zoom"
 import { cn } from "cn"
 import { getIconForLanguageExtension } from "./icons"
 import { Note } from "./note"
@@ -195,7 +196,52 @@ function CustomLink(props: AnchorProps) {
 }
 
 function RoundedImage(props: ImageProps) {
-  return <Image {...props} alt={props.alt} className="rounded-lg" />
+  return (
+    <ImageZoom src={props.src} alt={props.alt}>
+      <Image
+        {...props}
+        alt={props.alt}
+        className={cn("rounded-lg", props.className)}
+      />
+    </ImageZoom>
+  )
+}
+
+function MarkdownImage({
+  src,
+  alt = "",
+  width,
+  height,
+  className,
+  ...props
+}: ComponentPropsWithoutRef<"img">) {
+  if (typeof src !== "string" || !src) {
+    throw new Error("MDX images require a string src attribute.")
+  }
+
+  const getDimension = (
+    value: string | number | undefined,
+    fallback: number
+  ) => {
+    const dimension = typeof value === "number" ? value : Number(value)
+    return Number.isSafeInteger(dimension) && dimension > 0
+      ? dimension
+      : fallback
+  }
+
+  return (
+    <ImageZoom src={src} alt={alt}>
+      <Image
+        {...props}
+        src={src}
+        alt={alt}
+        width={getDimension(width, 1200)}
+        height={getDimension(height, 800)}
+        unoptimized
+        className={cn("rounded-lg", className)}
+      />
+    </ImageZoom>
+  )
 }
 
 function getTextContent(node: ReactNode): string {
@@ -312,6 +358,7 @@ const components = {
   table: ResponsiveTable,
   pre: MarkdownCodeBlock,
   Image: RoundedImage,
+  img: MarkdownImage,
   a: CustomLink,
   code: Code,
   Table,
