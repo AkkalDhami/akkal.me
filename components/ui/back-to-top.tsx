@@ -4,9 +4,12 @@ import { useEffect, useState } from "react"
 import { Button } from "./button"
 
 import { ArrowUpIcon } from "@phosphor-icons/react"
+import { usePathname } from "next/navigation"
+import { cn } from "cn"
 
 export function BackToTop() {
   const [isVisible, setIsVisible] = useState(false)
+  const pathname = usePathname()
 
   useEffect(() => {
     const toggleVisibility = () => {
@@ -30,7 +33,12 @@ export function BackToTop() {
 
   return (
     isVisible && (
-      <div className="fixed right-8 bottom-12 z-40">
+      <div
+        className={cn(
+          "fixed right-8 bottom-16 z-40",
+          pathname.includes("/docs") && "bottom-24 sm:bottom-16"
+        )}
+      >
         <Button
           variant="secondary"
           size="icon"
