@@ -7,7 +7,7 @@ import { Toaster } from "@/components/ui/toast"
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <div className="animate-fade-in-blur relative max-w-svw overflow-x-clip px-4 py-10 pb-28">
+      <div className="animate-fade-in-blur relative max-w-svw overflow-x-clip px-4 py-10 pb-30 sm:pb-26">
         <Header />
         <Navbar />
         <main id="main-content">{children}</main>
