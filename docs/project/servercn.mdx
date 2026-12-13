@@ -1,0 +1,103 @@
+---
+title: Servercn
+description: Servercn is an open-source component registry for building production-ready node.js backends, inspired by the shadcn/ui philosophy.
+technologies:
+  - Node.js
+  - TypeScript
+  - Express.js
+  - Next.js
+  - Motion
+  - Tailwind CSS
+  - MongoDB
+  - PostgreSQL
+  - MySQL
+  - Prisma
+  - Drizzle ORM
+  - Redis
+  - Zod
+  - Vercel
+  - Npm
+image: /projects/servercn.png
+liveUrl: https://www.servercn.xyz
+githubUrl: https://github.com/akkaldhami/servercn
+images:
+  - /projects/servercn.png
+  - /projects/servercn2.png
+  - /projects/servercn3.png
+  - /projects/servercn4.png
+  - /projects/servercn5.png
+---
+
+## Overview
+
+Servercn brings the shadcn/ui approach to the backend. Instead of installing a package, you add production-ready backend code directly into your project through a CLI. You own the code, with no runtime dependencies and no lock-in.
+
+<PackageManagerTabs command="npx servercn-cli init" />
+
+---
+
+## What's in the Registry
+
+- **Components:** 29+ ready-to-use modules such as OAuth, JWT utilities, rate limiter, file upload (Cloudinary and ImageKit), email service, RBAC, structured logger, and Swagger docs.
+- **Foundations:** 11+ starter templates, including Express with Mongoose, Prisma, or Drizzle (MySQL, PostgreSQL, Neon).
+- **Blueprints:** Production-ready feature modules such as hybrid, stateful, and stateless authentication, and a banking application.
+- **Providers:** Database integrations for MongoDB, MySQL, and PostgreSQL via Mongoose, Prisma, and Drizzle.
+- **Schemas:** Ready-made models for authentication, blog, todo, and banking apps.
+
+---
+
+## Features
+
+### Component-First Backend
+
+Backend features are treated like UI components: modular, reusable, and composed as your system grows. Add auth, file upload, rate limiting, logging, email, and more only when you need them.
+
+### CLI-First Workflow
+
+Initialize once with `npx servercn-cli init`, then add backend components through a predictable, developer-friendly CLI.
+
+<PackageManagerTabs command="npx servercn-cli@latest init hybrid-auth --db=mysql --orm=drizzle" />
+
+<PackageManagerTabs command="npx servercn-cli@latest add oauth" />
+
+<PackageManagerTabs command="npx servercn-cli@latest add pr mysql-drizzle" />
+
+### You Own the Code
+
+Servercn copies code directly into your project. No runtime dependencies, no lock-in, no hidden fees.
+
+### Architecture-Aware
+
+Components adapt naturally to MVC and feature-based structures without forcing a framework.
+
+### Production-Ready by Default
+
+Security-conscious implementations designed for real-world backend workloads, including JWT utilities, password hashing, rate limiting, request validation with Zod, and security headers.
+
+### Database-Aware Setup
+
+Components integrate cleanly with MongoDB, PostgreSQL, and MySQL, with providers for Mongoose, Prisma, and Drizzle (including Neon).
+
+### Transparent & Documented
+
+Every component ships with clear documentation, usage patterns, and integration guidance, backed by a searchable docs site.
+
+### Dependency-Safe Installs
+
+Dependencies are installed only when required and at the correct project scope. Existing files are respected, and only missing pieces are added, never overwritten silently.
+
+---
+
+## Supported Frameworks
+
+- **Express.js:** Full component support.
+- **Next.js:** Route handlers, server actions, and middleware components for App Router backends, plus a production-ready starter.
+- **NestJS:** In progress.
+
+Components are written in TypeScript, and a JavaScript guide is available for JS projects.
+
+---
+
+## Open Source
+
+Servercn is actively maintained by contributors, with a community on Discord. Contributions are welcome on [GitHub](https://github.com/akkaldhami/servercn), [Live Demo](https://servercn.vercel.app), and [Docs](https://servercn.xyz/docs).
