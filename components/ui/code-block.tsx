@@ -85,12 +85,10 @@ function CodeBlockActions({
 
 type CodeBlockCopyButtonProps = Omit<CopyButtonProps, "text" | "docs"> & {
   value: string
-  docs?: boolean
 }
 
 function CodeBlockCopyButton({
   value,
-  docs = true,
   className,
   ...props
 }: CodeBlockCopyButtonProps) {
@@ -98,7 +96,6 @@ function CodeBlockCopyButton({
     <CopyButton
       data-slot="code-block-copy-button"
       text={value}
-      docs={docs}
       className={cn("static right-auto", className)}
       {...props}
     />

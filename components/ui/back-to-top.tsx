@@ -36,7 +36,8 @@ export function BackToTop() {
       <div
         className={cn(
           "fixed right-8 bottom-16 z-40",
-          pathname.includes("/docs") && "bottom-24 sm:bottom-16"
+          (pathname.includes("/docs/") || pathname.includes("/projects/")) &&
+            "bottom-26 sm:bottom-16"
         )}
       >
         <Button
