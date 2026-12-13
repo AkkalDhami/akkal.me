@@ -50,6 +50,7 @@ export function ShareMenu({ title, url }: ShareMenuProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
+        aria-label="Share"
         render={
           <Button size={"icon-sm"} variant="outline" className="primary-ring">
             <ExportIcon weight="duotone" className="size-4" />
