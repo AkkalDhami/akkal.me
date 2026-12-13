@@ -89,7 +89,7 @@ APIs should be versioned to avoid breaking changes, for example:
 
 <Code children="api/v1/users" />, <Code children="api/v2/users" />.
 
-For detail information: [Rest API Basic](/docs/playbook/rest-api-basic)
+For detail information: [Rest API Basic](/docs/writing/rest-api-basic)
 
 <Note text="REST API design principles focus on stateless communication, resource-based URLs, proper use of HTTP methods and status codes, and consistent JSON responses to build scalable and maintainable APIs." />
 
@@ -137,7 +137,7 @@ HTTP methods define what action the client wants to perform on a resource, while
 - **409** Conflict - Resource state conflict
 - **500** Internal Server Error - Server-side failure
 
-```ts
+```ts showLineNumbers
 export const STATUS_CODES = {
   // 2xx Success
   OK: 200,
@@ -170,7 +170,7 @@ export const STATUS_CODES = {
 export type StatusCode = (typeof STATUS_CODES)[keyof typeof STATUS_CODES]
 ```
 
-For detail information: [HTTP Status Codes](/docs/playbook/http-status-codes)
+For detail information: [HTTP Status Codes](/docs/writing/http-status-codes)
 
 <Note text="HTTP methods define the action like GET, POST, PUT, PATCH, and DELETE, while status codes like 200, 201, 400, 401, and 500 indicate the result of the request." />
 

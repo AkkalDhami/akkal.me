@@ -29,7 +29,7 @@ export function MDXCodeBlock({
   const lines = useHighlightedCode(code, language)
 
   return (
-    <figure className="w-full min-w-0 overflow-hidden rounded-lg bg-card ring-1 ring-muted dark:ring-muted/70">
+    <figure className="w-full min-w-0 overflow-hidden rounded-lg border bg-background ring-2 ring-muted dark:ring-muted/50">
       {title && (
         <figcaption className="font-code not-typeset flex items-center gap-2 border-b border-neutral-500/10 px-3 py-1.5 text-sm text-muted-foreground">
           {icon}
@@ -46,11 +46,13 @@ export function MDXCodeBlock({
           </CodeBlockActions>
         )}
         <CodeBlockContent
-          className={cn("max-h-120 scroll-fade p-4", !title && "pt-2")}
+          className={cn("max-h-120 scroll-fade p-4")}
           lineNumbers={showLineNumbers}
         >
           {lines.map((line, index) => (
-            <CodeBlockLine key={index}>{line}</CodeBlockLine>
+            <CodeBlockLine key={index} className="before:min-w-5">
+              {line}
+            </CodeBlockLine>
           ))}
         </CodeBlockContent>
       </CodeBlock>
