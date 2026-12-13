@@ -42,7 +42,6 @@ export function SocialLinks() {
                 <CopyButton
                   type="button"
                   text={copyText}
-                  docs={false}
                   aria-label="Copy email address"
                   title="Copy email address"
                   className="relative size-6 rounded-sm p-1"

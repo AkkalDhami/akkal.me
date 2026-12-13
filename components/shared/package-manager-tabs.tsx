@@ -42,7 +42,6 @@ export function PackageManagerTabs({
     >
       <CopyButton
         text={cmd}
-        docs={false}
         className="absolute right-2.5 bottom-2.5 z-20 text-xs"
       />
 
@@ -52,10 +51,10 @@ export function PackageManagerTabs({
           "relative w-full justify-start border-b bg-transparent pb-2 pl-4"
         )}
       >
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
           <IconSwap>
             <IconSwapItem
-              className="mr-4 flex items-center gap-3"
+              className="mr-2 flex items-center gap-3"
               key={packageManager}
             >
               {Icon}
@@ -82,7 +81,7 @@ export function PackageManagerTabs({
           <TabsContent key={key} value={key}>
             <pre
               className={cn(
-                "max-w-[calc(100%-50px)] scrollbar-none overflow-x-auto overscroll-x-contain px-4 pt-2 pb-2"
+                "max-w-[calc(100%-50px)] scroll-fade-x scrollbar-none overflow-x-auto overscroll-x-contain px-4 pt-2 pb-2"
               )}
             >
               <code className="not-typeset font-mono! text-sm leading-none text-muted-foreground">

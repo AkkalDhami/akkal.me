@@ -1,14 +1,11 @@
-import { CustomMDX } from "@/components/docs/mdx"
 import { DocBreadcrumbs } from "@/components/docs/doc-breadcrumbs"
-import { DocTableOfContents } from "@/components/docs/doc-table-of-contents"
 import {
   DocNavigationBottom,
   DocNavigationTop,
 } from "@/components/docs/doc-navigation"
-import { Heading } from "@/components/ui/heading"
-import { Section } from "@/components/ui/section"
 import { ShareMenu } from "@/components/ui/share-menu"
 import { SubHeading } from "@/components/ui/sub-heading"
+import { MdxDetailPage } from "@/components/shared/mdx-detail-page"
 import {
   createMetadata,
   createOgImageUrl,
@@ -115,7 +112,7 @@ export default async function DocsPage({ params }: DocsPageProps) {
   }
 
   return (
-    <Section id="docs">
+    <>
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -123,29 +120,27 @@ export default async function DocsPage({ params }: DocsPageProps) {
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <div className="space-y-6">
-        <DocBreadcrumbs doc={doc} />
-        <div className="space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <Heading className="tracking-tighter">{doc.metadata.title}</Heading>
-            <div className="flex items-center gap-3">
-              <DocNavigationTop previous={previous} next={next} />
-              <ShareMenu title={doc.metadata.title} url={url} />
-            </div>
-          </div>
-          <SubHeading>{doc.metadata.description}</SubHeading>
-          {doc.metadata.publishedAt && (
+      <MdxDetailPage
+        id="docs"
+        title={doc.metadata.title}
+        description={doc.metadata.description}
+        source={doc.content}
+        breadcrumbs={<DocBreadcrumbs doc={doc} />}
+        actions={
+          <>
+            <DocNavigationTop previous={previous} next={next} />
+            <ShareMenu title={doc.metadata.title} url={url} />
+          </>
+        }
+        headerContent={
+          doc.metadata.publishedAt && (
             <SubHeading as="h5" className="text-right">
               {formatDate(doc.metadata.publishedAt, true)}
             </SubHeading>
-          )}
-        </div>
-      </div>
-      <article id="doc-content" className="typeset typeset-docs">
-        <CustomMDX source={doc.content} />
-      </article>
-      <DocTableOfContents />
-      <DocNavigationBottom previous={previous} next={next} />
-    </Section>
+          )
+        }
+        footer={<DocNavigationBottom previous={previous} next={next} />}
+      />
+    </>
   )
 }
