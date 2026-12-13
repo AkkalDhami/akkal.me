@@ -63,6 +63,6 @@ export function DocTopics({
   }
 
   return (
-    <div className="not-typeset space-y-4">{renderTopics(scope, docs)}</div>
+    <div className="not-typeset space-y-5">{renderTopics(scope, docs)}</div>
   )
 }

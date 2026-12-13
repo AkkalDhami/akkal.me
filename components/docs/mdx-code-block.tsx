@@ -13,6 +13,7 @@ import type { ReactNode } from "react"
 
 type MDXCodeBlockProps = {
   code: string
+  highlightedLines: Array<{ start: number; end: number }>
   icon?: ReactNode
   language: string
   showLineNumbers: boolean
@@ -21,6 +22,7 @@ type MDXCodeBlockProps = {
 
 export function MDXCodeBlock({
   code,
+  highlightedLines,
   icon,
   language,
   showLineNumbers,
@@ -50,7 +52,17 @@ export function MDXCodeBlock({
           lineNumbers={showLineNumbers}
         >
           {lines.map((line, index) => (
-            <CodeBlockLine key={index} className="before:min-w-5">
+            <CodeBlockLine
+              key={index}
+              variant={
+                highlightedLines.some(
+                  ({ start, end }) => index + 1 >= start && index + 1 <= end
+                )
+                  ? "highlighted"
+                  : "default"
+              }
+              className="before:min-w-5"
+            >
               {line}
             </CodeBlockLine>
           ))}
