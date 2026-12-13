@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils"
-import { FileIcon } from "@phosphor-icons/react/ssr"
+import { FadersIcon, FileIcon } from "@phosphor-icons/react/ssr"
 
 type IconProps = React.HTMLAttributes<SVGElement>
 
@@ -1680,6 +1680,10 @@ export function getIconForLanguageExtension({
     case "yaml":
       return <LanguageIcons.yml className="size-4" />
 
+    case "env":
+    case "dotenv":
+      return <FadersIcon className="size-4" />
+
     case "mdx":
     case "md":
     case "markdown":
@@ -1689,7 +1693,7 @@ export function getIconForLanguageExtension({
   }
 }
 
-type PackageManager = "npm" | "pnpm" | "yarn" | "bun"
+export type PackageManager = "npm" | "pnpm" | "yarn" | "bun"
 
 export function getPackageManagerIcon(
   manager: PackageManager,

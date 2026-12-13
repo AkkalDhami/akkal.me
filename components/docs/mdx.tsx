@@ -9,6 +9,7 @@ import { DocTopics } from "@/components/docs/doc-topics"
 import { cn } from "cn"
 import { getIconForLanguageExtension } from "./icons"
 import { Note } from "./note"
+import { PackageManagerTabs } from "@/components/shared/package-manager-tabs"
 
 type TableData = {
   headers: string[]
@@ -87,10 +88,32 @@ function remarkCodeMeta() {
 
 function parseCodeMeta(meta: string) {
   const titleMatch = /(?:^|\s)title=(?:"([^"]*)"|'([^']*)'|([^\s]+))/.exec(meta)
+  const highlightedLines = /\{([^}]+)\}/.exec(meta)?.[1]
 
   return {
     title: titleMatch?.[1] ?? titleMatch?.[2] ?? titleMatch?.[3],
     showLineNumbers: /(?:^|\s)showLineNumbers(?:\s|$)/.test(meta),
+    highlightedLines: highlightedLines
+      ? highlightedLines.split(",").flatMap((selection) => {
+          const match = /^(\d+)(?:\s*-\s*(\d+))?$/.exec(selection.trim())
+          if (!match) {
+            return []
+          }
+
+          const start = Number(match[1])
+          const end = Number(match[2] ?? match[1])
+          if (
+            !Number.isSafeInteger(start) ||
+            !Number.isSafeInteger(end) ||
+            start < 1 ||
+            end < start
+          ) {
+            return []
+          }
+
+          return [{ start, end }]
+        })
+      : [],
   }
 }
 
@@ -127,7 +150,7 @@ function MarkdownCodeBlock({ children }: ComponentPropsWithoutRef<"pre">) {
   }
 
   const language = /\blanguage-([^\s]+)/.exec(className ?? "")?.[1] ?? "text"
-  const { title, showLineNumbers } = parseCodeMeta(meta)
+  const { title, showLineNumbers, highlightedLines } = parseCodeMeta(meta)
   const icon = title
     ? getIconForLanguageExtension({
         extension: title.split(".").pop() ?? language,
@@ -140,6 +163,7 @@ function MarkdownCodeBlock({ children }: ComponentPropsWithoutRef<"pre">) {
     <MDXCodeBlock
       code={code}
       icon={icon}
+      highlightedLines={highlightedLines}
       language={language}
       showLineNumbers={showLineNumbers}
       title={title}
@@ -253,6 +277,30 @@ function Blockquote({
   return <blockquote {...props}>{content}</blockquote>
 }
 
+function Step({ className, ...props }: React.ComponentProps<"h3">) {
+  return (
+    <h3
+      className={cn(
+        "animate-fade-in-blur mt-8 mb-3 scroll-m-32 text-lg font-medium tracking-tight text-foreground",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function Steps({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      className={cn(
+        "animate-fade-in-blur steps mb-12 [counter-reset:step] md:ml-4 md:border-l md:pl-8 [&>h3]:step",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
 const components = {
   h1: createHeading(1),
   h2: createHeading(2),
@@ -271,6 +319,9 @@ const components = {
   Code,
   DocTopics,
   figcaption: CodeCaption,
+  Step,
+  Steps,
+  PackageManagerTabs,
 }
 
 export function CustomMDX(props: MDXRemoteProps) {
