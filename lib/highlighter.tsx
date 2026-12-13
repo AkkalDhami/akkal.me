@@ -21,6 +21,7 @@ const languages = {
   tsx: () => import("shiki/langs/tsx.mjs"),
   typescript: () => import("shiki/langs/typescript.mjs"),
   yaml: () => import("shiki/langs/yaml.mjs"),
+  dotenv: () => import("shiki/langs/dotenv.mjs"),
 }
 
 const aliases: Record<string, keyof typeof languages> = {

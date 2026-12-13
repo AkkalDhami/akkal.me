@@ -1,11 +1,13 @@
 import { CustomMDX } from "@/components/docs/mdx"
 import { DocBreadcrumbs } from "@/components/docs/doc-breadcrumbs"
+import { DocTableOfContents } from "@/components/docs/doc-table-of-contents"
 import {
   DocNavigationBottom,
   DocNavigationTop,
 } from "@/components/docs/doc-navigation"
 import { Heading } from "@/components/ui/heading"
 import { Section } from "@/components/ui/section"
+import { ShareMenu } from "@/components/ui/share-menu"
 import { SubHeading } from "@/components/ui/sub-heading"
 import {
   createMetadata,
@@ -126,7 +128,10 @@ export default async function DocsPage({ params }: DocsPageProps) {
         <div className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Heading className="tracking-tighter">{doc.metadata.title}</Heading>
-            <DocNavigationTop previous={previous} next={next} />
+            <div className="flex items-center gap-3">
+              <DocNavigationTop previous={previous} next={next} />
+              <ShareMenu title={doc.metadata.title} url={url} />
+            </div>
           </div>
           <SubHeading>{doc.metadata.description}</SubHeading>
           {doc.metadata.publishedAt && (
@@ -136,9 +141,10 @@ export default async function DocsPage({ params }: DocsPageProps) {
           )}
         </div>
       </div>
-      <article className="typeset typeset-docs">
+      <article id="doc-content" className="typeset typeset-docs">
         <CustomMDX source={doc.content} />
       </article>
+      <DocTableOfContents />
       <DocNavigationBottom previous={previous} next={next} />
     </Section>
   )
