@@ -764,8 +764,49 @@ export const LanguageIcons = {
   motion: (props: IconProps) => (
     <svg {...props} viewBox="0 0 1103 386">
       <path
-        fill="var(--color-motion)"
+        fill="var(--color-yellow-500)"
         d="M416.473 0 198.54 385.66H0L170.17 84.522C196.549 37.842 262.377 0 317.203 0Zm486.875 96.415c0-53.249 44.444-96.415 99.27-96.415 54.826 0 99.27 43.166 99.27 96.415 0 53.248-44.444 96.415-99.27 96.415-54.826 0-99.27-43.167-99.27-96.415ZM453.699 0h198.54L434.306 385.66h-198.54Zm234.492 0h198.542L716.56 301.138c-26.378 46.68-92.207 84.522-147.032 84.522h-99.27Z"
+      />
+    </svg>
+  ),
+
+  base: (props: IconProps) => (
+    <svg
+      {...props}
+      xmlns="http://www.w3.org/2000/svg"
+      fill="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path d="M13.082 6.562a.52.52 0 0 0-.546.529V24a8.727 8.727 0 0 0 .546-17.438M11.446 9.6V24c-4.82 0-8.728-4.298-8.728-9.6V0c4.82 0 8.728 4.298 8.728 9.6" />
+    </svg>
+  ),
+
+  fumadocs: (props: IconProps) => (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" {...props}>
+      <defs>
+        <linearGradient
+          id="fumadocs-svg-gradient"
+          x1="436.005"
+          x2="75.992"
+          y1="436.005"
+          y2="75.992"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset=".229" stopColor="#fff" />
+          <stop offset=".55" stopColor="#525252" />
+          <stop offset=".591" stopColor="#434343" />
+          <stop offset=".683" stopColor="#262626" />
+          <stop offset=".774" stopColor="#111" />
+          <stop offset=".864" stopColor="#040404" />
+          <stop offset=".95" stopColor="#000" />
+        </linearGradient>
+      </defs>
+
+      <circle cx="256" cy="256" r="254.6" fill="url(#fumadocs-svg-gradient)" />
+
+      <path
+        d="M256 512C114.8 512 0 397.2 0 256S114.8 0 256 0s256 114.8 256 256-114.8 256-256 256m0-509.1C116.4 2.9 2.9 116.4 2.9 256S116.4 509.1 256 509.1 509.1 395.6 509.1 256 395.6 2.9 256 2.9"
+        fill="#fafafa"
       />
     </svg>
   ),
@@ -779,7 +820,7 @@ export const LanguageIcons = {
       viewBox="0 0 24 24"
     >
       <path
-        fill="currentColor"
+        fill="var(--color-foreground)"
         d="M24 18.588a1.53 1.53 0 0 1-1.895-.72l-3.45-4.771l-.5-.667l-4.003 5.444a1.466 1.466 0 0 1-1.802.708l5.158-6.92l-4.798-6.251a1.595 1.595 0 0 1 1.9.666l3.576 4.83l3.596-4.81a1.435 1.435 0 0 1 1.788-.668L21.708 7.9l-2.522 3.283a.666.666 0 0 0 0 .994l4.804 6.412zM.002 11.576l.42-2.075c1.154-4.103 5.858-5.81 9.094-3.27c1.895 1.489 2.368 3.597 2.275 5.973H1.116C.943 16.447 4.005 19.009 7.92 17.7a4.08 4.08 0 0 0 2.582-2.876c.207-.666.548-.78 1.174-.588a5.42 5.42 0 0 1-2.589 3.957a6.27 6.27 0 0 1-7.306-.933a6.58 6.58 0 0 1-1.64-3.858c0-.235-.08-.455-.134-.666A88 88 0 0 1 0 11.577zm1.127-.286h9.654c-.06-3.076-2.001-5.258-4.59-5.278c-2.882-.04-4.944 2.094-5.071 5.264z"
       />
     </svg>
@@ -898,7 +939,7 @@ export const LanguageIcons = {
     >
       <path
         fill="none"
-        stroke="var(--color-drizzle)"
+        stroke="var(--color-lime-600)"
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeWidth="1.167"
@@ -1083,7 +1124,7 @@ export const LanguageIcons = {
       viewBox="0 0 24 24"
     >
       <path
-        fill="currentColor"
+        fill="var(--foreground)"
         d="m11.345 2.405l-.303.027c-2.84.256-5.501 1.789-7.187 4.144a9.9 9.9 0 0 0-1.765 4.37c-.08.548-.09.71-.09 1.455s.01.907.09 1.457c.543 3.755 3.216 6.91 6.84 8.079c.65.209 1.334.351 2.112.438c.303.033 1.613.033 1.916 0c1.343-.15 2.48-.481 3.603-1.054c.172-.088.205-.112.182-.131c-.016-.012-.749-.995-1.629-2.184l-1.599-2.16l-2.004-2.965a287 287 0 0 0-2.017-2.963c-.008-.002-.016 1.315-.02 2.924c-.006 2.817-.008 2.93-.043 2.997a.36.36 0 0 1-.172.178c-.063.03-.117.037-.412.037h-.339l-.09-.057a.4.4 0 0 1-.13-.143l-.042-.088l.004-3.919l.006-3.921l.06-.076a.5.5 0 0 1 .145-.12c.08-.039.112-.043.45-.043c.399 0 .465.016.569.13c.03.03 1.114 1.665 2.412 3.633l3.946 5.976l1.583 2.398l.08-.052c.71-.462 1.46-1.118 2.055-1.803a9.95 9.95 0 0 0 2.354-5.111c.08-.55.09-.712.09-1.457c0-.744-.01-.907-.09-1.456c-.543-3.755-3.216-6.91-6.84-8.079a10.5 10.5 0 0 0-2.083-.436c-.187-.02-1.48-.04-1.642-.025m4.094 6.048c.094.047.17.137.197.23c.016.051.02 1.138.016 3.587l-.006 3.515l-.62-.95l-.621-.95V11.33c0-1.652.008-2.58.02-2.625a.4.4 0 0 1 .193-.246c.08-.041.11-.045.416-.045c.29 0 .34.004.405.039"
       />
     </svg>
@@ -1545,9 +1586,6 @@ export function getIconForLanguageExtension({
   if (name?.includes("motion")) {
     return <LanguageIcons.motion className={cn("size-4", className)} />
   }
-  if (name?.includes("neon")) {
-    return <LanguageIcons.neon className={cn("size-4", className)} />
-  }
   if (name?.includes("nextauth")) {
     return <LanguageIcons.nextauth className={cn("size-4", className)} />
   }
@@ -1560,6 +1598,17 @@ export function getIconForLanguageExtension({
   if (name?.includes("typescript")) {
     return <LanguageIcons.ts className={cn("size-4", className)} />
   }
+
+  if (name?.includes("neon")) {
+    return <LanguageIcons.neon className={cn("size-4", className)} />
+  }
+  if (name?.includes("base")) {
+    return <LanguageIcons.base className={cn("size-4", className)} />
+  }
+  if (name?.includes("fumadocs")) {
+    return <LanguageIcons.fumadocs className={cn("size-4", className)} />
+  }
+
   if (name?.includes("mongodb")) {
     return <LanguageIcons.mongodb className={cn("size-4", className)} />
   }
@@ -1623,6 +1672,9 @@ export function getIconForLanguageExtension({
   if (name?.includes("claude")) {
     return <LanguageIcons.claude className={cn("size-4", className)} />
   }
+  if (name?.includes("vercel")) {
+    return <LanguageIcons.vercel className={cn("size-4", className)} />
+  }
   if (name?.includes("eslint")) {
     return <LanguageIcons.eslint className={cn("size-4", className)} />
   }
@@ -1632,7 +1684,7 @@ export function getIconForLanguageExtension({
   if (name?.includes("npm")) {
     return <LanguageIcons.npm className={cn("size-4", className)} />
   }
-  if (name?.includes("drizzle")) {
+  if (name?.startsWith("drizzle")) {
     return <LanguageIcons.drizzle className={cn("size-4", className)} />
   }
   if (name?.includes("docker")) {

@@ -12,7 +12,7 @@ function renderTopics(parentSlug: string, docs: DocEntry[]): ReactNode {
       doc.slug.split("/").length === parentDepth + 1
   )
 
-  return children.map((topic) => {
+  return children.map((topic, i) => {
     const hasChildren =
       topic.isIndex && docs.some((doc) => doc.slug.startsWith(`${topic.slug}/`))
 
@@ -37,6 +37,8 @@ function renderTopics(parentSlug: string, docs: DocEntry[]): ReactNode {
         metadata={topic.metadata}
         section={topic.section}
         slug={topic.slug}
+        variant="minimal"
+        index={i + 1}
       />
     )
   })

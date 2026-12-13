@@ -36,7 +36,7 @@ function DocLinkButton({
     <Button
       render={<Link href={getDocHref(doc.slug)} />}
       variant="outline"
-      size={iconOnly ? "icon-sm" : "default"}
+      size={iconOnly ? "icon-sm" : "sm"}
       aria-label={
         iconOnly
           ? `${isPrevious ? "Previous" : "Next"} document: ${doc.title}`
