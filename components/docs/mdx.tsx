@@ -12,6 +12,7 @@ import { getIconForLanguageExtension } from "./icons"
 import { Note } from "./note"
 import { PackageManagerTabs } from "@/components/shared/package-manager-tabs"
 import { Kbd } from "@/components/ui/kbd"
+import { Output } from "./output"
 
 type TableData = {
   headers: string[]
@@ -371,6 +372,7 @@ const components = {
   Steps,
   PackageManagerTabs,
   Kbd,
+  Output,
 }
 
 export function CustomMDX(props: MDXRemoteProps) {
