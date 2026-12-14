@@ -1,7 +1,7 @@
 import Link from "next/link"
 
 import { cn } from "@/lib/utils"
-import { NAME } from "@/lib/constants"
+import { GITHUB_REPO_URL, NAME } from "@/lib/constants"
 import { SubHeading } from "@/components/ui/sub-heading"
 import { Profile } from "@/components/shared/profile"
 import { APP_NAME, getWebsiteHostname } from "@/lib/site"
@@ -54,6 +54,16 @@ export function Footer({ className }: { className?: string }) {
 
         <nav aria-label="Social links">
           <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm sm:max-w-xs sm:justify-end">
+            <li>
+              <Link
+                href={GITHUB_REPO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+              >
+                GitHub Repo
+              </Link>
+            </li>
             {QUICK_LINKS.map(({ label, href }) => {
               return (
                 <li key={label}>
@@ -76,7 +86,7 @@ export function Footer({ className }: { className?: string }) {
         © {new Date().getFullYear()} {NAME}. All rights reserved.
       </p>
 
-      <p className="m-0 mb-[-0.2em] bg-linear-to-b from-foreground/15 to-transparent to-95% bg-clip-text pt-6 text-center font-serif text-[clamp(3rem,12vw,12rem)] leading-none whitespace-nowrap text-transparent select-none">
+      <p className="m-0 mb-[-0.2em] bg-linear-to-b from-foreground/15 to-transparent to-95% bg-clip-text pt-6 text-center font-serif text-[clamp(8rem,12vw,12rem)] leading-none whitespace-nowrap text-transparent select-none">
         {APP_NAME.split(" ")[0]}
       </p>
     </footer>

@@ -1,6 +1,7 @@
 import { AboutSection } from "@/components/home/about-section"
 import { PageSection } from "@/components/shared/page-section"
 import { ProjectList } from "@/components/projects/project-list"
+import { TemplateSection } from "@/components/templates/template-section"
 import { Container } from "@/components/ui/container"
 import { getProjects } from "@/lib/docs"
 import {
@@ -38,6 +39,7 @@ export default function Page() {
         >
           <ProjectList projects={getProjects()} variant="compact" />
         </PageSection>
+        <TemplateSection variant="compact" />
       </Container>
     </>
   )
