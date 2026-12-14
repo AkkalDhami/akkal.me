@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils"
 import { NAME } from "@/lib/constants"
 import { SubHeading } from "@/components/ui/sub-heading"
 import { Profile } from "@/components/shared/profile"
-import { getWebsiteHostname } from "@/lib/site"
+import { APP_NAME, getWebsiteHostname } from "@/lib/site"
 import { menuItems } from "@/lib/menu-items"
 import type { Route } from "next"
 import { SocialLinks } from "@/components/shared/social-links"
@@ -74,6 +74,10 @@ export function Footer({ className }: { className?: string }) {
 
       <p className="text-sm text-muted-foreground">
         © {new Date().getFullYear()} {NAME}. All rights reserved.
+      </p>
+
+      <p className="m-0 mb-[-0.2em] bg-linear-to-b from-foreground/15 to-transparent to-95% bg-clip-text pt-6 text-center font-serif text-[clamp(3rem,12vw,12rem)] leading-none whitespace-nowrap text-transparent select-none">
+        {APP_NAME.split(" ")[0]}
       </p>
     </footer>
   )
