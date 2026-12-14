@@ -1,4 +1,4 @@
-import { PageSection } from "@/components/shared/page-section"
+import { TemplateSection } from "@/components/templates/template-section"
 import { Container } from "@/components/ui/container"
 import { createMetadata } from "@/lib/site"
 
@@ -14,11 +14,7 @@ export const metadata = createMetadata({
 export default function page() {
   return (
     <Container>
-      <PageSection
-        id="templates"
-        title="Templates"
-        description="A collection of my templates, showcasing my design and development skills."
-      ></PageSection>
+      <TemplateSection variant="default" />
     </Container>
   )
 }
