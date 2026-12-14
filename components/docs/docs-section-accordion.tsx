@@ -66,7 +66,7 @@ export function DocsSectionAccordion({
             href={href}
             className="group flex w-full min-w-0 flex-1 items-start gap-3"
           >
-            <div className="sm:flexx hidden size-8 shrink-0 items-center justify-center rounded-md bg-muted/60 text-muted-foreground [&_svg]:size-5">
+            <div className="hidden size-8 shrink-0 items-center justify-center rounded-md bg-muted/60 text-muted-foreground [&_svg]:size-5">
               {sectionIcon}
             </div>
             <div className="min-w-0 flex-1 space-y-1">
