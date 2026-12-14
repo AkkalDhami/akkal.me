@@ -1,5 +1,8 @@
 import { AboutSection } from "@/components/home/about-section"
+import { PageSection } from "@/components/shared/page-section"
+import { ProjectList } from "@/components/projects/project-list"
 import { Container } from "@/components/ui/container"
+import { getProjects } from "@/lib/docs"
 import {
   createMetadata,
   DEFAULT_DESCRIPTION,
@@ -28,6 +31,13 @@ export default function Page() {
       />
       <Container>
         <AboutSection />
+        <PageSection
+          id="projects"
+          title="Projects"
+          description="A selection of projects I've built and contributed to."
+        >
+          <ProjectList projects={getProjects()} variant="compact" />
+        </PageSection>
       </Container>
     </>
   )
