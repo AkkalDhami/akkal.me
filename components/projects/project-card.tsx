@@ -277,19 +277,14 @@ function CompactProjectCard({
               initial={{
                 opacity: 0,
                 height: 0,
-                y: 8,
-                filter: "blur(8px)",
               }}
               animate={{
                 opacity: 1,
                 height: "auto",
-                y: 0,
-                filter: "blur(0px)",
               }}
               exit={{
                 opacity: 0,
                 height: 0,
-                y: 8,
                 filter: "blur(8px)",
               }}
               transition={{ duration, ease: "easeInOut" }}
@@ -302,7 +297,7 @@ function CompactProjectCard({
                     aria-label={`View ${title} project`}
                     className="block"
                   >
-                    <div className="relative aspect-video overflow-hidden rounded-lg bg-muted">
+                    <div className="relative aspect-video overflow-hidden rounded-lg border">
                       <Image
                         src={image}
                         alt={`${title} preview`}
