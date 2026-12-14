@@ -11,7 +11,7 @@ import { cn } from "cn"
 import { getIconForLanguageExtension } from "./icons"
 import { Note } from "./note"
 import { PackageManagerTabs } from "@/components/shared/package-manager-tabs"
-import { Kbd } from "../ui/kbd"
+import { Kbd } from "@/components/ui/kbd"
 
 type TableData = {
   headers: string[]
