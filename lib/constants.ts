@@ -8,6 +8,8 @@ export const PORTFOLIO_URL = "https://www.akkal.me"
 
 export const GITHUB_URL = `https://github.com/${GITHUB_USERNAME}`
 
+export const GITHUB_REPO_URL = `https://github.com/${GITHUB_USERNAME}/akkal.me`
+
 export const LINKEDIN_URL = `https://www.linkedin.com/in/${LINKEDIN_USERNAME}-854273378`
 
 export const X_URL = `https://x.com/${X_USERNAME}`
