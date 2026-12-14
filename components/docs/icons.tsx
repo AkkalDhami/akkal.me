@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils"
-import { FadersIcon, FileIcon } from "@phosphor-icons/react/ssr"
+import { FadersIcon, FileIcon, TerminalIcon } from "@phosphor-icons/react/ssr"
 
 type IconProps = React.HTMLAttributes<SVGElement>
 
@@ -1647,6 +1647,9 @@ export function getIconForLanguageExtension({
   }
   if (name?.includes("github")) {
     return <LanguageIcons.github className={cn("size-4", className)} />
+  }
+  if (name?.includes("husky")) {
+    return <TerminalIcon className={cn("size-4 text-emerald-500", className)} />
   }
   if (name?.includes("git")) {
     return <LanguageIcons.git className={cn("size-4", className)} />

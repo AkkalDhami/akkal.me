@@ -1,6 +1,7 @@
 import Link from "next/link"
 import type { Route } from "next"
 import type { DocEntry } from "@/lib/docs"
+import { sliceContent } from "@/utils/slice-content"
 
 // const sectionLabels: Record<DocSectionType, string> = {
 //   networking: "Networking",
@@ -57,7 +58,9 @@ export function DocBreadcrumbs({ doc }: { doc: DocEntry }) {
 
     const isCurrentPage = index === segments.length - 1
     items.push({
-      label: isCurrentPage ? doc.metadata.title : formatSegment(segment),
+      label: isCurrentPage
+        ? sliceContent(doc.metadata.title, 33)
+        : formatSegment(segment),
       ...(!isCurrentPage ? { href: getDocHref(pathParts.join("/")) } : {}),
     })
   })
