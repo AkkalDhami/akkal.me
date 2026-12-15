@@ -31,7 +31,7 @@ export function MdxDetailPage({
       {breadcrumbs}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-6">
-          <Heading className="tracking-tighter">{title}</Heading>
+          <Heading>{title}</Heading>
           {actions && <div className="flex items-center gap-3">{actions}</div>}
         </div>
         <SubHeading>{description}</SubHeading>
