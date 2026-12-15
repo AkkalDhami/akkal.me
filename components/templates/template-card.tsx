@@ -14,6 +14,7 @@ import {
 import { SubHeading } from "@/components/ui/sub-heading"
 import { TechStack } from "@/components/shared/tech-stack"
 import type { ITemplate } from "@/components/templates/template-section"
+import { BrowserThumbnail } from "@/components/shared/browser-thumbnail"
 
 export function TemplateCard({
   template,
@@ -172,15 +173,11 @@ function CompactTemplateCard({ template }: { template: ITemplate }) {
 
 function TemplatePreview({ template }: { template: ITemplate }) {
   const preview = (
-    <div className="relative aspect-video overflow-hidden rounded-lg border">
-      <Image
-        src={template.thumbnail}
-        alt={`${template.title} preview`}
-        fill
-        sizes="(max-width: 42rem) 100vw, 42rem"
-        className="object-cover"
-      />
-    </div>
+    <BrowserThumbnail
+      src={template.thumbnail}
+      alt={`${template.title} preview`}
+      url={template.liveUrl}
+    />
   )
 
   if (!template.liveUrl) {

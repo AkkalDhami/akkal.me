@@ -52,7 +52,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   const projectUrl = absoluteUrl(getProjectPath(project.slug))
   const images = project.metadata.images
-  console.log({ images })
   return (
     <MdxDetailPage
       id="projects"

@@ -1,6 +1,5 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
 import type { Route } from "next"
 import {
@@ -22,6 +21,7 @@ import {
   type ChevronsUpDownIconHandle,
 } from "@/components/ui/chevrons-up-down-icon"
 import { cn } from "cn"
+import { BrowserThumbnail } from "@/components/shared/browser-thumbnail"
 
 type ProjectCardProps = {
   href: Route
@@ -98,15 +98,11 @@ export function ProjectCard({
           aria-label={`View ${title} project`}
           className="block"
         >
-          <div className="relative aspect-video overflow-hidden rounded-lg bg-muted">
-            <Image
-              src={image}
-              alt={`${title} preview`}
-              fill
-              sizes="(max-width: 42rem) 100vw, 42rem"
-              className="object-cover"
-            />
-          </div>
+          <BrowserThumbnail
+            src={image}
+            alt={`${title} preview`}
+            url={liveUrl || href}
+          />
         </Link>
       )}
 
@@ -297,15 +293,11 @@ function CompactProjectCard({
                     aria-label={`View ${title} project`}
                     className="block"
                   >
-                    <div className="relative aspect-video overflow-hidden rounded-lg border">
-                      <Image
-                        src={image}
-                        alt={`${title} preview`}
-                        fill
-                        sizes="(max-width: 42rem) 100vw, 42rem"
-                        className="object-cover"
-                      />
-                    </div>
+                    <BrowserThumbnail
+                      src={image}
+                      alt={`${title} preview`}
+                      url={liveUrl || href}
+                    />
                   </Link>
                 )}
                 <SubHeading as="p">{description}</SubHeading>
