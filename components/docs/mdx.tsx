@@ -7,10 +7,12 @@ import remarkGfm from "remark-gfm"
 import { MDXCodeBlock } from "@/components/docs/mdx-code-block"
 import { DocTopics } from "@/components/docs/doc-topics"
 import { ImageZoom } from "@/components/shared/image-zoom"
+import { OSLayers } from "@/components/visuals/os-layers"
+import { PackageManagerTabs } from "@/components/shared/package-manager-tabs"
 import { cn } from "cn"
 import { getIconForLanguageExtension } from "./icons"
 import { Note } from "./note"
-import { PackageManagerTabs } from "@/components/shared/package-manager-tabs"
+
 import { Kbd } from "@/components/ui/kbd"
 import { Output } from "./output"
 
@@ -373,6 +375,7 @@ const components = {
   PackageManagerTabs,
   Kbd,
   Output,
+  OSLayers,
 }
 
 export function CustomMDX(props: MDXRemoteProps) {
