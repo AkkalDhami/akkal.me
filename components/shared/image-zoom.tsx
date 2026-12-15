@@ -151,7 +151,7 @@ export function ImageZoom({ src, alt, children, className }: ImageZoomProps) {
                   </motion.button>
                   <motion.div
                     variants={itemVariants}
-                    className="relative h-[min(84vh,56rem)] w-[min(92vw,80rem)]"
+                    className="relative h-[min(84vh,56rem)] w-[min(92vw,80rem)] overflow-hidden rounded-md"
                   >
                     <Image
                       src={src}

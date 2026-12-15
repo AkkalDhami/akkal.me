@@ -34,7 +34,9 @@ export function TemplateCard({
       {thumbnail && <TemplatePreview template={template} />}
 
       <div className="space-y-5 pt-5">
-        <SubHeading as="h3">{title}</SubHeading>
+        <SubHeading as="h3" className="truncate">
+          {title}
+        </SubHeading>
         <SubHeading>{description}</SubHeading>
         {technologies.length > 0 && (
           <TechStack
@@ -90,7 +92,7 @@ function CompactTemplateCard({ template }: { template: ITemplate }) {
               <span className="size-8 shrink-0 rounded-md bg-primary" />
             )}
             <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2">
-              <span className="font-medium text-foreground group-hover:text-primary">
+              <span className="truncate font-medium text-foreground group-hover:text-primary">
                 {title}
               </span>
               <span aria-hidden="true" className="text-muted-foreground/50">
