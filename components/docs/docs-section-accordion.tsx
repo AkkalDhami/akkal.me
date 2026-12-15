@@ -125,9 +125,9 @@ export function DocsSectionAccordion({
             {open && (
               <motion.div
                 key="topics"
-                initial={{ opacity: 0, height: 0, y: 8 }}
-                animate={{ opacity: 1, height: "auto", y: 0 }}
-                exit={{ opacity: 0, height: 0, y: 8 }}
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
                 transition={{ duration: 0.25, ease: "easeInOut" }}
                 className="overflow-hidden"
               >
@@ -169,7 +169,7 @@ export function DocsFolderAccordion({
   }, [open])
 
   return (
-    <div className={cn("space-y-5 ps-0 sm:ps-2", className)}>
+    <div className={cn("space-y-5 ps-0 sm:ps-0", className)}>
       <div className="group flex items-start gap-3">
         {href ? (
           <div className="flex w-full min-w-0 flex-1 flex-col gap-1">
@@ -216,9 +216,9 @@ export function DocsFolderAccordion({
           <AnimatePresence initial={false}>
             {open && (
               <motion.div
-                initial={{ opacity: 0, height: 0, y: 8 }}
-                animate={{ opacity: 1, height: "auto", y: 0 }}
-                exit={{ opacity: 0, height: 0, y: 8 }}
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
                 transition={{ duration: 0.25, ease: "easeInOut" }}
                 className="space-y-3 overflow-hidden ps-0 sm:ps-0"
               >
