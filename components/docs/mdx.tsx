@@ -205,7 +205,7 @@ function RoundedImage(props: ImageProps) {
       <Image
         {...props}
         alt={props.alt}
-        className={cn("rounded-lg", props.className)}
+        className={cn("rounded-lg border", props.className)}
       />
     </ImageZoom>
   )

@@ -16,6 +16,7 @@ import {
 import { formatDate, getDocBySlug, getDocs, getDocsBySection } from "@/lib/docs"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
+import { CalendarBlankIcon } from "@phosphor-icons/react/ssr"
 
 type DocsParams = {
   slug?: string[]
@@ -134,7 +135,12 @@ export default async function DocsPage({ params }: DocsPageProps) {
         }
         headerContent={
           doc.metadata.publishedAt && (
-            <SubHeading as="h5" className="text-right">
+            <SubHeading as="h5" className="flex items-center justify-end gap-1">
+              <CalendarBlankIcon
+                size={24}
+                weight="duotone"
+                className="size-4"
+              />
               {formatDate(doc.metadata.publishedAt, true)}
             </SubHeading>
           )
