@@ -1,12 +1,12 @@
 "use client"
 
-import Image from "next/image"
 import { useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
 import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react"
 import { ImageZoom } from "@/components/shared/image-zoom"
 import { Button } from "@/components/ui/button"
 import { Slider } from "@/components/ui/slider"
+import { BrowserThumbnail } from "@/components/shared/browser-thumbnail"
 
 type ProjectImageSliderProps = {
   images: string[]
@@ -27,7 +27,7 @@ export function ProjectImageSlider({ images, title }: ProjectImageSliderProps) {
 
   return (
     <div className="space-y-3">
-      <div className="relative aspect-video overflow-hidden rounded-xl border bg-muted">
+      <div className="relative aspect-4/3 overflow-hidden rounded-xl border bg-muted">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={image}
@@ -42,14 +42,20 @@ export function ProjectImageSlider({ images, title }: ProjectImageSliderProps) {
               alt={`${title} image ${activeIndex + 1}`}
               className="absolute inset-0 h-full w-full"
             >
-              <Image
+              <BrowserThumbnail
+                src={image}
+                priority={activeIndex === 0}
+                alt={`${title} preview`}
+                url={`/projects/${title.toLowerCase().replace(/\s+/g, "-")}`}
+              />
+              {/* <Image
                 src={image}
                 alt={`${title} image ${activeIndex + 1}`}
                 fill
                 sizes="(max-width: 42rem) 100vw, 42rem"
                 className="object-cover"
                 priority={activeIndex === 0}
-              />
+              /> */}
             </ImageZoom>
           </motion.div>
         </AnimatePresence>

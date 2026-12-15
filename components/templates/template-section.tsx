@@ -15,7 +15,7 @@ export const TEMPLATE_DATA: ITemplate[] = [
     title: "Minimalistic Portfolio",
     description:
       "A portfolio showcasing my projects, technical writing, and software engineering work.",
-    thumbnail: "/images/hero.png",
+    thumbnail: "/templates/temp-9.png",
     githubUrl: GITHUB_REPO_URL,
     liveUrl: PORTFOLIO_URL,
     technologies: [
