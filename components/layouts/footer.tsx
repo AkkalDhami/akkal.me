@@ -15,10 +15,10 @@ export const QUICK_LINKS = [
     label: "Writing",
     href: "/docs/writing",
   },
-  {
-    label: "Networking",
-    href: "/docs/networking",
-  },
+  // {
+  //   label: "Networking",
+  //   href: "/docs/networking",
+  // },
   {
     label: "OS",
     href: "/docs/os",
@@ -43,7 +43,7 @@ export function Footer({ className }: { className?: string }) {
                   href={"https://www.akkal.com.np"}
                   rel="noopener noreferrer"
                   target="_blank"
-                  className="font-normal hover:text-foreground hover:underline"
+                  className="font-normal underline-offset-2 hover:text-foreground hover:underline"
                 >
                   {getWebsiteHostname("https://www.akkal.com.np")}
                 </Link>
