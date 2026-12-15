@@ -278,7 +278,19 @@ export function getDocBySlug(slug: string[]): DocEntry | undefined {
   return getDocs().find((doc) => doc.slug === route || doc.legacySlug === route)
 }
 
-export function formatDate(date: string, includeRelative = false): string {
+export function formatDate(
+  date: string,
+  includeRelative = false,
+  options?: Intl.DateTimeFormatOptions
+): string {
+  const defaultOptions: Intl.DateTimeFormatOptions = {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  }
+
+  options = { ...defaultOptions, ...options }
+
   const targetDate = new Date(
     /^\d{4}-\d{2}-\d{2}$/.test(date) ? `${date}T00:00:00.000Z` : date
   )
@@ -286,12 +298,7 @@ export function formatDate(date: string, includeRelative = false): string {
     throw new RangeError(`Invalid date: ${date}`)
   }
 
-  const fullDate = new Intl.DateTimeFormat("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(targetDate)
+  const fullDate = new Intl.DateTimeFormat("en-US", options).format(targetDate)
 
   if (!includeRelative) {
     return fullDate
