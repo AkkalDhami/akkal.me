@@ -50,6 +50,7 @@ function renderDocTree(node: DocTreeNode, section: DocSectionType): ReactNode {
     <>
       {node.documents.map((doc) => (
         <WritingCard
+          variant="minimal"
           key={doc.slug}
           metadata={doc.metadata}
           section={section}

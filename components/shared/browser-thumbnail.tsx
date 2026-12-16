@@ -3,7 +3,6 @@
 import Image from "next/image"
 
 import { cn } from "@/lib/utils"
-import { LockIcon } from "@phosphor-icons/react"
 
 export interface BrowserThumbnailProps {
   /** Screenshot source (static import or URL). */
@@ -91,7 +90,6 @@ export function BrowserThumbnail({
                 lineHeight: 1,
               }}
             >
-              <LockIcon aria-hidden="true" size={18} className="size-1.5" />
               {url}
             </div>
           </div>
