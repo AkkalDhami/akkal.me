@@ -22,9 +22,21 @@ export function PageSection({
       {children}
 
       <div className="flex items-center justify-center gap-2 pt-6 pb-4 text-muted-primary">
-        <StarIcon size={24} weight="fill" className="size-4 text-green-500" />
-        <StarIcon size={24} weight="fill" className="size-4 text-orange-500" />
-        <StarIcon size={24} weight="fill" className="size-4 text-amber-500" />
+        <StarIcon
+          size={24}
+          weight="duotone"
+          className="size-4 text-green-500"
+        />
+        <StarIcon
+          size={24}
+          weight="duotone"
+          className="size-4 text-orange-500"
+        />
+        <StarIcon
+          size={24}
+          weight="duotone"
+          className="size-4 text-amber-500"
+        />
       </div>
     </Section>
   )
