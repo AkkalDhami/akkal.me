@@ -10,6 +10,7 @@ import {
   DEFAULT_TITLE,
   PROFILE_PAGE_JSON_LD,
 } from "@/lib/site"
+import { WritingSection } from "@/components/home/writing-section"
 
 export const metadata = createMetadata({
   title: DEFAULT_TITLE,
@@ -40,6 +41,8 @@ export default function Page() {
           <ProjectList projects={getProjects()} variant="compact" />
         </PageSection>
         <TemplateSection variant="compact" />
+        <WritingSection section="writing" />
+        <WritingSection section="os" />
       </Container>
     </>
   )
