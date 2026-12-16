@@ -3,13 +3,15 @@ import Image, { type ImageProps } from "next/image"
 import { MDXRemote, type MDXRemoteProps } from "next-mdx-remote/rsc"
 import React, { type ComponentPropsWithoutRef, type ReactNode } from "react"
 import { Route } from "next"
+import { cn } from "cn"
 import remarkGfm from "remark-gfm"
 import { MDXCodeBlock } from "@/components/docs/mdx-code-block"
 import { DocTopics } from "@/components/docs/doc-topics"
 import { ImageZoom } from "@/components/shared/image-zoom"
 import { OSLayers } from "@/components/visuals/os-layers"
 import { PackageManagerTabs } from "@/components/shared/package-manager-tabs"
-import { cn } from "cn"
+import { MemoryHierarchy } from "@/components/visuals/memory-hierarchy"
+import { InstructionCycle } from "@/components/visuals/instruction-cycle"
 import { getIconForLanguageExtension } from "./icons"
 import { Note } from "./note"
 
@@ -376,6 +378,8 @@ const components = {
   Kbd,
   Output,
   OSLayers,
+  MemoryHierarchy,
+  InstructionCycle,
 }
 
 export function CustomMDX(props: MDXRemoteProps) {
