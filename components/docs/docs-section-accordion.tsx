@@ -26,6 +26,7 @@ export function DocsSectionAccordion({
   href,
   label,
   section,
+  open: initialOpen = false,
 }: {
   children: ReactNode
   count: number
@@ -33,8 +34,9 @@ export function DocsSectionAccordion({
   href?: Route
   label: string
   section: DocSectionType
+  open?: boolean
 }) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(initialOpen)
   const contentId = useId()
   const iconRef = useRef<ChevronsUpDownIconHandle>(null)
   const sectionIcon =

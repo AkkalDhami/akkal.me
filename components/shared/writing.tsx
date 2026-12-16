@@ -82,13 +82,36 @@ function renderDocTree(node: DocTreeNode, section: DocSectionType): ReactNode {
   )
 }
 
-export function Writings() {
-  const docsBySection = getDocs().reduce((sections, doc) => {
+export function Writings({
+  open,
+  section: scopedSection,
+}: {
+  open?: boolean
+  section?: DocSectionType
+}) {
+  const docs = getDocs().filter(
+    (doc) => !scopedSection || doc.section === scopedSection
+  )
+  const docsBySection = docs.reduce((sections, doc) => {
     const docs = sections.get(doc.section) ?? []
     docs.push(doc)
     sections.set(doc.section, docs)
     return sections
   }, new Map<DocSectionType, ReturnType<typeof getDocs>>())
+
+  if (scopedSection) {
+    const sectionIndex = docs.find(
+      (doc) => doc.isIndex && doc.slug === scopedSection
+    )
+    const sectionDocs = docs.filter((doc) => doc !== sectionIndex)
+    if (!sectionDocs.length) return null
+
+    const docTree = createDocTree(sectionDocs, scopedSection)
+
+    return (
+      <div className="space-y-3">{renderDocTree(docTree, scopedSection)}</div>
+    )
+  }
 
   return (
     <div className="space-y-6">
@@ -107,6 +130,7 @@ export function Writings() {
         return (
           <DocsSectionAccordion
             key={section}
+            open={open}
             section={section}
             label={sectionTitle}
             description={sectionIndex?.metadata.description}
