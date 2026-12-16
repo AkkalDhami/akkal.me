@@ -201,7 +201,7 @@ function CustomLink(props: AnchorProps) {
 
 function RoundedImage(props: ImageProps) {
   return (
-    <ImageZoom src={props.src} alt={props.alt}>
+    <ImageZoom src={props.src} alt={props.alt} className="mt-4">
       <Image
         {...props}
         alt={props.alt}

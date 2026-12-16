@@ -38,7 +38,6 @@ function renderTopics(parentSlug: string, docs: DocEntry[]): ReactNode {
         section={topic.section}
         slug={topic.slug}
         variant="minimal"
-        index={i + 1}
       />
     )
   })
