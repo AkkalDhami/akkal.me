@@ -95,7 +95,7 @@ export function AboutSection() {
           I&apos;d love to connect, whether it&apos;s about work, collaboration,
           or just a chat. You can explore my code on{" "}
           <InlineLink href={GITHUB_URL}>GitHub</InlineLink>, connect with me on{" "}
-          <InlineLink href={LINKEDIN_URL}>LinkedIn</InlineLink>, follow me on{" "}
+          <InlineLink href={LINKEDIN_URL}>LinkedIn</InlineLink>,{" "}
           <InlineLink href={X_URL}>X(Twitter)</InlineLink>, find me on{" "}
           <InlineLink href={DISCORD_URL}>Discord</InlineLink>, or see what
           I&apos;m reading on{" "}
