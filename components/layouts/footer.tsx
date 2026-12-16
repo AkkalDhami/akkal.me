@@ -82,9 +82,22 @@ export function Footer({ className }: { className?: string }) {
 
       <SocialLinks />
 
-      <p className="text-sm text-muted-foreground">
-        © {new Date().getFullYear()} {NAME}. All rights reserved.
-      </p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-muted-foreground">
+          © {new Date().getFullYear()} {NAME}. All rights reserved.
+        </p>
+        <p className="text-sm text-muted-foreground">
+          Inspired by{" "}
+          <Link
+            href="https://www.designerdada.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-foreground underline underline-offset-4 hover:decoration-dashed focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+          >
+            Akash Bhadange
+          </Link>
+        </p>
+      </div>
 
       <p className="m-0 mb-[-0.2em] bg-linear-to-b from-foreground/15 to-transparent to-95% bg-clip-text pt-6 text-center font-serif text-[clamp(8rem,12vw,12rem)] leading-none whitespace-nowrap text-transparent select-none">
         {APP_NAME.split(" ")[0]}
