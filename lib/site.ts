@@ -14,7 +14,7 @@ export const CREATOR_URL = PORTFOLIO_URL
 export const SITE_URL = new URL(PORTFOLIO_URL).origin
 export const APP_NAME = CREATOR_NAME
 
-export const DEFAULT_TITLE = "Akkal Dhami | Full-Stack Developer in Nepal"
+export const DEFAULT_TITLE = "Akkal Dhami | Full-Stack Developer"
 export const DEFAULT_DESCRIPTION =
   "Akkal Dhami is a full-stack developer in Kathmandu, Nepal, building fast, accessible web experiences with React, Next.js, TypeScript, and Node.js."
 export const CREATOR_DESCRIPTION =

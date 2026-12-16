@@ -11,7 +11,7 @@ export function Navbar() {
   const pathname = usePathname()
 
   return (
-    <div className="sticky top-0 left-0 z-40 mt-4 w-full bg-background py-2">
+    <div className="sticky top-0 left-0 z-20 mt-4 w-full bg-background py-2">
       <nav className="mx-auto flex w-full max-w-2xl flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-4">
           {menuItems.map((item) => {
