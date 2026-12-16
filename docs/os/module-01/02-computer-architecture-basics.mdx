@@ -134,11 +134,13 @@ What happens when an interrupt arrives:
 
 1. The CPU finishes its current instruction.
 2. It saves what it was doing (PC and registers).
-3. It jumps to a special function called an **interrupt handler** (ISR).
+3. It jumps to a special function called an **interrupt handler** (ISR: Interrupt Service Routine).
 4. The handler deals with the device, for example it reads the key you pressed.
 5. The CPU restores what it saved and continues the old program.
 
 Interrupts are how the OS stays in control. A timer interrupt, for example, is how the OS takes the CPU back from a program so it can give the CPU to another one.
+
+**ISR (Interrupt Service Routine)** is a small function in the OS (usually in a device driver) that runs when an interrupt happens. Its job is to quickly deal with whatever caused the interrupt.
 
 ## Try it yourself
 
