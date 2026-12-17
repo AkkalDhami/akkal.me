@@ -8,15 +8,17 @@ import remarkGfm from "remark-gfm"
 import { MDXCodeBlock } from "@/components/docs/mdx-code-block"
 import { DocTopics } from "@/components/docs/doc-topics"
 import { ImageZoom } from "@/components/shared/image-zoom"
-import { OSLayers } from "@/components/visuals/os-layers"
 import { PackageManagerTabs } from "@/components/shared/package-manager-tabs"
+import { Kbd } from "@/components/ui/kbd"
+
+import { Note } from "./note"
+import { Output } from "./output"
+import { getIconForLanguageExtension } from "./icons"
+
+import { OSLayers } from "@/components/visuals/os-layers"
 import { MemoryHierarchy } from "@/components/visuals/memory-hierarchy"
 import { InstructionCycle } from "@/components/visuals/instruction-cycle"
-import { getIconForLanguageExtension } from "./icons"
-import { Note } from "./note"
-
-import { Kbd } from "@/components/ui/kbd"
-import { Output } from "./output"
+import { SyscallFlow } from "@/components/visuals/syscall-flow"
 
 type TableData = {
   headers: string[]
@@ -380,6 +382,7 @@ const components = {
   OSLayers,
   MemoryHierarchy,
   InstructionCycle,
+  SyscallFlow,
 }
 
 export function CustomMDX(props: MDXRemoteProps) {

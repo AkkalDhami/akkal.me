@@ -60,7 +60,7 @@
       color: var(--color-foreground, currentColor);
       font-weight: 500;
       margin-block-end: 0;
-      letter-spacing: 0.025em;
+      letter-spacing: 0.018em;
     }
     &:where(h1) {
       font-size: 1.3rem;
