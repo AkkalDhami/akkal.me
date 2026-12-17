@@ -7,6 +7,7 @@ import { cn } from "cn"
 import remarkGfm from "remark-gfm"
 import { MDXCodeBlock } from "@/components/docs/mdx-code-block"
 import { DocTopics } from "@/components/docs/doc-topics"
+import { DocSectionStats } from "@/components/docs/doc-section-stats"
 import { ImageZoom } from "@/components/shared/image-zoom"
 import { PackageManagerTabs } from "@/components/shared/package-manager-tabs"
 import { Kbd } from "@/components/ui/kbd"
@@ -373,6 +374,7 @@ const components = {
   Note,
   Code,
   DocTopics,
+  DocSectionStats,
   figcaption: CodeCaption,
   Step,
   Steps,
