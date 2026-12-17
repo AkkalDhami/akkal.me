@@ -20,7 +20,8 @@ export const DAILY_DEV_URL = `https://app.daily.dev/${DAILY_DEV_USERNAME}`
 
 export const DISCORD_USERNAME = "akkaldhami"
 
-export const DISCORD_URL = `https://discord.com/users/1364265336714563625`
+export const DISCORD_URL = `https://discord.com/users/1364262892274192436`
+// export const DISCORD_URL = `https://discord.com/users/1364265336714563625`
 
 export const EMAIL = "dhamiakkal21@gmail.com"
 
