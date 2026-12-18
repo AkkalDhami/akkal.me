@@ -143,8 +143,8 @@ export function BounceSidebar({
               }}
               role="presentation"
               data-slot="bounce-sidebar-heading"
-              style={{ color: dotColor }}
-              className="line-clamp-1 px-1 pt-7 pb-1 text-xs font-medium tracking-[0.14em] text-muted-primary uppercase first:pt-0"
+              // style={{ color: dotColor }}
+              className="line-clamp-1 px-1 pb-1 text-xs font-medium tracking-[0.14em] text-muted-primary uppercase first:pt-0"
             >
               {label}
             </li>
