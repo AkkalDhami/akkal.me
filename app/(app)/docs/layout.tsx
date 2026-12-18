@@ -1,3 +1,4 @@
+import React from "react"
 import {
   DocsSidebar,
   type DocsSidebarGroup,
@@ -5,7 +6,6 @@ import {
 import { Container } from "@/components/ui/container"
 import { MODULE_SECTIONS } from "@/lib/constants"
 import { getDocs, type DocSectionType } from "@/lib/docs"
-import React from "react"
 
 function formatSection(section: DocSectionType) {
   return section
@@ -48,7 +48,7 @@ export default function layout({ children }: { children: React.ReactNode }) {
         className="hidden bg-background lg:block"
         aria-label="Documentation"
       >
-        <div className="fixed top-20 z-50 max-h-[calc(100dvh-7rem)] scrollbar-thin overflow-y-auto pt-6 pb-8">
+        <div className="fixed top-8 z-50 max-h-[calc(100dvh-7rem)] scrollbar-thin overflow-y-auto pt-6 pb-8">
           <DocsSidebar groups={getDocsSidebarGroups()} />
         </div>
       </aside>
