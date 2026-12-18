@@ -1,4 +1,3 @@
-import { BookOpenIcon, SquaresFourIcon } from "@phosphor-icons/react/ssr"
 import Stat from "./stat"
 import { getDocs, type DocSectionType } from "@/lib/docs"
 
@@ -31,9 +30,9 @@ export function DocSectionStats({
       ).size
 
   return (
-    <div className="not-typeset space-y-2">
-      <Stat icon={SquaresFourIcon} label="Total Modules" value={modules} />
-      <Stat icon={BookOpenIcon} label="Total Chapters" value={chapters} />
+    <div className="not-typeset item-center mt-0! mb-4 flex flex-wrap gap-2">
+      {modules > 0 && <Stat label="Total Modules" value={modules} />}
+      <Stat label="Total Chapters" value={chapters} />
     </div>
   )
 }

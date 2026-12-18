@@ -1,7 +1,7 @@
 import type { Icon as PhosphorIcon } from "@phosphor-icons/react"
 
 interface StatProps {
-  icon: PhosphorIcon
+  icon?: PhosphorIcon
   label: string
   value: number
 }
@@ -9,7 +9,7 @@ interface StatProps {
 export default function Stat({ icon: Icon, label, value }: StatProps) {
   return (
     <p className="flex items-center gap-2 text-sm text-muted-foreground">
-      <Icon size={16} weight="duotone" />
+      {Icon && <Icon size={16} weight="duotone" />}
       {label}: <span className="font-medium text-foreground">{value}</span>
     </p>
   )

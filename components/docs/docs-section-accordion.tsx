@@ -174,7 +174,7 @@ export function DocsFolderAccordion({
     <div className={cn("space-y-5 ps-0 sm:ps-0", className)}>
       <div className="group flex items-start gap-3">
         {href ? (
-          <div className="flex w-full min-w-0 flex-1 flex-col gap-1">
+          <div className="flex w-full min-w-0 flex-1 flex-col gap-2">
             <Link
               href={href}
               className="min-w-0 flex-1 space-y-3 py-2 underline-offset-4 hover:underline"
