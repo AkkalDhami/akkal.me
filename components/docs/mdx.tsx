@@ -20,6 +20,8 @@ import { OSLayers } from "@/components/visuals/os-layers"
 import { MemoryHierarchy } from "@/components/visuals/memory-hierarchy"
 import { InstructionCycle } from "@/components/visuals/instruction-cycle"
 import { SyscallFlow } from "@/components/visuals/syscall-flow"
+import { BootProcess } from "@/components/visuals/boot-process"
+import { KernelStructures } from "@/components/visuals/kernel-structures"
 
 type TableData = {
   headers: string[]
@@ -385,6 +387,8 @@ const components = {
   MemoryHierarchy,
   InstructionCycle,
   SyscallFlow,
+  BootProcess,
+  KernelStructures,
 }
 
 export function CustomMDX(props: MDXRemoteProps) {
