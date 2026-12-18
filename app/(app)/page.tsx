@@ -11,6 +11,7 @@ import {
   PROFILE_PAGE_JSON_LD,
 } from "@/lib/site"
 import { WritingSection } from "@/components/home/writing-section"
+import { GitHubActivitySection } from "@/components/shared/github-activity-section"
 
 export const metadata = createMetadata({
   title: DEFAULT_TITLE,
@@ -33,6 +34,7 @@ export default function Page() {
       />
       <Container>
         <AboutSection />
+
         <PageSection
           id="projects"
           title="Projects"
@@ -43,6 +45,13 @@ export default function Page() {
         <TemplateSection variant="compact" />
         <WritingSection section="writing" />
         <WritingSection section="os" />
+        <PageSection
+          id="github-activity"
+          title="GitHub Activity"
+          description="A summary of my github contributions over the years."
+        >
+          <GitHubActivitySection username="akkaldhami" />
+        </PageSection>
       </Container>
     </>
   )

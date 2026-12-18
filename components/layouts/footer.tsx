@@ -8,6 +8,7 @@ import { APP_NAME, getWebsiteHostname } from "@/lib/site"
 import { menuItems } from "@/lib/menu-items"
 import type { Route } from "next"
 import { SocialLinks } from "@/components/shared/social-links"
+import { CurrentTime } from "../shared/current-time"
 
 export const QUICK_LINKS = [
   ...menuItems,
@@ -97,6 +98,10 @@ export function Footer({ className }: { className?: string }) {
             Akash Bhadange
           </Link>
         </p>
+      </div>
+
+      <div className="flex items-center justify-center">
+        <CurrentTime />
       </div>
 
       <p className="m-0 mb-[-0.2em] bg-linear-to-b from-foreground/15 to-transparent to-95% bg-clip-text pt-6 text-center font-serif text-[clamp(8rem,12vw,12rem)] leading-none whitespace-nowrap text-transparent select-none">
