@@ -180,7 +180,7 @@ export function DocsFolderAccordion({
               className="min-w-0 flex-1 space-y-3 py-2 underline-offset-4 hover:underline"
             >
               <SubHeading
-                as="h4"
+                as="h3"
                 className="text-foreground group-hover:text-primary"
               >
                 {label}
@@ -190,7 +190,7 @@ export function DocsFolderAccordion({
           </div>
         ) : (
           <div className="flex-1 space-y-5 py-2">
-            <SubHeading as="h4" className="text-foreground">
+            <SubHeading as="h3" className="text-foreground">
               {label}
             </SubHeading>
             {description && <SubHeading as="p">{description}</SubHeading>}
