@@ -31,9 +31,9 @@ export function WritingCard({
         <div className="space-y-1">
           <div className="flex items-center justify-between gap-2">
             <SubHeading
-              as="h4"
+              as="h3"
               className={cn(
-                "line-clamp-1 text-muted-primary trim-none group-hover:text-primary",
+                "line-clamp-1 text-base text-muted-primary trim-none group-hover:text-primary",
                 variant === "minimal" &&
                   "underline-offset-4 group-hover:underline"
               )}
@@ -42,7 +42,7 @@ export function WritingCard({
             </SubHeading>
             <ArrowUpRightIcon className="size-4 shrink-0 text-muted-foreground group-hover:text-primary" />
           </div>
-          <SubHeading as="h5" className="line-clamp-1 trim-none">
+          <SubHeading as="p" className="line-clamp-1 text-sm trim-none">
             {metadata.description}
           </SubHeading>
         </div>
