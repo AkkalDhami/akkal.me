@@ -9,6 +9,8 @@ import {
   type Transition,
 } from "motion/react"
 import { cn } from "@/lib/utils"
+import Link from "next/link"
+import { GITHUB_URL } from "@/lib/constants"
 
 export type ContributionLevel = 0 | 1 | 2 | 3 | 4
 
@@ -32,7 +34,7 @@ const DEFAULT_MONTHS = 12
 const WEEKS_PER_MONTH = 365.25 / 12 / 7
 const STACK_LIMIT = 3
 const MIN_CARD_WIDTH = 320
-const MIN_LABEL_WEEKS = 3
+const MIN_LABEL_WEEKS = 1
 // the p-4 on the card, both sides; the width math below has to add it back
 const CARD_PADDING = 32
 
@@ -123,8 +125,9 @@ type PushEvent = {
   payload?: { commits?: unknown[] }
 }
 
-async function fetchCalendar(login: string) {
-  const res = await fetch(`${CALENDAR_API}/${login}?y=last`)
+async function fetchCalendar(login: string, year?: number) {
+  const yearParam = year ? `y=${year}` : "y=last"
+  const res = await fetch(`${CALENDAR_API}/${login}?${yearParam}`)
   if (!res.ok) return null
 
   const days: ApiDay[] = (await res.json())?.contributions ?? []
@@ -174,7 +177,7 @@ async function fetchRepos(login: string): Promise<RepoContribution[]> {
     })
 }
 
-function useGitHubUser(login?: string) {
+function useGitHubUser(login?: string, year?: number) {
   const [data, setData] = React.useState<{
     contributions: Contribution[]
     repos: RepoContribution[]
@@ -184,7 +187,7 @@ function useGitHubUser(login?: string) {
     if (!login) return
     let active = true
 
-    Promise.all([fetchCalendar(login), fetchRepos(login)])
+    Promise.all([fetchCalendar(login, year), fetchRepos(login)])
       .then(([contributions, repos]) => {
         if (active && contributions) setData({ contributions, repos })
       })
@@ -193,7 +196,7 @@ function useGitHubUser(login?: string) {
     return () => {
       active = false
     }
-  }, [login])
+  }, [login, year])
 
   return data
 }
@@ -357,7 +360,7 @@ const ContributionGrid = ({
               style={{ width: cellSize }}
             >
               {month && (
-                <span className="absolute top-0 left-0 text-[10px] leading-none text-foreground/40">
+                <span className="absolute top-0 left-0 text-xs leading-none text-muted-foreground">
                   {month}
                 </span>
               )}
@@ -377,7 +380,7 @@ const ContributionGrid = ({
               <motion.div
                 key={day.date}
                 onPointerEnter={hover(day)}
-                className="shrink-0 rounded-[3px] bg-foreground/[0.08]"
+                className="shrink-0 rounded-[3px] bg-foreground/8"
                 style={{ width: cellSize, height: cellSize }}
                 initial={reduceMotion ? false : { opacity: 0, scale: 0.4 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -500,6 +503,7 @@ export type GitHubActivityProps = React.ComponentProps<"div"> & {
   cellSize?: number
   months?: number
   showMonths?: boolean
+  showRepos?: boolean
   label?: string
   defaultOpen?: boolean
   open?: boolean
@@ -516,6 +520,7 @@ const GitHubActivity = ({
   cellSize = DEFAULT_CELL_SIZE,
   months = DEFAULT_MONTHS,
   showMonths = false,
+  showRepos = false,
   label = DEFAULT_LABEL,
   defaultOpen = false,
   open: openProp,
@@ -534,7 +539,7 @@ const GitHubActivity = ({
   }
 
   const needsFetch = !contributionsProp.length || !reposProp.length
-  const fetched = useGitHubUser(needsFetch ? username : undefined)
+  const fetched = useGitHubUser(needsFetch ? username : undefined, year)
   const placeholder = React.useMemo(
     () => (username ? emptyDays(weeksFor(months)) : []),
     [username, months]
@@ -564,7 +569,9 @@ const GitHubActivity = ({
 
   const parsedYear = Number(contributions.at(-1)?.date.slice(0, 4))
   const displayYear = year ?? (Number.isFinite(parsedYear) ? parsedYear : null)
-  const heading = `${total} contributions${displayYear ? ` in ${displayYear}` : ""}`
+  const heading = `${new Intl.NumberFormat("en-US", {}).format(
+    total
+  )} contributions${displayYear ? ` in ${displayYear}` : ""}`
 
   const gap = gapFor(cellSize)
   const columns = Math.min(
@@ -580,17 +587,13 @@ const GitHubActivity = ({
     <div
       data-slot="github-activity"
       className={cn(
-        "relative max-w-full overflow-hidden rounded-[28px] bg-white p-4 dark:bg-black",
-        repos.length > 0 && "pb-[76px]",
+        "relative max-w-full overflow-auto",
+        showRepos && repos.length > 0 && "pb-19",
         className
       )}
       style={{ width, ...style }}
       {...props}
     >
-      <p className="mb-4 px-1.5 text-base font-medium text-foreground">
-        {heading}
-      </p>
-
       <ContributionGrid
         contributions={contributions}
         scale={scale}
@@ -601,7 +604,19 @@ const GitHubActivity = ({
         reduceMotion={reduceMotion}
       />
 
-      {repos.length > 0 && (
+      <p className="mt-4 px-1.5 text-right text-sm font-medium text-muted-foreground">
+        {heading} on{" "}
+        <Link
+          href={GITHUB_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-2 hover:text-primary"
+        >
+          Github
+        </Link>
+      </p>
+
+      {showRepos && repos.length > 0 && (
         <motion.div
           layout
           id={`${uid}-panel`}
@@ -679,4 +694,3 @@ const GitHubActivity = ({
 }
 
 export { GitHubActivity }
-export default GitHubActivity
