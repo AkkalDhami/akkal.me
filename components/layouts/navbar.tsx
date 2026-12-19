@@ -6,8 +6,13 @@ import { isActiveLink } from "@/utils/link"
 import Link from "next/link"
 import { cn } from "cn"
 import { usePathname } from "next/navigation"
+import { CommandMenu } from "@/components/shared/command-menu"
 
-export function Navbar() {
+type NavbarProps = {
+  docsItems: { label: string; href: string }[]
+}
+
+export function Navbar({ docsItems }: NavbarProps) {
   const pathname = usePathname()
 
   return (
@@ -32,6 +37,7 @@ export function Navbar() {
           })}
         </div>
         <ThemeToggle />
+        <CommandMenu items={docsItems} />
       </nav>
     </div>
   )
