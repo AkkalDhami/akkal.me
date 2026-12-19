@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { GitHubActivity } from "@/components/ui/github-activity"
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 
 const YEARS = [2026, 2025, 2024]
 
@@ -27,7 +27,7 @@ export function GitHubActivitySection({
             onClick={() => setYear(y)}
             aria-pressed={year === y}
             className={cn(
-              `transition-color inline-flex items-center justify-center rounded-full border px-2.5 py-1 text-xs font-medium`,
+              `transition-color inline-flex items-center justify-center rounded-full border px-2 py-1 text-xs font-medium`,
               year === y
                 ? "bg-primary text-primary-foreground"
                 : "bg-muted text-muted-foreground hover:bg-muted/80"
@@ -37,7 +37,13 @@ export function GitHubActivitySection({
           </button>
         ))}
       </div>
-      <GitHubActivity username={username} year={year} showMonths months={12} />
+      <GitHubActivity
+        username={username}
+        year={year}
+        showMonths
+        months={12}
+        playable
+      />
     </div>
   )
 }

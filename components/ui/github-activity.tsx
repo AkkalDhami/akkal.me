@@ -1,3 +1,5 @@
+/* eslint-disable react-hooks/refs */
+/* eslint-disable react-hooks/set-state-in-effect */
 "use client"
 
 import * as React from "react"
@@ -33,7 +35,7 @@ const DEFAULT_LABEL = "Top contributions in:"
 const DEFAULT_MONTHS = 12
 const WEEKS_PER_MONTH = 365.25 / 12 / 7
 const STACK_LIMIT = 3
-const MIN_CARD_WIDTH = 320
+const MIN_CARD_WIDTH = 420
 const MIN_LABEL_WEEKS = 1
 // cells shrink to fit the container, but never below this
 const MIN_CELL_SIZE = 4
@@ -257,6 +259,353 @@ function useContainerWidth() {
   return [ref, width] as const
 }
 
+/* -------------------------------------------------------------------------- */
+/*  Snake: the graph itself is the playfield                                  */
+/* -------------------------------------------------------------------------- */
+
+type Point = { x: number; y: number }
+type GameStatus = "idle" | "playing" | "over" | "won"
+type Game = {
+  levels: number[][] // levels[column][row]; eaten cells are zeroed
+  counts: number[][]
+  snake: Point[] // head first
+  dir: Point
+  queue: Point[] // buffered turns, so fast key taps are not lost
+  score: number // contributions eaten
+  eaten: number
+  total: number
+}
+
+const ROWS = 7
+const START_TICK = 140 // ms per move, speeds up as the snake grows
+const MIN_TICK = 70
+const BEST_KEY = "github-snake-best"
+
+const KEYS: Record<string, Point> = {
+  ArrowUp: { x: 0, y: -1 },
+  ArrowDown: { x: 0, y: 1 },
+  ArrowLeft: { x: -1, y: 0 },
+  ArrowRight: { x: 1, y: 0 },
+  w: { x: 0, y: -1 },
+  s: { x: 0, y: 1 },
+  a: { x: -1, y: 0 },
+  d: { x: 1, y: 0 },
+}
+
+const formatNumber = (n: number) => new Intl.NumberFormat("en-US").format(n)
+
+// the last week of the current year is short, so fill it with empty cells
+// while playing, otherwise the snake would have a hole to fall through
+function padWeeks(weeks: Contribution[][]) {
+  return weeks.map((week) =>
+    week.length >= ROWS
+      ? week
+      : [
+          ...week,
+          ...Array.from({ length: ROWS - week.length }, (_, i) => ({
+            date: `pad-${i}`,
+            count: 0,
+            level: 0 as ContributionLevel,
+          })),
+        ]
+  )
+}
+
+function newGame(weeks: Contribution[][]): Game {
+  const levels = weeks.map((week) =>
+    Array.from({ length: ROWS }, (_, y) => week[y]?.level ?? 0)
+  )
+  const counts = weeks.map((week) =>
+    Array.from({ length: ROWS }, (_, y) => week[y]?.count ?? 0)
+  )
+
+  const y = Math.floor(ROWS / 2)
+  const snake = [
+    { x: 4, y },
+    { x: 3, y },
+    { x: 2, y },
+  ]
+  for (const part of snake) levels[part.x][part.y] = 0
+
+  const total = levels.reduce(
+    (sum, col) => sum + col.filter((level) => level > 0).length,
+    0
+  )
+
+  return {
+    levels,
+    counts,
+    snake,
+    dir: { x: 1, y: 0 },
+    queue: [],
+    score: 0,
+    eaten: 0,
+    total,
+  }
+}
+
+function step(game: Game): "ok" | "dead" | "won" {
+  const dir = game.queue.shift() ?? game.dir
+  game.dir = dir
+
+  const cols = game.levels.length
+  const head = game.snake[0]
+  // the grid wraps, so the snake leaves one edge and comes back on the other
+  const next = {
+    x: (head.x + dir.x + cols) % cols,
+    y: (head.y + dir.y + ROWS) % ROWS,
+  }
+
+  // the tail moves out of the way this tick, so it is safe to step onto
+  const body = game.snake.slice(0, -1)
+  if (body.some((part) => part.x === next.x && part.y === next.y)) return "dead"
+
+  game.snake.unshift(next)
+  if (game.levels[next.x][next.y] > 0) {
+    game.score += game.counts[next.x][next.y]
+    game.eaten += 1
+    game.levels[next.x][next.y] = 0
+    if (game.eaten >= game.total) return "won"
+  } else {
+    game.snake.pop()
+  }
+  return "ok"
+}
+
+function useSnakeGame(
+  weeks: Contribution[][],
+  observed: React.RefObject<HTMLElement | null>
+) {
+  const gameRef = React.useRef<Game | null>(null)
+  const swipeRef = React.useRef<Point | null>(null)
+  const [status, setStatus] = React.useState<GameStatus>("idle")
+  const [, setFrame] = React.useState(0)
+  const [best, setBest] = React.useState(0)
+
+  const padded = React.useMemo(() => padWeeks(weeks), [weeks])
+  // nothing to eat until the real data has loaded
+  const canPlay =
+    weeks.length >= 8 && weeks.some((week) => week.some((d) => d.level > 0))
+
+  React.useEffect(() => {
+    try {
+      setBest(Number(localStorage.getItem(BEST_KEY)) || 0)
+    } catch {}
+  }, [])
+
+  // switching year swaps the whole graph, so the running game ends
+  React.useEffect(() => {
+    gameRef.current = null
+    setStatus("idle")
+  }, [weeks])
+
+  const finish = React.useCallback((result: "dead" | "won") => {
+    const game = gameRef.current
+    if (!game) return
+    setStatus(result === "won" ? "won" : "over")
+    setBest((prev) => {
+      const next = Math.max(prev, game.score)
+      try {
+        localStorage.setItem(BEST_KEY, String(next))
+      } catch {}
+      return next
+    })
+  }, [])
+
+  const reset = React.useCallback(() => {
+    gameRef.current = null
+    setStatus("idle")
+  }, [])
+
+  const start = React.useCallback(() => {
+    if (!canPlay) return
+    gameRef.current = newGame(padded)
+    setStatus("playing")
+    setFrame((f) => f + 1)
+  }, [canPlay, padded])
+
+  const turn = React.useCallback((dir: Point) => {
+    const game = gameRef.current
+    if (!game) return
+    const last = game.queue.at(-1) ?? game.dir
+    const same = dir.x === last.x && dir.y === last.y
+    const reverse = dir.x === -last.x && dir.y === -last.y
+    if (same || reverse || game.queue.length >= 2) return
+    game.queue.push(dir)
+  }, [])
+
+  // one move per tick; each tick re-renders the cells that changed
+  React.useEffect(() => {
+    if (status !== "playing") return
+    let id = 0
+
+    const run = () => {
+      const game = gameRef.current
+      if (!game) return
+      const result = step(game)
+      setFrame((f) => f + 1)
+      if (result !== "ok") {
+        finish(result)
+        return
+      }
+      id = window.setTimeout(
+        run,
+        Math.max(MIN_TICK, START_TICK - game.snake.length * 0.35)
+      )
+    }
+
+    id = window.setTimeout(run, START_TICK)
+    return () => window.clearTimeout(id)
+  }, [status, finish])
+
+  // keyboard steering, only while a game is running
+  React.useEffect(() => {
+    if (status !== "playing") return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") return reset()
+      const key = event.key.length === 1 ? event.key.toLowerCase() : event.key
+      const dir = KEYS[key]
+      if (!dir) return
+      event.preventDefault() // arrows must not scroll the page mid-game
+      turn(dir)
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [status, turn, reset])
+
+  // scrolling the graph out of view ends the game instead of running unseen
+  React.useEffect(() => {
+    const el = observed.current
+    if (status !== "playing" || !el) return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) reset()
+    })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [status, observed, reset])
+
+  const swipe = {
+    onPointerDown: (event: React.PointerEvent) => {
+      swipeRef.current = { x: event.clientX, y: event.clientY }
+    },
+    onPointerMove: (event: React.PointerEvent) => {
+      const from = swipeRef.current
+      if (!from || status !== "playing") return
+      const dx = event.clientX - from.x
+      const dy = event.clientY - from.y
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 16) return
+      turn(
+        Math.abs(dx) > Math.abs(dy)
+          ? { x: Math.sign(dx), y: 0 }
+          : { x: 0, y: Math.sign(dy) }
+      )
+      swipeRef.current = { x: event.clientX, y: event.clientY }
+    },
+    onPointerUp: () => {
+      swipeRef.current = null
+    },
+    onPointerCancel: () => {
+      swipeRef.current = null
+    },
+  }
+
+  return {
+    status,
+    game: gameRef.current,
+    best,
+    canPlay,
+    weeks: status === "idle" ? weeks : padded,
+    start,
+    reset,
+    swipe,
+  }
+}
+
+const SnakeControls = ({
+  status,
+  score,
+  best,
+  canPlay,
+  onStart,
+  onReset,
+}: {
+  status: GameStatus
+  score: number
+  best: number
+  canPlay: boolean
+  onStart: () => void
+  onReset: () => void
+}) => {
+  const message =
+    status === "playing"
+      ? `${formatNumber(score)} contributions eaten`
+      : status === "over"
+        ? `Game over. Ate ${formatNumber(score)}, best ${formatNumber(best)}.`
+        : status === "won"
+          ? "You ate my entire year. Nothing left to commit."
+          : best > 0
+            ? `Best: ${formatNumber(best)} contributions`
+            : "Arrow keys, WASD or swipe to steer."
+
+  const pill =
+    "inline-flex shrink-0 items-center justify-center rounded-full border px-2 py-1 text-xs font-medium transition-colors"
+
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      {status === "playing" ? (
+        <button
+          type="button"
+          onClick={onReset}
+          className={cn(
+            pill,
+            "bg-muted text-muted-foreground hover:bg-muted/80"
+          )}
+        >
+          Quit
+        </button>
+      ) : (
+        <>
+          <button
+            type="button"
+            disabled={!canPlay}
+            onClick={(event) => {
+              // drop focus so space or enter mid-game cannot press it again
+              event.currentTarget.blur()
+              onStart()
+            }}
+            className={cn(
+              pill,
+              "bg-primary text-primary-foreground hover:opacity-90 disabled:opacity-50"
+            )}
+          >
+            {status === "idle" ? "Play snake" : "Play again"}
+          </button>
+          {status !== "idle" && (
+            <button
+              type="button"
+              onClick={onReset}
+              className={cn(
+                pill,
+                "bg-muted text-muted-foreground hover:bg-muted/80"
+              )}
+            >
+              Reset graph
+            </button>
+          )}
+        </>
+      )}
+      <span
+        aria-live="polite"
+        className="text-sm font-medium text-muted-foreground tabular-nums"
+      >
+        {message}
+      </span>
+    </div>
+  )
+}
+
+/* -------------------------------------------------------------------------- */
+
 const Tooltip = ({
   hovered,
   reduceMotion,
@@ -284,7 +633,7 @@ const Tooltip = ({
     >
       <motion.div
         ref={ref}
-        className="rounded-sm bg-foreground px-2 py-1 text-xs font-medium whitespace-nowrap text-background shadow-md"
+        className="rounded-md bg-foreground px-2 py-1 text-xs font-medium whitespace-nowrap text-background shadow-md"
         initial={reduceMotion ? false : { opacity: 0, scale: 0.94 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
@@ -297,31 +646,73 @@ const Tooltip = ({
   )
 }
 
+// memoised so a game tick only re-renders the cells that actually changed
+const GridCell = React.memo(function GridCell({
+  day,
+  cellSize,
+  levelStyle,
+  delay,
+  snake,
+  eaten,
+  reduceMotion,
+  onEnter,
+}: {
+  day: Contribution
+  cellSize: number
+  levelStyle: LevelStyle
+  delay: number
+  snake: number // 0 when the snake is not here, otherwise its opacity
+  eaten: boolean
+  reduceMotion: boolean | null
+  onEnter: (day: Contribution, el: HTMLElement) => void
+}) {
+  return (
+    <motion.div
+      onPointerEnter={(event) => onEnter(day, event.currentTarget)}
+      className="shrink-0 rounded-[3px] bg-foreground/8"
+      style={{ width: cellSize, height: cellSize }}
+      initial={reduceMotion ? false : { opacity: 0, scale: 0.4 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ ...CELL_FADE, delay: reduceMotion ? 0 : delay }}
+    >
+      <div
+        className={cn(
+          "h-full w-full rounded-[3px]",
+          snake > 0 && "bg-foreground"
+        )}
+        style={
+          snake > 0 ? { opacity: snake } : eaten ? { opacity: 0 } : levelStyle
+        }
+      />
+    </motion.div>
+  )
+})
+
 const ContributionGrid = ({
-  contributions,
+  weeks: visible,
   scale,
   cellSize: baseCellSize,
-  months,
   showMonths,
   label,
   reduceMotion,
+  status,
+  game,
+  swipe,
 }: {
-  contributions: Contribution[]
+  weeks: Contribution[][]
   scale: LevelStyle[]
   cellSize: number
-  months: number
   showMonths: boolean
   label: string
   reduceMotion: boolean | null
+  status: GameStatus
+  game: Game | null
+  swipe: ReturnType<typeof useSnakeGame>["swipe"]
 }) => {
-  const weeks = React.useMemo(() => toWeeks(contributions), [contributions])
   const gap = gapFor(baseCellSize)
   const [ref, containerWidth] = useContainerWidth()
   const [hovered, setHovered] = React.useState<HoveredDay>()
-
-  // show every week, never drop the oldest ones
-  const cap = Math.min(weeks.length, weeksFor(months))
-  const visible = weeks.slice(-cap)
+  const interactive = status === "idle"
 
   // shrink the cells so every week fits in the available width
   const fitted = containerWidth
@@ -331,9 +722,28 @@ const ContributionGrid = ({
 
   const sweepEnd = (visible.length - 1) * COLUMN_STAGGER + CELL_FADE.duration
 
-  const hover = (day: Contribution) => (event: React.PointerEvent) => {
-    const cell = event.currentTarget.getBoundingClientRect()
-    setHovered({ day, x: cell.left + cell.width / 2, y: cell.top })
+  const onEnter = React.useCallback(
+    (day: Contribution, el: HTMLElement) => {
+      if (!interactive) return
+      const cell = el.getBoundingClientRect()
+      setHovered({ day, x: cell.left + cell.width / 2, y: cell.top })
+    },
+    [interactive]
+  )
+
+  React.useEffect(() => {
+    if (!interactive) setHovered(undefined)
+  }, [interactive])
+
+  // snake segments by cell, fading from the head down to the tail
+  const snakeAt = new Map<number, number>()
+  if (game) {
+    const length = game.snake.length
+    game.snake.forEach((part, i) => {
+      const opacity =
+        i === 0 ? 1 : Math.round((0.85 - 0.4 * (i / length)) * 100) / 100
+      snakeAt.set(part.x * ROWS + part.y, opacity)
+    })
   }
 
   return (
@@ -377,29 +787,26 @@ const ContributionGrid = ({
 
       <div
         className="flex overflow-hidden"
-        style={{ gap }}
+        style={{ gap, touchAction: status === "playing" ? "none" : "auto" }}
         onPointerLeave={() => setHovered(undefined)}
+        {...swipe}
       >
         {visible.map((week, weekIndex) => (
           <div key={weekIndex} className="flex flex-col" style={{ gap }}>
-            {week.map((day) => (
-              <motion.div
+            {week.map((day, row) => (
+              <GridCell
                 key={day.date}
-                onPointerEnter={hover(day)}
-                className="shrink-0 rounded-xs bg-foreground/8"
-                style={{ width: cellSize, height: cellSize }}
-                initial={reduceMotion ? false : { opacity: 0, scale: 0.4 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{
-                  ...CELL_FADE,
-                  delay: reduceMotion ? 0 : weekIndex * COLUMN_STAGGER,
-                }}
-              >
-                <div
-                  className="h-full w-full rounded-xs"
-                  style={scale[day.level] ?? scale[0]}
-                />
-              </motion.div>
+                day={day}
+                cellSize={cellSize}
+                levelStyle={scale[day.level] ?? scale[0]}
+                delay={weekIndex * COLUMN_STAGGER}
+                snake={snakeAt.get(weekIndex * ROWS + row) ?? 0}
+                eaten={
+                  !!game && day.level > 0 && game.levels[weekIndex]?.[row] === 0
+                }
+                reduceMotion={reduceMotion}
+                onEnter={onEnter}
+              />
             ))}
           </div>
         ))}
@@ -452,7 +859,7 @@ const RepoRow = ({
   transition: Transition
 }) => {
   const className =
-    "flex items-center gap-3 rounded-xl mx-2 px-2 py-2 transition-colors hover:bg-foreground/5"
+    "flex items-center gap-3 rounded-lg mx-2 px-2 py-2 transition-colors hover:bg-foreground/5"
 
   const content = (
     <>
@@ -510,6 +917,8 @@ export type GitHubActivityProps = React.ComponentProps<"div"> & {
   months?: number
   showMonths?: boolean
   showRepos?: boolean
+  /** adds a "Play snake" button that turns the graph into the playfield */
+  playable?: boolean
   label?: string
   defaultOpen?: boolean
   open?: boolean
@@ -527,6 +936,7 @@ const GitHubActivity = ({
   months = DEFAULT_MONTHS,
   showMonths = false,
   showRepos = false,
+  playable = false,
   label = DEFAULT_LABEL,
   defaultOpen = false,
   open: openProp,
@@ -536,6 +946,7 @@ const GitHubActivity = ({
 }: GitHubActivityProps) => {
   const reduceMotion = useReducedMotion()
   const uid = React.useId()
+  const footerRef = React.useRef<HTMLDivElement>(null)
   const [openState, setOpenState] = React.useState(defaultOpen)
 
   const open = openProp ?? openState
@@ -579,6 +990,14 @@ const GitHubActivity = ({
     total
   )} contributions${displayYear ? ` in ${displayYear}` : ""}`
 
+  // every week of the year, never dropping the oldest ones
+  const weeks = React.useMemo(() => {
+    const all = toWeeks(contributions)
+    return all.slice(-Math.min(all.length, weeksFor(months)))
+  }, [contributions, months])
+
+  const snake = useSnakeGame(weeks, footerRef)
+
   const gap = gapFor(cellSize)
   const columns = Math.min(
     Math.ceil(contributions.length / 7),
@@ -600,26 +1019,43 @@ const GitHubActivity = ({
       {...props}
     >
       <ContributionGrid
-        contributions={contributions}
+        weeks={playable ? snake.weeks : weeks}
         scale={scale}
         cellSize={cellSize}
-        months={months}
         showMonths={showMonths}
         label={heading}
         reduceMotion={reduceMotion}
+        status={playable ? snake.status : "idle"}
+        game={playable ? snake.game : null}
+        swipe={snake.swipe}
       />
 
-      <p className="mt-4 px-1.5 text-right text-sm font-medium text-muted-foreground">
-        {heading} on{" "}
-        <Link
-          href={GITHUB_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline underline-offset-2 hover:text-primary"
-        >
-          Github
-        </Link>
-      </p>
+      <div
+        ref={footerRef}
+        className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2"
+      >
+        {playable && (
+          <SnakeControls
+            status={snake.status}
+            score={snake.game?.score ?? 0}
+            best={snake.best}
+            canPlay={snake.canPlay}
+            onStart={snake.start}
+            onReset={snake.reset}
+          />
+        )}
+        <p className="ml-auto text-right text-sm font-medium text-muted-foreground">
+          {heading} on{" "}
+          <Link
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2 hover:text-primary"
+          >
+            Github
+          </Link>
+        </p>
+      </div>
 
       {showRepos && repos.length > 0 && (
         <motion.div
