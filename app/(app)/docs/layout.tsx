@@ -34,6 +34,8 @@ function getDocsSidebarGroups(): DocsSidebarGroup[] {
         .map((doc) => ({
           label: doc.metadata.title,
           href: `/docs/${doc.slug}`,
+          // Module index docs (e.g. os/module-01) are folders; chapters live inside them.
+          module: doc.isIndex,
         })),
     })
   }
@@ -48,7 +50,7 @@ export default function layout({ children }: { children: React.ReactNode }) {
         className="hidden w-60 shrink-0 lg:block"
         aria-label="Documentation"
       >
-        <div className="fixed top-12 z-50 max-h-[calc(100dvh-8rem)] scrollbar-thin overflow-y-auto bg-background pt-6 pb-8">
+        <div className="fixed top-12 z-50 max-h-[calc(100dvh-6rem)] scroll-fade-y scrollbar-none overflow-y-auto bg-background pt-6 pb-8">
           <DocsSidebar groups={getDocsSidebarGroups()} />
         </div>
       </aside>

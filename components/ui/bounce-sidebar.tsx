@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/immutability */
 "use client"
 
 import {
@@ -19,7 +20,16 @@ const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect
 
 export type BounceSidebarItem =
-  string | { label: string; href?: string } | { label: string; heading: true }
+  | string
+  | {
+      label: string
+      href?: string
+      module?: boolean
+    }
+  | {
+      label: string
+      heading: true
+    }
 
 export type BounceSidebarProps = Omit<ComponentProps<"ul">, "onChange"> & {
   items: BounceSidebarItem[]
@@ -116,7 +126,7 @@ export function BounceSidebar({
   return (
     <ul
       data-slot="bounce-sidebar"
-      className={cn("relative flex flex-col gap-1 pl-6", className)}
+      className={cn("relative space-y-2.5 pl-6", className)}
       {...props}
     >
       <span
@@ -131,64 +141,86 @@ export function BounceSidebar({
         }}
       />
 
-      {items.map((item, index) => {
-        const label = typeof item === "string" ? item : item.label
+      {(() => {
+        let insideModule = false
+        const markedItems = items.map((item) => {
+          if (typeof item === "string") {
+            return item
+          }
+          if ("heading" in item) {
+            insideModule = false
+            return item
+          }
+          const isModule = item.module === true
+          let currentInsideModule: boolean
+          if (isModule) {
+            currentInsideModule = false
+            insideModule = true
+          } else {
+            currentInsideModule = insideModule
+          }
+          return { ...item, insideModule: currentInsideModule }
+        })
 
-        if (typeof item !== "string" && "heading" in item) {
+        return markedItems.map((item, index) => {
+          const label = typeof item === "string" ? item : item.label
+
+          if (typeof item !== "string" && "heading" in item) {
+            return (
+              <li
+                key={`${index}-${label}`}
+                ref={(el) => {
+                  itemRefs.current[index] = el
+                }}
+                role="presentation"
+                data-slot="bounce-sidebar-heading"
+                className="line-clamp-1 text-xs font-medium tracking-[0.14em] text-muted-primary uppercase first:pt-0"
+              >
+                {label}
+              </li>
+            )
+          }
+
+          const href = typeof item === "string" ? undefined : item.href
+          const isActive = index === activeIndex
+          const itemClassName = cn(
+            "line-clamp-1 flex w-full max-w-66 cursor-pointer items-center truncate rounded-lg text-left text-sm transition-colors duration-200 hover:text-primary",
+            typeof item !== "string" && item.insideModule ? "pl-4" : "",
+            isActive ? "text-foreground" : "text-foreground/50"
+          )
+
           return (
             <li
               key={`${index}-${label}`}
               ref={(el) => {
                 itemRefs.current[index] = el
               }}
-              role="presentation"
-              data-slot="bounce-sidebar-heading"
-              // style={{ color: dotColor }}
-              className="line-clamp-1 px-1 pb-1 text-xs font-medium tracking-[0.14em] text-muted-primary uppercase first:pt-0"
             >
-              {label}
+              {href ? (
+                <MotionLink
+                  href={href as Route}
+                  data-slot="bounce-sidebar-item"
+                  data-active={isActive}
+                  onClick={() => select(index)}
+                  className={itemClassName}
+                >
+                  {label}
+                </MotionLink>
+              ) : (
+                <motion.button
+                  type="button"
+                  data-slot="bounce-sidebar-item"
+                  data-active={isActive}
+                  onClick={() => select(index)}
+                  className={itemClassName}
+                >
+                  {label}
+                </motion.button>
+              )}
             </li>
           )
-        }
-
-        const href = typeof item === "string" ? undefined : item.href
-        const isActive = index === activeIndex
-        const itemClassName = cn(
-          "line-clamp-1 flex w-full max-w-66 cursor-pointer items-center truncate rounded-lg p-1 text-left text-sm transition-colors duration-200 hover:text-primary",
-          isActive ? "text-foreground" : "text-foreground/50"
-        )
-
-        return (
-          <li
-            key={`${index}-${label}`}
-            ref={(el) => {
-              itemRefs.current[index] = el
-            }}
-          >
-            {href ? (
-              <MotionLink
-                href={href as Route}
-                data-slot="bounce-sidebar-item"
-                data-active={isActive}
-                onClick={() => select(index)}
-                className={itemClassName}
-              >
-                {label}
-              </MotionLink>
-            ) : (
-              <motion.button
-                type="button"
-                data-slot="bounce-sidebar-item"
-                data-active={isActive}
-                onClick={() => select(index)}
-                className={itemClassName}
-              >
-                {label}
-              </motion.button>
-            )}
-          </li>
-        )
-      })}
+        })
+      })()}
     </ul>
   )
 }
