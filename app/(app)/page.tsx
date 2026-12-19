@@ -12,6 +12,7 @@ import {
 } from "@/lib/site"
 import { WritingSection } from "@/components/home/writing-section"
 import { GitHubActivitySection } from "@/components/shared/github-activity-section"
+import { NepalFlag } from "@/components/ui/nepal-flag"
 
 export const metadata = createMetadata({
   title: DEFAULT_TITLE,
@@ -34,7 +35,6 @@ export default function Page() {
       />
       <Container>
         <AboutSection />
-
         <PageSection
           id="projects"
           title="Projects"
@@ -43,7 +43,6 @@ export default function Page() {
           <ProjectList projects={getProjects()} variant="compact" />
         </PageSection>
         <TemplateSection variant="compact" />
-        <WritingSection section="writing" />
         <PageSection
           id="github-activity"
           title="GitHub Activity"
@@ -51,6 +50,8 @@ export default function Page() {
         >
           <GitHubActivitySection username="akkaldhami" />
         </PageSection>
+        <WritingSection section="writing" />
+        <NepalFlag className="mb-12" />
       </Container>
     </>
   )
