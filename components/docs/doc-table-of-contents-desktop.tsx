@@ -71,14 +71,14 @@ export function DocTableOfContentsDesktop() {
       <p className="mb-3 px-2 text-xs font-medium tracking-[0.14em] text-muted-primary uppercase">
         On this page
       </p>
-      <ol className="space-y-1.5">
+      <ol className="space-y-2.5">
         {items.map((item) => (
           <li key={item.id}>
             <Link
               href={`#${item.id}`}
               aria-current={item.id === activeId ? "location" : undefined}
               className={cn(
-                "block truncate px-2 py-1 text-sm transition-colors",
+                "block truncate px-1 text-sm transition-colors",
                 "hover:text-foreground",
                 "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
                 item.id === activeId

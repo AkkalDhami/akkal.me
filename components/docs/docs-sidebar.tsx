@@ -10,7 +10,7 @@ import type { DocSectionType } from "@/lib/docs"
 export type DocsSidebarGroup = {
   section: DocSectionType
   label: string
-  items: { label: string; href: string }[]
+  items: { label: string; href: string; module: boolean }[]
 }
 
 function getCurrentSection(
@@ -56,6 +56,10 @@ export function DocsSidebar({ groups }: { groups: DocsSidebarGroup[] }) {
     if (item.href === pathname) return true
     // Legacy writing slugs: /docs/yaml resolves to /docs/writing/yaml
     return !slug.includes("/") && item.href.endsWith(`/${slug}`)
+  })
+
+  console.log({
+    items,
   })
 
   return (
