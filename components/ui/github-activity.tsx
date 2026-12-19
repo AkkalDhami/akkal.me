@@ -35,8 +35,8 @@ const WEEKS_PER_MONTH = 365.25 / 12 / 7
 const STACK_LIMIT = 3
 const MIN_CARD_WIDTH = 320
 const MIN_LABEL_WEEKS = 1
-// the p-4 on the card, both sides; the width math below has to add it back
-const CARD_PADDING = 32
+// cells shrink to fit the container, but never below this
+const MIN_CELL_SIZE = 4
 
 const gapFor = (cellSize: number) => Math.max(2, Math.round(cellSize / 4))
 // never zero: weeks.slice(-0) would hand back the whole history instead of nothing
@@ -237,26 +237,24 @@ function toWeeks(contributions: Contribution[]) {
   return weeks
 }
 
-function useFittedColumns(cellSize: number, gap: number) {
+// measures the container so the grid can shrink its cells to fit,
+// instead of dropping the oldest weeks (which is what hid January)
+function useContainerWidth() {
   const ref = React.useRef<HTMLDivElement>(null)
-  const [columns, setColumns] = React.useState<number>()
+  const [width, setWidth] = React.useState<number>()
 
   useIsoLayoutEffect(() => {
     const el = ref.current
     if (!el) return
 
-    const measure = () =>
-      setColumns(
-        Math.max(1, Math.floor((el.clientWidth + gap) / (cellSize + gap)))
-      )
-
+    const measure = () => setWidth(el.clientWidth)
     measure()
     const observer = new ResizeObserver(measure)
     observer.observe(el)
     return () => observer.disconnect()
-  }, [cellSize, gap])
+  }, [])
 
-  return [ref, columns] as const
+  return [ref, width] as const
 }
 
 const Tooltip = ({
@@ -286,7 +284,7 @@ const Tooltip = ({
     >
       <motion.div
         ref={ref}
-        className="rounded-lg bg-foreground px-2 py-1 text-[11px] font-medium whitespace-nowrap text-background shadow-md"
+        className="rounded-sm bg-foreground px-2 py-1 text-xs font-medium whitespace-nowrap text-background shadow-md"
         initial={reduceMotion ? false : { opacity: 0, scale: 0.94 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
@@ -302,7 +300,7 @@ const Tooltip = ({
 const ContributionGrid = ({
   contributions,
   scale,
-  cellSize,
+  cellSize: baseCellSize,
   months,
   showMonths,
   label,
@@ -317,12 +315,20 @@ const ContributionGrid = ({
   reduceMotion: boolean | null
 }) => {
   const weeks = React.useMemo(() => toWeeks(contributions), [contributions])
-  const gap = gapFor(cellSize)
-  const [ref, columns] = useFittedColumns(cellSize, gap)
+  const gap = gapFor(baseCellSize)
+  const [ref, containerWidth] = useContainerWidth()
   const [hovered, setHovered] = React.useState<HoveredDay>()
 
+  // show every week, never drop the oldest ones
   const cap = Math.min(weeks.length, weeksFor(months))
-  const visible = weeks.slice(-Math.min(cap, columns ?? cap))
+  const visible = weeks.slice(-cap)
+
+  // shrink the cells so every week fits in the available width
+  const fitted = containerWidth
+    ? Math.floor((containerWidth + gap) / visible.length) - gap
+    : baseCellSize
+  const cellSize = Math.max(MIN_CELL_SIZE, Math.min(baseCellSize, fitted))
+
   const sweepEnd = (visible.length - 1) * COLUMN_STAGGER + CELL_FADE.duration
 
   const hover = (day: Contribution) => (event: React.PointerEvent) => {
@@ -340,7 +346,7 @@ const ContributionGrid = ({
     >
       {showMonths && (
         <motion.div
-          className="flex justify-center"
+          className="flex"
           style={{ gap, marginBottom: gap }}
           initial={
             reduceMotion
@@ -370,7 +376,7 @@ const ContributionGrid = ({
       )}
 
       <div
-        className="flex justify-center overflow-hidden"
+        className="flex overflow-hidden"
         style={{ gap }}
         onPointerLeave={() => setHovered(undefined)}
       >
@@ -380,7 +386,7 @@ const ContributionGrid = ({
               <motion.div
                 key={day.date}
                 onPointerEnter={hover(day)}
-                className="shrink-0 rounded-[3px] bg-foreground/8"
+                className="shrink-0 rounded-xs bg-foreground/8"
                 style={{ width: cellSize, height: cellSize }}
                 initial={reduceMotion ? false : { opacity: 0, scale: 0.4 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -390,7 +396,7 @@ const ContributionGrid = ({
                 }}
               >
                 <div
-                  className="h-full w-full rounded-[3px]"
+                  className="h-full w-full rounded-xs"
                   style={scale[day.level] ?? scale[0]}
                 />
               </motion.div>
@@ -578,10 +584,9 @@ const GitHubActivity = ({
     Math.ceil(contributions.length / 7),
     weeksFor(months)
   )
-  const width = Math.max(
-    MIN_CARD_WIDTH,
-    columns * (cellSize + gap) - gap + CARD_PADDING
-  )
+  // no card padding here, so none is added back. max-w-full lets the card
+  // shrink with its parent and the grid shrinks the cells to match.
+  const width = Math.max(MIN_CARD_WIDTH, columns * (cellSize + gap) - gap)
 
   return (
     <div

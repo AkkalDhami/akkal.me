@@ -44,7 +44,6 @@ export default function Page() {
         </PageSection>
         <TemplateSection variant="compact" />
         <WritingSection section="writing" />
-        <WritingSection section="os" />
         <PageSection
           id="github-activity"
           title="GitHub Activity"
