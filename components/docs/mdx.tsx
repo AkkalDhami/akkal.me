@@ -22,7 +22,7 @@ import { InstructionCycle } from "@/components/visuals/instruction-cycle"
 import { SyscallFlow } from "@/components/visuals/syscall-flow"
 import { BootProcess } from "@/components/visuals/boot-process"
 import { KernelStructures } from "@/components/visuals/kernel-structures"
-
+import { ProcessStates } from "@/components/visuals/process-states"
 type TableData = {
   headers: string[]
   rows: ReactNode[][]
@@ -383,12 +383,14 @@ const components = {
   PackageManagerTabs,
   Kbd,
   Output,
+
   OSLayers,
   MemoryHierarchy,
   InstructionCycle,
   SyscallFlow,
   BootProcess,
   KernelStructures,
+  ProcessStates,
 }
 
 export function CustomMDX(props: MDXRemoteProps) {
