@@ -548,7 +548,7 @@ const SnakeControls = ({
             : "Arrow keys, WASD or swipe to steer."
 
   const pill =
-    "inline-flex shrink-0 items-center justify-center rounded-full border px-2 py-1 text-xs font-medium transition-colors"
+    "inline-flex shrink-0 items-center justify-center rounded-full border px-2.5 py-1 text-xs font-medium transition-colors"
 
   return (
     <div className="flex flex-wrap items-center gap-3">

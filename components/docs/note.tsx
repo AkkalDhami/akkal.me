@@ -8,8 +8,9 @@ export function Note({ text }: { text: string }) {
   return (
     <div
       className={cn(
-        "not-typeset group relative my-4 rounded-lg border border-border/50 bg-card p-4 text-justify font-sans text-lg trim-both",
+        "not-typeset group relative my-6 rounded-lg border border-border/50 bg-card p-4 text-justify font-sans text-lg trim-both",
         // "first-letter:font-seriff first-letter:mr-2 first-letter:font-light first-letter:[initial-letter:2]",
+        "tracking-wide",
         kalam.className
       )}
     >
