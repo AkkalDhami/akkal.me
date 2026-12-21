@@ -12,7 +12,7 @@ import { ImageZoom } from "@/components/shared/image-zoom"
 import { PackageManagerTabs } from "@/components/shared/package-manager-tabs"
 import { Kbd } from "@/components/ui/kbd"
 
-import { Note } from "./note"
+import { Note, StickyNote } from "./note"
 import { Output } from "./output"
 import { getIconForLanguageExtension } from "./icons"
 
@@ -23,6 +23,8 @@ import { SyscallFlow } from "@/components/visuals/syscall-flow"
 import { BootProcess } from "@/components/visuals/boot-process"
 import { KernelStructures } from "@/components/visuals/kernel-structures"
 import { ProcessStates } from "@/components/visuals/process-states"
+import { RequirementToDesign } from "@/components/visuals/requirement-to-design"
+
 type TableData = {
   headers: string[]
   rows: ReactNode[][]
@@ -383,6 +385,7 @@ const components = {
   PackageManagerTabs,
   Kbd,
   Output,
+  StickyNote,
 
   OSLayers,
   MemoryHierarchy,
@@ -391,6 +394,7 @@ const components = {
   BootProcess,
   KernelStructures,
   ProcessStates,
+  RequirementToDesign,
 }
 
 export function CustomMDX(props: MDXRemoteProps) {
