@@ -7,6 +7,7 @@ import Link from "next/link"
 import { cn } from "cn"
 import { usePathname } from "next/navigation"
 import { CommandMenu } from "@/components/shared/command-menu"
+import { Route } from "next"
 
 type NavbarProps = {
   docsItems: { label: string; href: string }[]
@@ -25,7 +26,7 @@ export function Navbar({ docsItems }: NavbarProps) {
             return (
               <Link
                 key={item.label}
-                href={item.href}
+                href={item.href as Route}
                 className={cn(
                   "relative cursor-pointer text-sm font-medium hover:text-primary",
                   isActive ? "text-primary" : "text-muted-foreground"
