@@ -4,7 +4,11 @@ import { DocsFolderAccordion } from "@/components/docs/docs-section-accordion"
 import { WritingCard } from "@/components/shared/writing-card"
 import type { ReactNode } from "react"
 
-function renderTopics(parentSlug: string, docs: DocEntry[]): ReactNode {
+function renderTopics(
+  parentSlug: string,
+  docs: DocEntry[],
+  moduleIndex: number = 1
+): ReactNode {
   const parentDepth = parentSlug.split("/").length
   const children = docs.filter(
     (doc) =>
@@ -12,7 +16,7 @@ function renderTopics(parentSlug: string, docs: DocEntry[]): ReactNode {
       doc.slug.split("/").length === parentDepth + 1
   )
 
-  return children.map((topic) => {
+  return children.map((topic, i) => {
     const hasChildren =
       topic.isIndex && docs.some((doc) => doc.slug.startsWith(`${topic.slug}/`))
 
@@ -26,7 +30,7 @@ function renderTopics(parentSlug: string, docs: DocEntry[]): ReactNode {
           expandable
           className="ps-0 sm:ps-0"
         >
-          {renderTopics(topic.slug, docs)}
+          {renderTopics(topic.slug, docs, i + 1)}
         </DocsFolderAccordion>
       )
     }
@@ -38,6 +42,8 @@ function renderTopics(parentSlug: string, docs: DocEntry[]): ReactNode {
         section={topic.section}
         slug={topic.slug}
         variant="minimal"
+        index={i + 1}
+        moduleIndex={moduleIndex}
       />
     )
   })

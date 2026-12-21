@@ -5,7 +5,7 @@ import type { Route } from "next"
 import { useEffect, useId, useRef, useState, type ReactNode } from "react"
 import {
   ArticleIcon,
-  BlueprintIcon,
+  TreeStructureIcon,
   BookOpenTextIcon,
   DesktopIcon,
   NetworkIcon,
@@ -41,13 +41,13 @@ export function DocsSectionAccordion({
   const iconRef = useRef<ChevronsUpDownIconHandle>(null)
   const sectionIcon =
     section === "networking" ? (
-      <NetworkIcon />
+      <NetworkIcon className="size-4" weight="duotone" />
     ) : section === "writing" ? (
-      <ArticleIcon />
+      <ArticleIcon className="size-4" weight="duotone" />
     ) : section === "os" ? (
-      <DesktopIcon />
+      <DesktopIcon className="size-4" weight="duotone" />
     ) : section === "system-design" ? (
-      <BlueprintIcon />
+      <TreeStructureIcon className="size-4" weight="duotone" />
     ) : (
       <BookOpenTextIcon />
     )
@@ -62,55 +62,65 @@ export function DocsSectionAccordion({
 
   return (
     <section aria-labelledby={`docs-${section}`} className="space-y-2">
-      <div className="group flex w-full items-start gap-3">
-        {href ? (
-          <Link
-            href={href}
-            className="group flex w-full min-w-0 flex-1 items-start gap-3"
-          >
-            <div className="hidden size-8 shrink-0 items-center justify-center rounded-md bg-muted/60 text-muted-foreground [&_svg]:size-5">
-              {sectionIcon}
-            </div>
-            <div className="min-w-0 flex-1 space-y-1">
-              <SubHeading
-                as="h3"
-                id={`docs-${section}`}
-                className="w-full max-w-full underline-offset-4 group-hover:underline"
+      <div
+        onClick={() => setOpen((isOpen) => !isOpen)}
+        aria-label={`${open ? "Hide" : "Show"} ${label} topics`}
+        aria-expanded={open}
+        aria-controls={contentId}
+        role="button"
+        className="flex w-full cursor-pointer items-start gap-3 select-none"
+      >
+        <div className="flex w-full items-start gap-3">
+          {href ? (
+            <div className="space-y-1">
+              <Link
+                href={href}
+                className="group flex w-auto items-center gap-2"
               >
-                {label}
-              </SubHeading>
+                <div className="borderr sm:flexx hidden size-7 shrink-0 items-center justify-center rounded-sm bg-muted text-muted-foreground">
+                  {sectionIcon}
+                </div>
+                <SubHeading
+                  as="h3"
+                  id={`docs-${section}`}
+                  className="w-full max-w-full underline-offset-4 group-hover:underline"
+                >
+                  {label}
+                </SubHeading>
+              </Link>
               {description && (
-                <SubHeading as="p" className="mt-3 line-clamp-1">
+                <SubHeading as="p" className="mt-3 line-clamp-1 min-w-0">
                   {description}
                 </SubHeading>
               )}
             </div>
-          </Link>
-        ) : (
-          <div className="ms-3 flex w-full min-w-0 flex-1 items-start gap-3">
-            <div className="min-w-0 flex-1 space-y-1">
-              <SubHeading
-                as="h3"
-                id={`docs-${section}`}
-                className="w-full max-w-full"
-              >
-                {label}
-              </SubHeading>
-              {description && (
-                <SubHeading as="p" className="line-clamp-1">
-                  {description}
+          ) : (
+            <div className="ms-3 flex w-full min-w-0 flex-1 items-start gap-3">
+              <div className="min-w-0 flex-1 space-y-1">
+                <SubHeading
+                  as="h3"
+                  id={`docs-${section}`}
+                  className="w-full max-w-full"
+                >
+                  {label}
                 </SubHeading>
-              )}
+                {description && (
+                  <SubHeading as="p" className="line-clamp-1">
+                    {description}
+                  </SubHeading>
+                )}
+              </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
+
         {count > 0 && (
           <button
             type="button"
             aria-label={`${open ? "Hide" : "Show"} ${label} topics`}
             aria-expanded={open}
             aria-controls={contentId}
-            onClick={() => setOpen((isOpen) => !isOpen)}
+            // onClick={() => setOpen((isOpen) => !isOpen)}
             className="mt-1 flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors group-hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
             <ChevronsUpDownIcon
@@ -171,13 +181,20 @@ export function DocsFolderAccordion({
   }, [open])
 
   return (
-    <div className={cn("space-y-5 ps-0 sm:ps-0", className)}>
-      <div className="group flex items-start gap-3">
+    <div className={cn("space-y-5 ps-0 select-none sm:ps-0", className)}>
+      <div
+        onClick={() => setOpen((isOpen) => !isOpen)}
+        aria-label={`${open ? "Hide" : "Show"} ${label} topics`}
+        aria-expanded={open}
+        aria-controls={contentId}
+        role="button"
+        className="group flex cursor-pointer items-start gap-3"
+      >
         {href ? (
-          <div className="flex w-full min-w-0 flex-1 flex-col gap-2">
+          <div className="flex w-full flex-col gap-2">
             <Link
               href={href}
-              className="min-w-0 flex-1 space-y-3 py-2 underline-offset-4 hover:underline"
+              className="space-y-3 py-2 underline-offset-4 hover:underline"
             >
               <SubHeading
                 as="h3"
@@ -202,7 +219,7 @@ export function DocsFolderAccordion({
             aria-label={`${open ? "Hide" : "Show"} ${label} topics`}
             aria-expanded={open}
             aria-controls={contentId}
-            onClick={() => setOpen((isOpen) => !isOpen)}
+            // onClick={() => setOpen((isOpen) => !isOpen)}
             className="flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors group-hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
             <ChevronsUpDownIcon
