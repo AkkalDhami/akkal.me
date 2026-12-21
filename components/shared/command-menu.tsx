@@ -14,6 +14,7 @@ import {
   CommandShortcut,
   CommandSeparator,
 } from "@/components/ui/command"
+import { menuItems } from "@/lib/menu-items"
 
 type CommandItemData = {
   label: string
@@ -44,13 +45,35 @@ export function CommandMenu({ items }: { items: CommandItemData[] }) {
   const activeHref = pathname
 
   return (
-    <Command className={"hidden"}>
-      <CommandDialog open={isOpen} onOpenChange={setIsOpen}>
+    <Command className={"bg-transparent"}>
+      <CommandDialog
+        open={isOpen}
+
+        onOpenChange={setIsOpen}
+        className="w-[calc(100%-1rem)] max-w-none sm:max-w-xl"
+      >
         <CommandInput
           placeholder="Type a command or search..."
-          className="rounded-none border-t-0 border-r-0 border-b border-l-0 border-border bg-transparent"
+          inputGroupClassName="h-10! rounded-none! border-x-0! border-t-0! border-b! border-border/60! bg-transparent! shadow-none! ring-0! focus-within:ring-0! dark:bg-transparent!"
+          className="h-full min-w-0 flex-1 bg-transparent px-0 outline-none"
         />
         <CommandList>
+          <CommandGroup heading="Navigation">
+            {menuItems.map((item) => {
+              const isActive = item.href === activeHref
+              return (
+                <CommandItem
+                  key={item.href}
+                  onSelect={() => handleSelect(item.href)}
+                  className={isActive ? "bg-muted" : ""}
+                >
+                  <span className="flex-1">{item.label}</span>
+                </CommandItem>
+              )
+            })}
+          </CommandGroup>
+
+          <CommandSeparator />
           <CommandGroup heading="Pages">
             {items.map((item) => {
               const isActive = item.href === activeHref
