@@ -8,7 +8,7 @@ import { APP_NAME, getWebsiteHostname } from "@/lib/site"
 import { menuItems } from "@/lib/menu-items"
 import type { Route } from "next"
 import { SocialLinks } from "@/components/shared/social-links"
-import { CurrentTime } from "../shared/current-time"
+import { CurrentTime } from "@/components/shared/current-time"
 
 export const QUICK_LINKS = [
   ...menuItems,
@@ -23,6 +23,10 @@ export const QUICK_LINKS = [
   {
     label: "OS",
     href: "/docs/os",
+  },
+  {
+    label: "System Design",
+    href: "/docs/system-design",
   },
 ]
 
