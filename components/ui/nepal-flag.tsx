@@ -632,7 +632,7 @@ export function NepalFlag({
       ref={boxRef}
       data-slot="nepal-flag"
       className={cn(
-        "relative aspect-video w-full overflow-hidden rounded-2xl bg-[#c9e5f7]",
+        "relative aspect-video w-full overflow-hidden rounded-xl bg-[#c9e5f7]",
         className
       )}
       {...props}
