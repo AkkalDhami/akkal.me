@@ -1,0 +1,396 @@
+---
+title: 01. What System Design Actually Is
+description: Learn how to turn a fuzzy requirement into a system with clear boundaries, guarantees, and trade-offs.
+publishedAt: 2026-12-20
+---
+
+Think of a city planner. A planner does not lay bricks or paint walls. A planner decides where the roads, power, water, and hospitals go, and what the city promises its people: clean water, safe roads, an ambulance in ten minutes. Builders then build each house inside that plan.
+
+System design is the same job for software. You decide the big parts of a system, how they talk, where data lives, and what the system promises to its users. Then teams write the code inside that plan.
+
+## Why it matters
+
+Any developer can make an app work for ten users on a laptop. Real products have millions of users, real money, servers that fail, and many teams working at once. The big decisions are hard to change later, so they must be made with care at the start.
+
+System design is also how companies test engineers for mid-level and senior roles. They want to see if you can think about the whole system, not just one function.
+
+## What system design is
+
+System design is the work of deciding:
+
+- which parts (components) a system has,
+- how those parts talk to each other,
+- where the data lives,
+- what the system promises, and how well.
+
+All of this happens under real limits: users, money, time, and team size.
+
+| Term        | Meaning                                                             |
+| ----------- | ------------------------------------------------------------------- |
+| Component   | One part of the system, such as an API server or a database         |
+| Boundary    | The line between what you build and own, and what you only call     |
+| Guarantee   | A promise about behavior, such as no lost orders or a fast response |
+| Trade-off   | What you give up to get something else                              |
+| Requirement | A need that the system must meet                                    |
+
+<Note text="System design means choosing boundaries, guarantees, and trade-offs. Tools come last, not first." />
+
+## It is not a list of technologies
+
+A common mistake is to answer a design question with a shopping list: React, Node, Kafka, Redis, Postgres. A list like this has no reasons, and it breaks the moment a need changes.
+
+| A tool list              | A design                               |
+| ------------------------ | -------------------------------------- |
+| Names products           | Explains decisions                     |
+| Gives no reasons         | Ties every choice to a need            |
+| Breaks when needs change | Shows what to change when needs change |
+
+Compare these two answers.
+
+Tool list: We use Redis.
+
+Design: Profile reads are about 100 times more common than writes, and they must finish in under 50 ms. So we keep profiles in memory with a cache. We accept that a profile can be a few seconds old.
+
+The second answer names a need, a choice, and a cost. That is design.
+
+## The three things a design defines
+
+### Boundaries
+
+A boundary is a line around what you build and run. Inside the line, you control the code, the data, and the failures. Outside the line, you only call other systems, such as a payment provider, and they can fail without you.
+
+Boundaries also split your own system into components. Each component should have one clear job and one clear owner.
+
+![A diagram with users on the left, our system in the middle holding an API server, a database and a cache, and outside services on the right such as a payment provider and an email service](/docs/system-boundary.svg)
+
+### Guarantees
+
+A guarantee is a promise. Good guarantees are specific and measurable.
+
+| Vague                   | Specific                                                  |
+| ----------------------- | --------------------------------------------------------- |
+| It should be fast       | The feed loads in under 500 ms for 99 percent of requests |
+| It should not lose data | A paid order is never lost, even if one server dies       |
+| It should be available  | The service is up 99.9 percent of the time                |
+
+Promises about how well the system behaves are called non-functional requirements. We cover them in topic 3.
+
+### Trade-offs
+
+Every promise has a cost. You rarely get everything at once.
+
+| You want         | You usually pay with                  |
+| ---------------- | ------------------------------------- |
+| Never lose data  | More copies, more cost, slower writes |
+| Very fast reads  | Cached data that can be slightly old  |
+| Always available | Data that may be briefly out of sync  |
+| A simple system  | Less room for later growth            |
+
+A good designer does not hide the cost. A good designer says what is given up and why that is fine for this product. Topic 8 goes deeper.
+
+## From requirement to design
+
+Pick a scenario below, then press Next step. Watch the order: tools come last.
+
+<RequirementToDesign />
+
+## A worked example: share photos
+
+Take this requirement: Users can share photos with friends.
+
+It is fuzzy. Before drawing anything, ask questions. Each answer changes the design.
+
+| Question                                  | Why it matters                       |
+| ----------------------------------------- | ------------------------------------ |
+| How many users and photos per day?        | Decides storage and traffic          |
+| Who can see a photo?                      | Decides access rules and feed design |
+| Can a photo ever be lost?                 | Decides copies and backups           |
+| How fast must a feed load?                | Decides caching                      |
+| What if the notification service is down? | Decides retries and queues           |
+
+We have not named a single tool, and we already know a lot: photos need safe storage, feeds need to be fast, and outside services can fail.
+
+## High-level design vs low-level design
+
+|                  | High-level design (HLD)                  | Low-level design (LLD)        |
+| ---------------- | ---------------------------------------- | ----------------------------- |
+| Focus            | Components and data flow                 | Classes, methods, and schemas |
+| Example question | Which services and databases do we need? | How is the Photo class built? |
+| Scale            | Whole system                             | One component                 |
+
+This course is mostly high-level design. Low-level design is a separate skill that you practice with object-oriented problems.
+
+## How a system design interview goes
+
+1. Clarify the requirements. Ask what the system must do and how well.
+2. Estimate the scale. Users, requests per second, storage.
+3. Draw the high-level design. Main components and how data flows.
+4. Go deep on one or two parts. The interviewer usually picks them.
+5. Discuss trade-offs and failures. What breaks, and what you gave up.
+
+We build the design method in Module 12 and practice the interview side in Module 13.
+
+<Note text="In an interview, never start with tools. Start with questions about users, scale, and what must never go wrong." />
+
+## Try it yourself
+
+A simple page load already crosses several parts of a system. Measure them in your WSL Ubuntu terminal:
+
+```bash
+curl -o /dev/null -s -w "dns: %{time_namelookup}s\nconnect: %{time_connect}s\ntls: %{time_appconnect}s\nfirst byte: %{time_starttransfer}s\ntotal: %{time_total}s\n" https://example.com
+```
+
+If `curl` is missing, run `sudo apt install curl` first.
+
+You should see five lines. A typical result looks like this (your numbers will differ):
+
+```text
+dns: 0.020s
+connect: 0.050s
+tls: 0.120s
+first byte: 0.200s
+total: 0.210s
+```
+
+Each number is a running total, so each one is bigger than the one before it. Even this tiny request needs a name lookup, a network connection, encryption setup, and a server reply. Any of these can be slow or fail.
+
+Run the command three times. The numbers change each time. Real systems have to cope with that.
+
+## Quick recap
+
+- System design turns a fuzzy requirement into a system with boundaries, guarantees, and trade-offs.
+- A design explains decisions. A list of tools does not.
+- Boundaries separate what you own from what you only call.
+- Guarantees should be specific and measurable.
+- Every guarantee has a cost. Name it.
+- Tools come last, after the needs are clear.
+
+## Core Vocabulary Cheat Sheet
+
+- **Latency**: Time delay for a single request to complete (ms)
+
+- **Throughput**: Number of requests a system can handle per unit time
+
+- **Vertical Scaling**: Making a single machine more powerful (more CPU/RAM)
+
+- **Horizontal Scaling**: Adding more machines to share the load
+
+- **Availability**: System is up and responding when requested
+
+- **Reliability**: System performs correctly and consistently over time
+
+- **Redundancy**: Keeping extra copies of components or data to avoid a single point of failure.
+
+- **Consistency**: All nodes/users see the same data at the same time
+
+- **Durability**: Once data is successfully written, it won't be lost even if the system crashes.
+
+- **Fault Tolerance**: The ability of a system to continue operating when components fail.
+
+- **Bandwidth**: The maximum amount of data that can be transferred per second.
+
+<StickyNote>
+**Latency**
+
+The time it takes for a request to travel from the client to the server and back.
+
+User ───── Request ─────> Server
+
+User &lt;──── Response ───── Server
+
+Time taken = Latency
+
+**Example:**
+
+Open Google → page loads in 80 ms
+Latency = 80 milliseconds
+
+**Lower latency is better.**
+
+</StickyNote>
+
+<StickyNote>
+**Throughput**
+
+The amount of work a system can complete in a given period.
+
+1000 requests / second
+
+500 MB / second
+
+10,000 messages / minute
+
+**Example:**
+
+A server handles:
+
+5,000 requests every second
+
+Throughput = 5,000 RPS
+
+**Higher throughput means the system can serve more users.**
+
+</StickyNote>
+
+<StickyNote>
+**Bandwidth**
+
+The maximum amount of data that can be transferred per second.
+
+100 Mbps, 1 Gbps
+
+Think of it as the width of a highway.
+
+**Wider highway → more cars**
+
+**Higher bandwidth → more data**
+
+</StickyNote>
+ 
+<StickyNote>
+Don't confuse **Latency** (speed of one request) with **Throughput** (volume of requests handled). A system can have low latency but low throughput, or vice versa.
+</StickyNote>
+ 
+ <StickyNote>
+**Availability**
+
+The percentage of time a system is up and accessible to users.
+
+User ───── Request ─────> Server ✔
+
+Server ───── Response ─────> User
+
+Service is reachable = Available
+
+**Example:**
+
+A website with **99.99% uptime** is almost always accessible.
+
+**Higher availability is better.**
+
+</StickyNote>
+
+<StickyNote>
+**Reliability**
+
+The probability a system performs correctly, without failure, over a given period of time.
+
+User ───── Request ─────> Server
+
+Server ───── Correct Response ─────> User ✔
+
+Works correctly every time = Reliable
+
+**Example:**
+
+An ATM always dispenses the correct amount after payment.
+
+**Higher reliability is better.**
+
+**Reliability is about correctness — availability is about uptime. A system can be up (available) but still return wrong answers (unreliable).**
+
+</StickyNote>
+
+<StickyNote>
+**Consistency**
+
+The guarantee that all users see the same data after an update.
+
+User A ── Update Balance → Database
+
+User B ── Read Balance → Same Updated Value ✔
+
+Everyone sees the same data = Consistent
+
+**Example:**
+
+You update your profile picture. Consistency means every friend viewing your profile sees the new picture immediately, not the old one.
+
+**Stronger consistency provides more accurate data.**
+
+</StickyNote>
+
+<StickyNote>
+**Durability**
+
+The guarantee that once data is successfully saved, it will not be lost—even after crashes or power failures.
+
+Write data ──> Saved to disk ──> [Power loss] ──> Restart ──> Data still there ✔
+
+**Example:**
+
+You place an order online, the server crashes 1 second later. Durability means your order is still recorded when the server comes back.
+
+**Higher durability is better. Durability protects against loss. It says nothing about speed.**
+
+</StickyNote>
+
+<StickyNote>
+**Fault Tolerance**
+
+A system's ability to keep working correctly even when part of it fails.
+
+Server A ✘ (down)
+
+Server B ✔ ── still serving requests
+
+Server C ✔ ── still serving requests
+
+System stays up despite Server A failing
+
+**Example:**
+
+If one web server crashes, another server automatically handles incoming requests.
+
+**Higher fault tolerance means fewer service interruptions. Fault tolerance = failures happen, but users don't feel them.**
+
+</StickyNote>
+
+<StickyNote>
+**Redundancy**
+
+Keeping extra copies of components or data so the system can survive failures.
+
+Primary DB ──> [copy] ──> Replica DB 1
+
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; └────> Replica DB 2
+
+Backup copy = Redundancy
+
+**Example:**
+
+Your database has 2 replicas. If the primary fails,
+a replica takes over — no data lost, no downtime.
+
+**More redundancy improves availability and fault tolerance.**
+
+</StickyNote>
+
+## Interview Questions
+
+### 1. What is system design?
+
+System design is deciding the parts of a system, how they talk, where data lives, and what the system promises, under limits like users, money, and time. The output is a plan with clear boundaries, guarantees, and trade-offs.
+
+### 2. Is choosing technologies the same as system design?
+
+No. A tool list has no reasons. A design links each choice to a need and names the cost. For example, we cache profiles because reads are heavy and must be fast, and we accept that the data can be a few seconds old.
+
+### 3. What is the difference between high-level and low-level design?
+
+High-level design covers the whole system: components, data flow, storage, and scaling. Low-level design covers the inside of one component: classes, methods, and schemas. System design interviews are mostly high-level.
+
+### 4. What do you do first when you get a vague design question?
+
+Ask questions before drawing anything:
+
+- What must the system do?
+- How many users and how much data?
+- How fast must it be?
+- What must never go wrong?
+
+The answers shape every later choice.
+
+### 5. Why do trade-offs matter in system design?
+
+Every promise costs something. Never losing data costs more copies. Fast reads cost freshness. A good design names what is given up and shows why that is fine for this product. Interviewers look for this skill more than for the right tool.
