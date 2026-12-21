@@ -58,10 +58,6 @@ export function DocsSidebar({ groups }: { groups: DocsSidebarGroup[] }) {
     return !slug.includes("/") && item.href.endsWith(`/${slug}`)
   })
 
-  console.log({
-    items,
-  })
-
   return (
     <BounceSidebar
       items={items}
