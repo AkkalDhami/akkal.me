@@ -45,19 +45,25 @@ function createDocTree(docs: DocEntry[], section: DocSectionType): DocTreeNode {
   return root
 }
 
-function renderDocTree(node: DocTreeNode, section: DocSectionType): ReactNode {
+function renderDocTree(
+  node: DocTreeNode,
+  section: DocSectionType,
+  moduleIndex: number = 1
+): ReactNode {
   return (
     <>
-      {node.documents.map((doc) => (
+      {node.documents.map((doc, i) => (
         <WritingCard
           variant="minimal"
           key={doc.slug}
           metadata={doc.metadata}
           section={section}
           slug={doc.slug}
+          index={i + 1}
+          moduleIndex={moduleIndex}
         />
       ))}
-      {node.children.map((folder) => {
+      {node.children.map((folder, i) => {
         const hasChildren =
           folder.documents.length > 0 || folder.children.length > 0
         const folderLabel = folder.name
@@ -74,7 +80,7 @@ function renderDocTree(node: DocTreeNode, section: DocSectionType): ReactNode {
             }
             expandable={hasChildren}
           >
-            {hasChildren ? renderDocTree(folder, section) : undefined}
+            {hasChildren ? renderDocTree(folder, section, i + 1) : undefined}
           </DocsFolderAccordion>
         )
       })}
