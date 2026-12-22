@@ -382,8 +382,8 @@ export function NepalFlag({
       t.beginPath()
       t.arc(0.275, 0.48, 0.075, 0, 7)
       t.fill()
-      // lower emblem: twelve-pointed sun
-      star(0.28, 0.991, 12, 0.198, 0.122, Math.PI / 2)
+      // lower emblem: twelve-pointed sun, centred in the lower pennant
+      star(0.2929, 1.082, 12, 0.198, 0.122, Math.PI / 2)
     }
 
     const build = () => {

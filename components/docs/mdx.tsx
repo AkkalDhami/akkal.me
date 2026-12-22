@@ -24,6 +24,7 @@ import { BootProcess } from "@/components/visuals/boot-process"
 import { KernelStructures } from "@/components/visuals/kernel-structures"
 import { ProcessStates } from "@/components/visuals/process-states"
 import { RequirementToDesign } from "@/components/visuals/requirement-to-design"
+import { ForkExecWait } from "@/components/visuals/fork-exec-wait"
 
 type TableData = {
   headers: string[]
@@ -395,6 +396,7 @@ const components = {
   KernelStructures,
   ProcessStates,
   RequirementToDesign,
+  ForkExecWait,
 }
 
 export function CustomMDX(props: MDXRemoteProps) {
