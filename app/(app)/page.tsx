@@ -1,5 +1,8 @@
 import { AboutSection } from "@/components/home/about-section"
-import { PageSection } from "@/components/shared/page-section"
+import {
+  PageSection,
+  PageSectionFooter,
+} from "@/components/shared/page-section"
 import { ProjectList } from "@/components/projects/project-list"
 import { TemplateSection } from "@/components/templates/template-section"
 import { Container } from "@/components/ui/container"
@@ -51,7 +54,8 @@ export default function Page() {
           <GitHubActivitySection username="akkaldhami" />
         </PageSection>
         <WritingSection section="writing" />
-        <NepalFlag className="mb-12" />
+        <NepalFlag className="mb-6" />
+        <PageSectionFooter className="mb-14" />
       </Container>
     </>
   )
