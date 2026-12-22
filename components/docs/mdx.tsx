@@ -25,6 +25,8 @@ import { KernelStructures } from "@/components/visuals/kernel-structures"
 import { ProcessStates } from "@/components/visuals/process-states"
 import { RequirementToDesign } from "@/components/visuals/requirement-to-design"
 import { ForkExecWait } from "@/components/visuals/fork-exec-wait"
+import { TimeSliceTradeoff } from "@/components/visuals/time-slice-tradeoff"
+import { ContextSwitch } from "@/components/visuals/context-switch"
 
 type TableData = {
   headers: string[]
@@ -397,6 +399,8 @@ const components = {
   ProcessStates,
   RequirementToDesign,
   ForkExecWait,
+  ContextSwitch,
+  TimeSliceTradeoff,
 }
 
 export function CustomMDX(props: MDXRemoteProps) {
