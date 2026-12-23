@@ -27,6 +27,7 @@ import { RequirementToDesign } from "@/components/visuals/requirement-to-design"
 import { ForkExecWait } from "@/components/visuals/fork-exec-wait"
 import { TimeSliceTradeoff } from "@/components/visuals/time-slice-tradeoff"
 import { ContextSwitch } from "@/components/visuals/context-switch"
+import { DnsResolutionFlow } from "../visuals/dns-resolution-flow"
 
 type TableData = {
   headers: string[]
@@ -401,6 +402,7 @@ const components = {
   ForkExecWait,
   ContextSwitch,
   TimeSliceTradeoff,
+  DnsResolutionFlow,
 }
 
 export function CustomMDX(props: MDXRemoteProps) {
