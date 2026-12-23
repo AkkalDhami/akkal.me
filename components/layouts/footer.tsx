@@ -24,10 +24,10 @@ export const QUICK_LINKS = [
     label: "OS",
     href: "/docs/os",
   },
-  {
-    label: "System Design",
-    href: "/docs/system-design",
-  },
+  // {
+  //   label: "System Design",
+  //   href: "/docs/system-design",
+  // },
 ]
 
 export function Footer({ className }: { className?: string }) {
