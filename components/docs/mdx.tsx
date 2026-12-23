@@ -30,6 +30,8 @@ import { ContextSwitch } from "@/components/visuals/context-switch"
 import { DnsResolutionFlow } from "@/components/visuals/dns-resolution-flow"
 import { RequirementSorter } from "@/components/visuals/requirement-sorter"
 import { CapacityCalculator } from "@/components/visuals/capacity-calculator"
+import { ThreadsVsProcesses } from "@/components/visuals/threads-vs-processes"
+import { ThreadPool } from "@/components/visuals/thread-pool"
 
 type TableData = {
   headers: string[]
@@ -407,6 +409,8 @@ const components = {
   DnsResolutionFlow,
   RequirementSorter,
   CapacityCalculator,
+  ThreadsVsProcesses,
+  ThreadPool,
 }
 
 export function CustomMDX(props: MDXRemoteProps) {
