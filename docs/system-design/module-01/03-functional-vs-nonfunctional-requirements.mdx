@@ -1,0 +1,386 @@
+---
+title: Functional vs Non-Functional Requirements
+description: Learn how to separate what a system must do from how well it must do it, and how both shape the final architecture, with interview questions.
+publishedAt: 2026-12-23
+---
+
+Think of ordering a car. "It has four wheels, a steering wheel, and it drives" tells you what the car does. "It goes from 0 to 100 km/h in 6 seconds, scores five stars in crash tests, and uses 5 liters per 100 km" tells you how well it does it. Two cars can have the same features and still be completely different products.
+
+Software works the same way. The features are the **functional requirements**. The quality bars are the **non-functional requirements**. Most big design decisions come from the second group.
+
+---
+
+## Two kinds of requirements
+
+| Type                 | The question it answers  | Example (photo app)                                        | If you get it wrong                                                |
+| -------------------- | ------------------------ | ---------------------------------------------------------- | ------------------------------------------------------------------ |
+| Functional (FR)      | What must the system do? | A user can upload a photo and share it with friends        | A feature is missing                                               |
+| Non-functional (NFR) | How well must it do it?  | Upload finishes in under 2 seconds for 99 percent of users | The feature exists, but it is slow, down, unsafe, or too expensive |
+
+There is a third group: **constraints**. These are limits you cannot change, such as budget, deadline, team skills, existing technology, or laws like GDPR. Treat them like requirements that are already decided.
+
+<StickyNote>
+
+**Easy way to tell them apart**
+
+Functional requirements are **verbs**: upload, send, search, pay.
+
+Non-functional requirements are **adjectives and numbers**: fast, secure, 99.99 percent, 5,000 per second.
+
+</StickyNote>
+
+---
+
+## Functional requirements: what the system does
+
+A functional requirement describes behavior that a user (or another system) can see. The usual way to write it is a short user story:
+
+```text
+As a customer, I can place an order, so that food is delivered to me.
+As a restaurant, I can accept or reject an order.
+As a customer, I can track my order on a map.
+```
+
+**How to handle them well:**
+
+- **Pick the core 3 to 5.** In an interview you have 45 minutes. You cannot design every feature.
+- **Say what is out of scope.** For example: loyalty points and driver payroll.
+- **Separate must-have from nice-to-have.** Design the must-haves first. Add the rest if time allows.
+
+<StickyNote>
+
+**Interview gold:** say it out loud. "I will focus on ordering, restaurant acceptance, and live tracking. We can add reviews and coupons later." This shows you can control scope, and interviewers notice it.
+
+</StickyNote>
+
+---
+
+## Non-functional requirements: how well
+
+A non-functional requirement is a quality bar. It says nothing about features. It says how good, how fast, how safe, or how cheap.
+
+| Category                   | The question                                     | Example target                                  | What it pushes you to add                |
+| -------------------------- | ------------------------------------------------ | ----------------------------------------------- | ---------------------------------------- |
+| Performance (latency)      | How fast does one request finish?                | p99 under 300 ms                                | Caching, CDN, indexes                    |
+| Scalability (throughput)   | How much load can it take, and how does it grow? | 5,000 requests per second, 10x growth in a year | Load balancing, sharding, queues         |
+| Availability               | How often is it up?                              | 99.99 percent each month                        | Replicas, failover, multiple zones       |
+| Reliability and durability | Is it correct, and is data never lost?           | No acknowledged write is lost                   | Replication, backups, write-ahead log    |
+| Consistency                | Do all users see the same data?                  | A user always sees their own latest update      | Transactions, quorums, leader reads      |
+| Security and privacy       | Who may do what, and how is data protected?      | Personal data encrypted at rest and in transit  | Auth, TLS, encryption, audit logs        |
+| Maintainability            | How easy is it to change, deploy, and monitor?   | Deploy several times a day with no downtime     | CI/CD, observability, modular services   |
+| Cost                       | What is the budget?                              | Under a fixed monthly cloud bill                | Right-sizing, storage tiers, autoscaling |
+
+### The nines of availability
+
+Availability is usually written as "nines". Each extra nine is much harder and costs much more. These numbers are approximate:
+
+| Availability | Downtime per month | Downtime per year |
+| ------------ | ------------------ | ----------------- |
+| 99%          | about 7 hours      | about 3.7 days    |
+| 99.9%        | about 44 minutes   | about 8.8 hours   |
+| 99.99%       | about 4 minutes    | about 53 minutes  |
+| 99.999%      | about 26 seconds   | about 5 minutes   |
+
+---
+
+## Make every NFR measurable
+
+"The system should be fast" is not a requirement. Nobody can design for it or test it. A real NFR has a number, a percentile or period, and a scope.
+
+| Vague                         | Measurable                                                                    |
+| ----------------------------- | ----------------------------------------------------------------------------- |
+| It should be fast             | Search results load in under 300 ms for 99 percent of requests                |
+| It should be highly available | 99.99 percent uptime, measured every month                                    |
+| It should scale               | Handles 5,000 requests per second at peak, and 10 times that within two years |
+| It should not lose data       | Once an order is confirmed, it survives the loss of one server or one zone    |
+| It should be secure           | All personal data is encrypted at rest and in transit, and access is logged   |
+
+**Why percentiles?** An average hides the slow requests. If 99 requests take 100 ms and 1 request takes 10 seconds, the average looks fine (about 200 ms), but one user in a hundred had a terrible time. So we use `p50` (the typical request), `p95`, and `p99` (the slow tail).
+
+**If you cannot measure it, you cannot design for it or test it.**
+
+A number turns an opinion into a target.
+
+---
+
+## How NFRs shape the architecture
+
+This is the most important idea in the topic. Functional requirements tell you **what to build**. Non-functional requirements tell you **how to build it**.
+
+![Five non-functional requirements on the left, each with an arrow to the design tools it pushes you to add on the right](/docs/nfr-to-design.svg)
+
+The same feature can need a very different design when the NFRs change:
+
+| Question                      | Send a payment                                      | Like a post                                    |
+| ----------------------------- | --------------------------------------------------- | ---------------------------------------------- |
+| What matters most?            | Correctness and durability                          | Speed and availability                         |
+| Can the data be a little old? | No                                                  | Yes, a few seconds is fine                     |
+| If a server dies mid-write?   | Must never lose or double-charge                    | Retry. A rare miss is acceptable               |
+| Typical design                | Relational database, transactions, idempotency keys | Cache and async counters, eventual consistency |
+
+### When NFRs conflict
+
+You cannot maximize every NFR at once. They pull against each other, and your job is to choose.
+
+| Conflict                    | What happens                                   | Example                                                        |
+| --------------------------- | ---------------------------------------------- | -------------------------------------------------------------- |
+| Consistency vs availability | During a network failure you must pick one     | A bank refuses requests. A social feed shows slightly old data |
+| Latency vs durability       | Waiting for disk and replica writes adds time  | Synchronous replication is safer but slower                    |
+| Security vs usability       | More checks mean more friction                 | Multi-factor login protects accounts but adds steps            |
+| Cost vs availability        | Each extra nine needs more servers and regions | 99.99 percent costs far more than 99.9 percent                 |
+
+**Ask the question:** which two or three NFRs matter most for this product? Design for those first, and accept lower targets on the rest. We go deeper on this in the trade-off topic.
+
+---
+
+## Practice: sort the requirements
+
+Read each statement for a ride-sharing app. Decide if it is functional or non-functional. You get the reason right after you answer.
+
+<RequirementSorter />
+
+---
+
+## A worked example: requirements for a food delivery app
+
+Here is how to turn a vague prompt, "design a food delivery app", into clear requirements in the first five minutes of an interview.
+
+### Step 1 — Clarify the functional scope
+
+Ask who the users are: customers, restaurants, and drivers. Then choose the core features.
+
+- Customer browses restaurants and places an order
+- Restaurant accepts and prepares the order
+- Customer tracks the order live
+
+Out of scope: loyalty points, driver payroll, reviews.
+
+### Step 2 — Ask the non-functional questions
+
+- How many users, and how much traffic?
+- How fast must the key actions be?
+- How much downtime is acceptable?
+- Can data be a little old, or must it be exact?
+- Can we ever lose an order or a payment?
+- What data must be protected?
+
+### Step 3 — Put numbers on it
+
+Assume 2 million orders per day.
+
+- Average orders: 2,000,000 divided by 86,400 seconds is about 23 per second
+- Peak is roughly 5 times the average, so about 120 orders per second
+- Each order comes with about 20 menu views, so about 40 million reads per day
+- That is about 460 reads per second on average and about 2,300 at peak
+
+These are round numbers. The next topic teaches this math properly.
+
+### Step 4 — Note the constraints
+
+The company already runs on one cloud provider. Payments go through an outside provider. Launch is in six months. Each of these limits your choices.
+
+### Step 5 — Write the summary on the whiteboard
+
+```text
+Functional
+- Customer browses restaurants and places an order
+- Restaurant accepts and prepares the order
+- Customer tracks the order live
+
+Non-functional
+- Peak: about 120 orders and 2,300 reads per second
+- Order placement p99 under 500 ms
+- An order is never lost, and payment is never charged twice
+- Live tracking may be a few seconds late
+- 99.95 percent availability
+
+Out of scope: loyalty points, driver payroll, reviews
+```
+
+Every design choice that follows should point back to one line on this page.
+
+---
+
+## Another example: requirements for a URL shortener
+
+A URL shortener, like Bitly, turns a long link into a short one and sends visitors from the short link to the original page. It is a popular interview question because the features are tiny, but the non-functional requirements shape the whole design. We design the full system in the Bitly lab in Module 12. Here we only write the requirements.
+
+### 1. Clarify the functional scope
+
+| Requirement                                        | Priority     |
+| -------------------------------------------------- | ------------ |
+| A user can create a short URL from a long URL      | Core         |
+| Visiting a short URL redirects to the original URL | Core         |
+| A user can choose a custom alias                   | Nice to have |
+| A short URL can expire after a set time            | Nice to have |
+| A user can see how many times a link was clicked   | Nice to have |
+
+Out of scope: user accounts and billing, link previews, spam and malware scanning.
+
+### 2. Ask the non-functional questions
+
+| Question                                   | Assumed answer                                               | Why it matters                                 |
+| ------------------------------------------ | ------------------------------------------------------------ | ---------------------------------------------- |
+| How many new links?                        | 100 million per month                                        | Sets the write load and the storage            |
+| How many redirects?                        | 100 times more than creates                                  | The system is read-heavy                       |
+| How fast must a redirect be?               | p99 under 100 ms on the server                               | People feel a slow redirect right away         |
+| How available?                             | 99.99 percent for redirects, 99.9 percent for creating links | A broken short link breaks posts and campaigns |
+| Can a link be lost?                        | Never, links live for years                                  | Durability                                     |
+| Must a new link work right away?           | Yes                                                          | The creator tests it immediately               |
+| Can two long URLs get the same short code? | Never                                                        | Uniqueness must be strong                      |
+| Can click counts be late?                  | Yes, a few minutes is fine                                   | Allows asynchronous counting                   |
+
+### 3. Put numbers on it
+
+Use about 2.6 million seconds in a month (30 days times 86,400 seconds).
+
+| Metric                          | Calculation                                                                   | Result       |
+| ------------------------------- | ----------------------------------------------------------------------------- | ------------ |
+| New links per second, average   | 100,000,000 divided by 2,600,000                                              | about 40     |
+| New links per second, peak (5x) | 40 times 5                                                                    | about 200    |
+| Redirects per second, average   | 40 times 100                                                                  | about 4,000  |
+| Redirects per second, peak (5x) | 4,000 times 5                                                                 | about 20,000 |
+| Storage per month               | 100,000,000 links times 500 bytes                                             | about 50 GB  |
+| Storage over 5 years            | 50 GB times 60 months                                                         | about 3 TB   |
+| Short code length               | 6 billion links in 5 years. 7 base62 characters give about 3.5 trillion codes | 7 characters |
+
+These are round numbers. The next topic teaches this math in detail.
+
+### 4. Read what the NFRs tell you
+
+| Requirement                                     | What it pushes you to add                                                    |
+| ----------------------------------------------- | ---------------------------------------------------------------------------- |
+| 100 reads for every write, and p99 under 100 ms | Cache popular links in memory, and maybe redirect from the edge              |
+| 99.99 percent availability for redirects        | Replicas in several zones, and a redirect path separate from the create path |
+| Unique codes that are never lost                | A durable database with a unique key, or pre-generated code ranges           |
+| About 3 TB in 5 years with simple lookups       | A key-value store or a sharded database keyed by short code                  |
+| Click counts may be late                        | Count with a queue instead of on every redirect                              |
+
+**The big insight:** this is a read-heavy system with a tiny data model: short code in, long URL out. The redirect path must be fast and almost always up. The create path can be a bit slower. Two paths, two sets of NFRs.
+
+### 5. The whiteboard summary
+
+```text
+Functional
+- Create a short URL from a long URL
+- Redirect a short URL to the original URL
+- Nice to have: custom alias, expiry, click counts
+
+Non-functional
+- 100 million new links per month, 100 times more redirects
+- Peak: about 200 creates and 20,000 redirects per second
+- Redirect p99 under 100 ms
+- 99.99 percent availability for redirects
+- A link is never lost, and a short code is never reused
+- Click counts may be a few minutes late
+- Storage: about 3 TB over 5 years
+
+Out of scope: accounts and billing, link previews, spam scanning
+```
+
+---
+
+## Common mistakes
+
+| Mistake                                 | Why it hurts                                     | Fix                                                            |
+| --------------------------------------- | ------------------------------------------------ | -------------------------------------------------------------- |
+| Saying "it should be fast and scalable" | Nothing to design or test against                | Add numbers, percentiles, and a scope                          |
+| Listing every feature                   | No time left for the real design                 | Pick 3 to 5 core features                                      |
+| Asking no NFR questions                 | You design for the wrong scale                   | Always ask about traffic, latency, availability, and data loss |
+| Aiming for 99.999 percent by default    | Huge cost for a benefit the product may not need | Match the target to the business                               |
+| Treating NFRs as a final checklist      | They should shape the design from the start      | Decide them before drawing boxes                               |
+| Mixing up availability and reliability  | They are different goals                         | Availability is uptime. Reliability is correct behavior        |
+
+---
+
+## Try it yourself
+
+Turn a vague "fast" into a measured number. Run this in your WSL Ubuntu terminal. It sends 30 requests and prints the p50, p95, and max time:
+
+```bash
+for i in $(seq 1 30); do
+  curl -o /dev/null -s -w "%{time_total}\n" https://example.com
+done | sort -n | awk '{a[NR]=$1} END {print "p50:", a[int(NR*0.5)], "p95:", a[int(NR*0.95)], "max:", a[NR]}'
+```
+
+You should see one line. A typical result looks like this (your numbers will differ):
+
+```text
+p50: 0.142 p95: 0.231 max: 0.402
+```
+
+All numbers are in seconds. Notice that the max is much bigger than the p50. That gap is why we use percentiles.
+
+Now write it as an NFR: "The example.com page loads in under 300 ms for 95 percent of requests from my network." Does your result meet it? If not, which layer from Topic 1 would you look at first?
+
+---
+
+## Quick recap
+
+- **Functional requirements** say what the system does. They are verbs.
+- **Non-functional requirements** say how well. They are adjectives and numbers.
+- **Constraints** are fixed limits such as budget, time, and law.
+- Make every NFR measurable, with a number and a percentile.
+- NFRs drive the architecture: latency pushes caching, availability pushes replicas, scale pushes sharding.
+- NFRs conflict, so pick the two or three that matter most.
+- In an interview, clarify scope and ask the NFR questions in the first five minutes.
+
+---
+
+## Interview Questions
+
+### 1. What is the difference between functional and non-functional requirements?
+
+Functional requirements describe what the system does, such as "a user can place an order." Non-functional requirements describe how well it does it, such as "an order is placed in under 500 ms for 99 percent of requests." Features come from the first group. Architecture mostly comes from the second.
+
+### 2. Give three non-functional requirements and say how you would measure each.
+
+- **Latency:** p99 response time, in milliseconds.
+- **Availability:** percent of time the service is up each month.
+- **Durability:** no acknowledged write is lost, tested with failure drills and backup restores.
+
+### 3. How do non-functional requirements affect architecture? Give an example.
+
+They decide which building blocks you need. A strict latency target pushes you toward caching and a CDN. A high availability target pushes you toward replicas and failover. A huge traffic target pushes you toward sharding and queues. The same feature, such as "send money" and "like a post", gets a very different design because the NFRs differ.
+
+### 4. What would you ask in the first five minutes of a system design interview?
+
+- Who are the users, and what are the 3 to 5 core features?
+- How many users and how much traffic, now and in a year?
+- How fast must the main actions be?
+- How much downtime is acceptable?
+- Can data be slightly old, or must it be exact?
+- Can we ever lose data?
+- What must be secured or kept private?
+
+### 5. Two non-functional requirements conflict. How do you decide?
+
+Ask which ones matter most for this product, and design for those first. For a bank, consistency and durability beat speed. For a social feed, speed and availability beat exact counts. Then say clearly what you gave up, and why that is fine.
+
+### 6. What do the "nines" mean in availability? How much downtime is 99.9 percent?
+
+The nines are the percent of time the service is up. 99.9 percent allows about 44 minutes of downtime a month, or about 8.8 hours a year. 99.99 percent allows about 4 minutes a month. Each extra nine costs much more.
+
+### 7. What is the difference between a requirement and a constraint?
+
+A requirement is something the system should do or a quality it should have, and it can often be negotiated. A constraint is a fixed limit you cannot change, such as budget, deadline, team skills, existing technology, or a law like GDPR.
+
+### 8. Is security a functional or a non-functional requirement?
+
+It can be both. "A user can log in with a password" is functional, because it is a feature. "Personal data is encrypted at rest and in transit" is non-functional, because it is a quality of the whole system. In an interview, state both parts.
+
+### 9. Walk me through the requirements for a URL shortener.
+
+Functional: create a short URL from a long URL, and redirect the short URL to the original. Custom alias, expiry, and click counts are nice to have. Non-functional: the system is read-heavy (about 100 redirects for every new link), redirects need p99 under 100 ms and 99.99 percent availability, links are never lost, and a short code is never reused. Click counts can be a few minutes late. These numbers push you toward caching, replicas, a durable key-value store, and asynchronous counting.
+
+### 10. Is "the system should be fast" a good non-functional requirement?
+
+No. It has no number, so nobody can design for it or test it. A good version is: "search results load in under 300 ms for 99 percent of requests."
+
+### 11. Can a system meet all its functional requirements and still fail?
+
+Yes. If every feature works but the page takes 15 seconds to load, or the site is down every afternoon, users still leave. Functional requirements say the feature exists. Non-functional requirements say whether it is usable.
+
+### 12. Why do we use p99 instead of the average latency?
+
+The average hides slow requests. A few very slow requests can ruin the experience for many users while the average still looks healthy. p99 shows what the slowest 1 percent of requests feel like.
