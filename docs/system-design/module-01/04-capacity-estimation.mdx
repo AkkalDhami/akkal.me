@@ -1,0 +1,252 @@
+---
+title: Capacity Estimation & Back-of-Envelope Math
+description: Estimate QPS, storage, and bandwidth from user numbers.
+publishedAt: 2026-12-24
+---
+
+**Capacity estimation** means guessing how much traffic, storage and network a system needs. **Back-of-envelope** means doing it quickly, with round numbers, on a small piece of paper.
+
+Think of planning food for a wedding. You do not know exactly how much each guest eats. You take the number of guests, assume a plate each, and add some extra.
+
+Why it matters:
+
+- It tells you whether one server is enough or you need many.
+- It guides choices such as caching, sharding (splitting data across databases) and CDNs.
+- Interviewers want to see that your design follows from numbers.
+
+The goal is the **right size**, not the exact number. 10,000 or 12,000 requests per second lead to the same design. 100 or 10,000 do not.
+
+![Flow from daily users to QPS, storage, bandwidth and design decisions](/docs/capacity-estimation-flow.svg)
+
+## Words to know
+
+| Word             | Meaning                              |
+| ---------------- | ------------------------------------ |
+| DAU              | Daily active users                   |
+| QPS              | Queries (requests) per second        |
+| Peak QPS         | QPS at the busiest time              |
+| Read:write ratio | How many reads happen for each write |
+| Bandwidth        | Amount of data moved per second      |
+| Retention        | How long data is kept                |
+| Replica          | An extra copy of the data            |
+
+## Numbers to remember
+
+### Time
+
+A day has 86,400 seconds. Round it to **100,000**. Your QPS comes out about 14% low, which is fine because you add a peak factor and spare capacity.
+
+```text
+1 million requests per day = about 12 QPS (10 with the shortcut)
+```
+
+### Size
+
+| Unit | Bytes    | Example (rough)               |
+| ---- | -------- | ----------------------------- |
+| 1 KB | thousand | A short post with its details |
+| 1 MB | million  | A compressed photo            |
+| 1 GB | billion  | A film in standard quality    |
+| 1 TB | trillion | A laptop disk                 |
+| 1 PB | 1,000 TB | Media of a large app          |
+
+### Speed (approximate)
+
+| Operation                         | Time   |
+| --------------------------------- | ------ |
+| Read from memory                  | 100 ns |
+| Read from SSD                     | 100 µs |
+| Round trip inside one data center | 0.5 ms |
+| Disk seek (spinning disk)         | 10 ms  |
+| Round trip between continents     | 150 ms |
+
+Memory is about 1,000 times faster than SSD. This is why we cache.
+
+<Note text="Easy way: multiply users by actions, divide by 100,000 to get average QPS, then multiply by 3 for the peak. The 3 is an assumption, so say it aloud." />
+
+## The formulas
+
+```text
+Average QPS   = DAU x actions per user per day / 100,000
+Peak QPS      = average QPS x peak factor (often 2 to 5)
+Storage       = writes per day x size x days kept x copies
+Bandwidth     = QPS x size of each request or response
+Servers       = peak QPS / QPS per server, plus spare capacity
+Cache memory  = hot items x size of each item
+```
+
+**Hot items** are the small share of data that gets most of the reads. A common guess is 20%.
+
+## Worked example: a social posting app
+
+### Step 1 - State the assumptions
+
+1. 10 million DAU.
+2. Each user writes 2 posts and reads 100 posts per day.
+3. A post is 1 KB of text.
+4. 10% of posts have a 500 KB photo.
+5. Keep data 5 years, with 3 copies.
+6. Peak is 3 times the average.
+
+For simple math, one post read is one request. A real app returns many posts in one request.
+
+### Step 2 - QPS
+
+```text
+Writes per day = 10 M x 2   = 20 M
+Write QPS      = 20 M / 100,000 = 200    (peak 600)
+
+Reads per day  = 10 M x 100 = 1 B
+Read QPS       = 1 B / 100,000  = 10,000 (peak 30,000)
+
+Read:write     = 50:1
+```
+
+This is **read-heavy**, so think about caching and read replicas.
+
+### Step 3 - Storage
+
+```text
+Text per day   = 20 M x 1 KB          = 20 GB
+Text, 5 years  = 20 GB x 365 x 5      = about 37 TB   (3 copies: about 110 TB)
+
+Photos per day = 2 M x 500 KB         = 1 TB
+Photos, 5 years = 1 TB x 365 x 5      = about 1.8 PB  (3 copies: about 5.5 PB)
+```
+
+Photos are about 50 times bigger than text. Put them in **object storage** (a service for large files), and keep only their links in the database.
+
+### Step 4 - Bandwidth
+
+```text
+Upload (in)      = about 1 TB per day / 100,000 = 10 MB/s
+
+Average per read = 1 KB + (10% x 500 KB)        = 51 KB
+Download (out)   = 10,000 x 51 KB               = about 500 MB/s
+Peak download    = 500 MB/s x 3                 = 1.5 GB/s = 12 Gbps
+```
+
+Network speed is given in **bits**. Multiply bytes by 8. This much download calls for a **CDN** (servers close to users that keep copies).
+
+### Step 5 - Cache
+
+```text
+Posts written per day = 20 GB of text
+Keep 3 days of posts  = about 60 GB
+```
+
+This assumes most reads are for recent posts. It fits in one large cache server, but use more than one so a failure does not send all reads to the database.
+
+### Step 6 - Servers
+
+```text
+Assume 1 app server handles 1,000 QPS
+Peak QPS     = 30,600
+Servers      = about 31
+With 30% extra = about 40
+```
+
+The 1,000 QPS figure is only an assumption. Real capacity depends on the work each request does. Measure it with a load test.
+
+## Try the numbers
+
+<CapacityCalculator />
+
+The calculator treats every read and write as one item of the same size, so it does not include the photos.
+
+## How to present it in an interview
+
+1. Ask for DAU and the main actions. If unknown, propose numbers.
+2. Say your assumptions aloud.
+3. Calculate QPS, then storage, then bandwidth.
+4. Round hard.
+5. End with what the numbers mean for the design.
+
+<Note text="Common mistake: doing lots of math and never using it. After each number, say which design choice it changes." />
+
+## Try it yourself
+
+In WSL Ubuntu, create `estimate.py`:
+
+```python title="estimate.py"
+dau, writes, reads, size_kb = 10_000_000, 2, 100, 1
+day = 86_400
+w, r = dau*writes/day, dau*reads/day
+print(f"write QPS avg {w:,.0f}, peak {w*3:,.0f}")
+print(f"read  QPS avg {r:,.0f}, peak {r*3:,.0f}")
+tb = dau*writes*size_kb*1000*365*5/1e12
+print(f"text storage 5 years: {tb:,.1f} TB, with 3 copies: {tb*3:,.1f} TB")
+```
+
+Run it:
+
+```bash
+python3 estimate.py
+```
+
+You should see:
+
+```text
+write QPS avg 231, peak 694
+read  QPS avg 11,574, peak 34,722
+text storage 5 years: 36.5 TB, with 3 copies: 109.5 TB
+```
+
+It uses the exact 86,400 seconds, so QPS is a little higher than the mental math.
+
+Now measure a real server. In the first terminal:
+
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+In a second terminal:
+
+```bash
+sudo apt update && sudo apt install -y apache2-utils
+ab -n 2000 -c 50 http://127.0.0.1:8000/
+```
+
+Find the line `Requests per second`. It is the throughput of this small server on your machine, not of a production server.
+
+## Quick recap
+
+- Use round numbers. A day is about 100,000 seconds.
+- Average QPS, then peak QPS.
+- Storage needs size, retention and copies.
+- Bandwidth is QPS times response size.
+- Every number should lead to a design choice.
+
+## Interview Questions
+
+### 1. Why do we estimate capacity?
+
+To size the system and justify design choices such as caching, sharding and CDNs.
+
+### 2. How do you get QPS from daily active users?
+
+Multiply DAU by actions per user per day, then divide by the seconds in a day (about 100,000). Multiply by a peak factor.
+
+### 3. Why design for peak QPS and not average?
+
+Traffic is uneven. A system sized for the average can fail at the busiest hour.
+
+### 4. What does a read-heavy ratio suggest?
+
+Caching, read replicas and a CDN. A write-heavy system may need sharding, queues and a write-optimized database.
+
+### 5. What is often forgotten in storage estimates?
+
+Copies, indexes (extra structures that speed up search), logs, backups and future growth.
+
+### 6. A service has 100 million DAU and each user makes 10 requests a day. What is the peak QPS?
+
+```text
+100 M x 10 = 1 B per day
+1 B / 100,000 = 10,000 average QPS
+x 3 = 30,000 peak QPS
+```
+
+### 7. How do you know how many requests one server can handle?
+
+Load test it with realistic requests and watch latency, CPU, memory and errors. Use an assumption only until you can measure.
