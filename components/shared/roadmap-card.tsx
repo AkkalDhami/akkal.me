@@ -1,5 +1,6 @@
+"use client"
+
 import Link from "next/link"
-// import { LockSimpleIcon } from "@phosphor-icons/react"
 import { IModule } from "@/data/cybersecurity"
 import { Route } from "next"
 
