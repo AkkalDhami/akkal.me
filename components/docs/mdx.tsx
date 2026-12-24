@@ -32,6 +32,7 @@ import { RequirementSorter } from "@/components/visuals/requirement-sorter"
 import { CapacityCalculator } from "@/components/visuals/capacity-calculator"
 import { ThreadsVsProcesses } from "@/components/visuals/threads-vs-processes"
 import { ThreadPool } from "@/components/visuals/thread-pool"
+import { IpcModels } from "@/components/visuals/ipc-models"
 
 type TableData = {
   headers: string[]
@@ -411,6 +412,7 @@ const components = {
   CapacityCalculator,
   ThreadsVsProcesses,
   ThreadPool,
+  IpcModels,
 }
 
 export function CustomMDX(props: MDXRemoteProps) {
