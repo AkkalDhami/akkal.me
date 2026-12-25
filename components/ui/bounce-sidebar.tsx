@@ -132,7 +132,7 @@ export function BounceSidebar({
       <span
         ref={dot}
         aria-hidden
-        className="absolute top-0 left-2 rounded-full transition-opacity duration-150"
+        className="absolute top-0 left-2 hidden rounded-full transition-opacity duration-150"
         style={{
           width: dotSize,
           height: dotSize,

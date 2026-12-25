@@ -36,4 +36,5 @@ export const MODULE_SECTIONS = [
   "writing",
   "os",
   "system-design",
+  "cybersecurity",
 ] as const
