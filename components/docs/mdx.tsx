@@ -36,7 +36,9 @@ import { IpcModels } from "@/components/visuals/ipc-models"
 import { SecurityQuiz } from "@/components/quizzes/security-quiz"
 import { SecurityControlsQuiz } from "@/components/quizzes/control-quiz"
 import { SecurityPrinciplesQuiz } from "@/components/quizzes/principles-quiz"
-import { AuthQuiz } from "../quizzes/auth-components"
+import { AuthenticationQuiz } from "@/components/quizzes/authentication-quiz"
+import { AuthRequestFlow } from "@/components/visuals/auth-request-flow"
+import { LoginSessionFlow } from "@/components/visuals/login-session-flow"
 
 type TableData = {
   headers: string[]
@@ -417,11 +419,13 @@ const components = {
   ThreadsVsProcesses,
   ThreadPool,
   IpcModels,
+  AuthRequestFlow,
+  LoginSessionFlow,
 
   SecurityQuiz,
   SecurityControlsQuiz,
   SecurityPrinciplesQuiz,
-  AuthQuiz,
+  AuthenticationQuiz,
 }
 
 export function CustomMDX(props: MDXRemoteProps) {
