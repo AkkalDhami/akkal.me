@@ -8,6 +8,6 @@ type MenuItem = {
 export const menuItems: MenuItem[] = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
-  { label: "Playbook", href: "/playbook" },
+  { label: "Writing", href: "/docs/writing" as Route },
   { label: "Templates", href: "/templates" },
 ]

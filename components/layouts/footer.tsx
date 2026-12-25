@@ -12,22 +12,15 @@ import { CurrentTime } from "@/components/shared/current-time"
 
 export const QUICK_LINKS = [
   ...menuItems,
-  {
-    label: "Writing",
-    href: "/docs/writing",
-  },
-  // {
-  //   label: "Networking",
-  //   href: "/docs/networking",
-  // },
+
   {
     label: "OS",
     href: "/docs/os",
   },
-  // {
-  //   label: "System Design",
-  //   href: "/docs/system-design",
-  // },
+  {
+    label: "Cybersecurity",
+    href: "/docs/cybersecurity",
+  },
 ]
 
 export function Footer({ className }: { className?: string }) {
