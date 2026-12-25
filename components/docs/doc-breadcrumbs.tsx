@@ -1,14 +1,6 @@
 import Link from "next/link"
 import type { Route } from "next"
 import type { DocEntry } from "@/lib/docs"
-import { sliceContent } from "@/utils/slice-content"
-
-// const sectionLabels: Record<DocSectionType, string> = {
-//   networking: "Networking",
-//   writing: "Writing",
-//   os: "OS",
-//   "system-design": "System Design",
-// }
 
 type BreadcrumbItem = {
   label: string
@@ -31,38 +23,16 @@ function formatSegment(segment: string) {
 
 export function DocBreadcrumbs({ doc }: { doc: DocEntry }) {
   const segments = doc.slug.split("/")
-  // const isWritingIndex = segments.length === 1 && doc.section === "writing"
 
-  const items: BreadcrumbItem[] = [
-    {
-      label: "Playbook",
-      href: "/playbook",
-    },
-  ]
-  const pathParts: string[] = []
-
-  segments.forEach((segment, index) => {
-    pathParts.push(segment)
-
-    // if (index === 0) {
-    //   if (segment !== "writing") {
-    //     items.push({
-    //       label: sectionLabels[doc.section],
-    //       href: getDocHref(segment),
-    //     })
-    //   } else if (isWritingIndex) {
-    //     items.push({ label: doc.metadata.title })
-    //   }
-    //   return
-    // }
-
+  const items: BreadcrumbItem[] = segments.map((segment, index) => {
     const isCurrentPage = index === segments.length - 1
-    items.push({
-      label: isCurrentPage
-        ? sliceContent(doc.metadata.title, 33)
-        : formatSegment(segment),
-      ...(!isCurrentPage ? { href: getDocHref(pathParts.join("/")) } : {}),
-    })
+
+    return {
+      label: formatSegment(segment),
+      ...(!isCurrentPage
+        ? { href: getDocHref(segments.slice(0, index + 1).join("/")) }
+        : {}),
+    }
   })
 
   return (
@@ -70,7 +40,6 @@ export function DocBreadcrumbs({ doc }: { doc: DocEntry }) {
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
         {items.map((item, index) => {
           const isCurrentPage = index === items.length - 1
-
           return (
             <li
               key={`${item.label}-${index}`}
@@ -85,12 +54,14 @@ export function DocBreadcrumbs({ doc }: { doc: DocEntry }) {
                   {item.label}
                 </Link>
               ) : (
-                <span
-                  aria-current={isCurrentPage ? "page" : undefined}
-                  className={isCurrentPage ? "text-foreground" : undefined}
-                >
-                  {item.label}
-                </span>
+                items.length > 1 && (
+                  <span
+                    aria-current={isCurrentPage ? "page" : undefined}
+                    className={isCurrentPage ? "text-foreground" : undefined}
+                  >
+                    {item.label}
+                  </span>
+                )
               )}
             </li>
           )
