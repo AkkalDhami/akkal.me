@@ -23,6 +23,20 @@ export function DocTableOfContentsDesktop() {
     const headings = Array.from(
       article.querySelectorAll<HTMLElement>("h2[id], h3[id]")
     )
+
+    const seen = new Set<string>()
+
+    headings.forEach((heading) => {
+      const base = heading.id
+      let id = base
+      let n = 1
+
+      while (seen.has(id)) id = `${base}-${n++}`
+
+      seen.add(id)
+      heading.id = id
+    })
+
     const tocItems = headings
       .map((heading) => ({
         id: heading.id,

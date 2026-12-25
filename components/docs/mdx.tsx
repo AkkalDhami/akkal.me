@@ -33,6 +33,9 @@ import { CapacityCalculator } from "@/components/visuals/capacity-calculator"
 import { ThreadsVsProcesses } from "@/components/visuals/threads-vs-processes"
 import { ThreadPool } from "@/components/visuals/thread-pool"
 import { IpcModels } from "@/components/visuals/ipc-models"
+import { SecurityQuiz } from "@/components/quizzes/security-quiz"
+import { SecurityControlsQuiz } from "@/components/quizzes/control-quiz"
+import { SecurityPrinciplesQuiz } from "@/components/quizzes/principles-quiz"
 
 type TableData = {
   headers: string[]
@@ -413,6 +416,10 @@ const components = {
   ThreadsVsProcesses,
   ThreadPool,
   IpcModels,
+
+  SecurityQuiz,
+  SecurityControlsQuiz,
+  SecurityPrinciplesQuiz,
 }
 
 export function CustomMDX(props: MDXRemoteProps) {
