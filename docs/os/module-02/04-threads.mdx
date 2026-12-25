@@ -41,6 +41,18 @@ Why does each thread need its own stack? Each thread is in a different place in 
 
 <Note text="Because threads share memory, one thread that crashes can bring down the whole process." />
 
+| Aspect            | Process                                          | Thread                                                         |
+| ----------------- | ------------------------------------------------ | -------------------------------------------------------------- |
+| Definition        | A program in execution.                          | The smallest unit of execution within a process.               |
+| Memory            | Has its own separate address space.              | Shares memory with other threads in the same process.          |
+| Creation          | Takes more time and resources.                   | Takes less time and resources.                                 |
+| Communication     | Uses IPC (Inter-Process Communication).          | Communicates through shared memory.                            |
+| Context Switching | Generally more expensive.                        | Generally less expensive.                                      |
+| Resource Sharing  | Resources are isolated between processes.        | Shares process resources, but has its own stack and registers. |
+| Failure Impact    | A crash usually does not affect other processes. | A thread crash can affect the entire process.                  |
+| Independence      | Independent execution unit.                      | Exists within a process.                                       |
+| Examples          | Chrome, VS Code, Spotify.                        | Background tasks, rendering, network handling.                 |
+
 ## Why use threads?
 
 | Benefit              | Example                                                                        |
@@ -56,7 +68,7 @@ A web server is a classic case. One thread accepts connections, and a thread (or
 
 These two words are mixed up often, and interviewers love them.
 
-|                       | Concurrency                                         | Parallelism                                 |
+| Aspect                | Concurrency                                         | Parallelism                                 |
 | --------------------- | --------------------------------------------------- | ------------------------------------------- |
 | Meaning               | Many tasks **make progress** during the same period | Many tasks run **at the exact same moment** |
 | Needs multiple cores? | No. One core can switch between tasks.              | Yes                                         |
@@ -70,7 +82,7 @@ A multithreaded program is **concurrent** on any machine, and **parallel** only 
 
 Who knows about the thread: the OS, or only the program?
 
-|                                | User-level thread                        | Kernel-level thread        |
+| Aspect                         | User-level thread                        | Kernel-level thread        |
 | ------------------------------ | ---------------------------------------- | -------------------------- |
 | Managed by                     | A thread library in user space           | The OS kernel              |
 | Does the kernel know about it? | No                                       | Yes                        |

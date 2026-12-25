@@ -21,7 +21,7 @@ Threads inside one process can simply share variables. Processes are isolated, s
 
 Every IPC method is one of these two ideas.
 
-|                 | Message passing                               | Shared memory                                                    |
+| Aspect          | Message passing                               | Shared memory                                                    |
 | --------------- | --------------------------------------------- | ---------------------------------------------------------------- |
 | How it works    | The kernel carries messages between processes | The kernel sets up one memory region that both processes can see |
 | Kernel involved | In **every** send and receive                 | Only at the **setup**                                            |
