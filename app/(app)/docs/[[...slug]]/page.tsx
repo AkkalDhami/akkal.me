@@ -141,7 +141,7 @@ export default async function DocsPage({ params }: DocsPageProps) {
                 weight="duotone"
                 className="size-4"
               />
-              {formatDate(doc.metadata.publishedAt, true)}
+              {formatDate(doc.metadata.publishedAt)}
             </SubHeading>
           )
         }
