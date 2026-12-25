@@ -30,7 +30,7 @@ export function GitHubActivitySection({
               `transition-color inline-flex items-center justify-center rounded-full border px-2 py-1 text-xs font-medium`,
               year === y
                 ? "bg-primary text-primary-foreground"
-                : "bg-muted text-muted-foreground hover:bg-muted/80"
+                : "bg-muted hover:bg-muted/80"
             )}
           >
             {y}
