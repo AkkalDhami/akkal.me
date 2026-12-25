@@ -36,6 +36,7 @@ import { IpcModels } from "@/components/visuals/ipc-models"
 import { SecurityQuiz } from "@/components/quizzes/security-quiz"
 import { SecurityControlsQuiz } from "@/components/quizzes/control-quiz"
 import { SecurityPrinciplesQuiz } from "@/components/quizzes/principles-quiz"
+import { AuthQuiz } from "../quizzes/auth-components"
 
 type TableData = {
   headers: string[]
@@ -420,6 +421,7 @@ const components = {
   SecurityQuiz,
   SecurityControlsQuiz,
   SecurityPrinciplesQuiz,
+  AuthQuiz,
 }
 
 export function CustomMDX(props: MDXRemoteProps) {

@@ -101,7 +101,7 @@ export const CYBERSECURITY_DATA: IModule[] = createModules([
         docs: "/security-controls",
         timeline: "Week 1",
         description:
-          "Preventive, detective, and corrective controls with technical, administrative, and physical examples.",
+          "Understand Preventive, detective, and corrective controls with technical, administrative, and physical examples.",
       },
       {
         slug: "authentication-and-authorization",
