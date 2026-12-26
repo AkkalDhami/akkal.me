@@ -39,6 +39,8 @@ import { SecurityPrinciplesQuiz } from "@/components/quizzes/principles-quiz"
 import { AuthenticationQuiz } from "@/components/quizzes/authentication-quiz"
 import { AuthRequestFlow } from "@/components/visuals/auth-request-flow"
 import { LoginSessionFlow } from "@/components/visuals/login-session-flow"
+import { PreemptionDemo } from "@/components/visuals/preemption-demo"
+import { SchedulingMetrics } from "@/components/visuals/scheduling-metrics"
 
 type TableData = {
   headers: string[]
@@ -421,6 +423,8 @@ const components = {
   IpcModels,
   AuthRequestFlow,
   LoginSessionFlow,
+  SchedulingMetrics,
+  PreemptionDemo,
 
   SecurityQuiz,
   SecurityControlsQuiz,
