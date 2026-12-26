@@ -6,4 +6,4 @@ allowBuilds:
   msw: false
 
 minimumReleaseAgeExclude:
-  - commitchomp@0.0.1
+  - commitchomp@0.0.1 || 0.0.2

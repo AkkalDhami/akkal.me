@@ -3,31 +3,25 @@
 import { Container } from "@/components/ui/container"
 import { CommitChomp } from "commitchomp/react"
 import "commitchomp/style.css"
-import { redirect } from "next/navigation"
-import React from "react"
 
 export default function Page() {
-  return redirect("/docs/cybersecurity")
-  const [prevScore, setPrevScore] = React.useState(0)
   return (
     <Container>
       <CommitChomp
         username="akkaldhami"
-        theme="github-dark"
+        theme={"violet"}
+        showTotal
+        year={2026}
         wrap
         controls={{
           keyboard: true,
           swipe: true,
           buttons: "touch",
         }}
-        onGameOver={({ score }) => {
-          setPrevScore(score)
-        }}
+        showMonths
+        showWeekdays
+        showBest
       />
-
-      <div className="mt-4 text-center text-sm text-muted-foreground">
-        <p>Score: {prevScore}</p>
-      </div>
     </Container>
   )
 }
