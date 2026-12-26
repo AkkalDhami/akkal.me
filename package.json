@@ -29,6 +29,7 @@
     "@vercel/analytics": "^2.0.1",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
+    "commitchomp": "file:E:/nextjs-projects/commitchomp/commitchomp-0.0.1.tgz",
     "geist": "^1.9.2",
     "kmenu": "^2.0.4",
     "motion": "^15.0.2",
