@@ -35,6 +35,9 @@ importers:
       cn:
         specifier: ^0.5.2
         version: 0.5.2
+      commitchomp:
+        specifier: file:E:/nextjs-projects/commitchomp/commitchomp-0.0.1.tgz
+        version: file:E:/nextjs-projects/commitchomp/commitchomp-0.0.1.tgz(react@19.3.1)
       geist:
         specifier: ^1.9.2
         version: 1.9.2(next@16.4.6(@babel/core@7.29.17)(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
@@ -1280,6 +1283,16 @@ packages:
   commander@14.0.3:
     resolution: {integrity: sha512-H+y0Jo/T1RZ9qPP4Eh1pkcQcLRglraJaSLoyOtHxu6AapkjWVCy2Sit1QQ4x3Dng8qDlSsZEet7g5Pq06MvTgw==}
     engines: {node: '>=20'}
+
+  commitchomp@file:E:/nextjs-projects/commitchomp/commitchomp-0.0.1.tgz:
+    resolution: {integrity: sha512-XamTAOOns/Cj5EMq8lZ2UWI4rZ6Gc6UVqCyCROGoiD/C4h0+qSDbY0P64keDzRkzn7V/F4JwUEkAPi1eQ+ndvQ==, tarball: file:E:/nextjs-projects/commitchomp/commitchomp-0.0.1.tgz}
+    version: 0.0.1
+    engines: {node: '>=18'}
+    peerDependencies:
+      react: '>=18'
+    peerDependenciesMeta:
+      react:
+        optional: true
 
   concat-map@0.0.1:
     resolution: {integrity: sha512-/Srv4dswyQNBfohGpz9o6Yb3Gz3SrUDqBH5rTuhGR7ahtlbYKnVxw2bCFMRljaA7EXHaXZ8wsHdodFvbkhKmqg==}
@@ -4504,6 +4517,10 @@ snapshots:
   commander@11.1.0: {}
 
   commander@14.0.3: {}
+
+  commitchomp@file:E:/nextjs-projects/commitchomp/commitchomp-0.0.1.tgz(react@19.3.1):
+    optionalDependencies:
+      react: 19.3.1
 
   concat-map@0.0.1: {}
 
