@@ -293,6 +293,7 @@ export function SecurityPrinciplesQuiz() {
         ) : (
           <Button
             type="button"
+            size={"sm"}
             className="col-start-3 row-start-1 min-h-11 justify-self-end sm:min-h-0"
             disabled={!answers[current]}
             onClick={() => check(current)}
