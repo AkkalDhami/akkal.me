@@ -44,6 +44,8 @@ import { SchedulingMetrics } from "@/components/visuals/scheduling-metrics"
 import { CryptoFlow } from "@/components/visuals/crypto-flow"
 import { HashDemo } from "@/components/visuals/hash-demo"
 import { CryptographyQuiz } from "@/components/quizzes/cryptography-quiz"
+import { AlgorithmCompare } from "@/components/visuals/algorithm-compare"
+import { AgingDemo } from "@/components/visuals/aging-demo"
 
 type TableData = {
   headers: string[]
@@ -430,6 +432,8 @@ const components = {
   PreemptionDemo,
   CryptoFlow,
   HashDemo,
+  AlgorithmCompare,
+  AgingDemo,
 
   SecurityQuiz,
   SecurityControlsQuiz,
