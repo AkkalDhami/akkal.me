@@ -88,17 +88,48 @@ Compare them on the same workload. Switch between the two modes and watch P2.
 
 ## Types of schedulers
 
-There are three kinds of schedulers, working at different time scales.
+A [**scheduler**](/docs/os/module-02/03-context-switching#scheduler) is an OS component that decides which processes should be admitted into memory, executed by the CPU, or temporarily removed from memory.
 
-| Scheduler   | Also called   | What it does                                                                                                                                              | How often                                               |
-| ----------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Long-term   | Job scheduler | Decides which new processes are admitted into memory and the ready queue. Controls the **degree of multiprogramming** (how many processes are in memory). | Rarely                                                  |
-| Short-term  | CPU scheduler | Picks which ready process runs next on the CPU                                                                                                            | Very often (every few milliseconds), so it must be fast |
-| Medium-term | Swapper       | Moves a process out of RAM to disk (swap out) when memory is short, and back in later                                                                     | Sometimes                                               |
+There are three types of schedulers:
+
+### 1. Long-Term Scheduler (Job Scheduler)
+
+- Selects processes from the job pool (processes waiting on secondary storage).
+- Loads selected processes into main memory (RAM) and places them in the ready queue.
+- Controls the degree of multiprogramming (number of processes in memory).
+- Executes less frequently.
+
+### 2. Short-Term Scheduler (CPU Scheduler)
+
+- Selects a process from the ready queue and allocates the CPU to it.
+- Decides which process gets CPU time next.
+- Executes very frequently, so it must be fast.
+- Works closely with the dispatcher.
+
+### 3. Medium-Term Scheduler (Swapper)
+
+- Temporarily removes processes from main memory (RAM) and moves them to secondary storage (disk).
+- Brings suspended processes back into memory when resources are available.
+- Helps manage memory and control the degree of multiprogramming.
+- Is commonly used in systems that support swapping.
+
+### Comparison of Schedulers
+
+| Scheduler   | Main Function                        | Frequency     |
+| ----------- | ------------------------------------ | ------------- |
+| Long-Term   | Job pool → Ready queue               | Less frequent |
+| Short-Term  | Ready queue → CPU                    | Very frequent |
+| Medium-Term | Swaps processes in and out of memory | Occasional    |
+
+**Remember:**
+
+- **Long-Term:** Decides which processes enter memory.
+- **Short-Term:** Decides which process gets the CPU.
+- **Medium-Term:** Decides which processes are temporarily removed from memory.
 
 When people say "the scheduler", they almost always mean the **short-term scheduler**, and that is what the next topics are about. Modern systems like Linux have almost no long-term scheduler: every new process is admitted at once.
 
-You already know the **dispatcher**: it hands the CPU to the process the scheduler chose (a context switch). The scheduler **decides**. The dispatcher **does**. The time the dispatcher takes is the **dispatch latency**.
+You already know the [**dispatcher**](/docs/os/module-02/03-context-switching#dispatcher): it hands the CPU to the process the scheduler chose (a context switch). The scheduler **decides**. The dispatcher **does**. The time taken by the dispatcher to stop one process and start another is the **dispatch latency**.
 
 ## Scheduling criteria
 
