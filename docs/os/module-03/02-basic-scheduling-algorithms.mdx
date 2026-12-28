@@ -33,8 +33,11 @@ Remember the formulas: `TAT = CT - AT` and `WT = TAT - BT`.
 
 The simplest rule: the process that arrives first gets the CPU first. The ready queue is a plain **FIFO** queue. It is **non-preemptive**: once a process starts, it runs until it finishes.
 
-```text
-| P1 (0-7) | P2 (7-11) | P3 (11-12) | P4 (12-16) |
+```
+       0        7       11  12      16
+       |--------|--------|---|-------|
+CPU    |   P1   |   P2   |P3 |  P4   |
+       |--------|--------|---|-------|
 ```
 
 | Process | CT  | TAT | WT  |
@@ -56,6 +59,13 @@ This is the **convoy effect**: short processes get stuck behind a long one, like
 ## 2. SJF (Shortest Job First)
 
 Always pick the ready process with the **smallest burst time**. This version is **non-preemptive**: a running process is never interrupted.
+
+| Process | Arrival time (AT) | Burst time (BT) | Priority |
+| ------- | ----------------- | --------------- | -------- |
+| P1      | 0                 | 7               | 3        |
+| P2      | 2                 | 4               | 1        |
+| P3      | 4                 | 1               | 4        |
+| P4      | 5                 | 4               | 2        |
 
 At time 0 only P1 has arrived, so it runs for 7 units. At time 7, P2, P3, and P4 are ready. P3 is the shortest (1), so it goes first. P2 and P4 tie (4 each), so P2 goes first because it arrived earlier.
 
@@ -92,6 +102,13 @@ next guess = a x (last real burst) + (1 - a) x (last guess)
 
 This is the **preemptive** version of SJF. Whenever a new process arrives, compare its burst time with the **remaining** time of the running process. If the new one is shorter, **preempt**: stop the running process and run the new one.
 
+| Process | Arrival time (AT) | Burst time (BT) | Priority |
+| ------- | ----------------- | --------------- | -------- |
+| P1      | 0                 | 7               | 3        |
+| P2      | 2                 | 4               | 1        |
+| P3      | 4                 | 1               | 4        |
+| P4      | 5                 | 4               | 2        |
+
 - Time 0: P1 runs.
 - Time 2: P2 arrives (4). P1 has 5 left. 4 is shorter than 5, so P2 preempts P1.
 - Time 4: P3 arrives (1). P2 has 2 left. 1 is shorter than 2, so P3 preempts P2.
@@ -119,6 +136,13 @@ Average TAT = 7.00. **Average WT = 3.00.**
 Each process has a **priority number**. The scheduler always runs the ready process with the **highest priority**. In this course, a **lower number means a higher priority**. Ties go to the earlier arrival.
 
 <Note text="Check the question before you start. Some books say a higher number means a higher priority. Others say the opposite." />
+
+| Process | Arrival time (AT) | Burst time (BT) | Priority |
+| ------- | ----------------- | --------------- | -------- |
+| P1      | 0                 | 7               | 3        |
+| P2      | 2                 | 4               | 1        |
+| P3      | 4                 | 1               | 4        |
+| P4      | 5                 | 4               | 2        |
 
 Like SJF, it comes in two versions.
 
