@@ -46,6 +46,8 @@ import { HashDemo } from "@/components/visuals/hash-demo"
 import { CryptographyQuiz } from "@/components/quizzes/cryptography-quiz"
 import { AlgorithmCompare } from "@/components/visuals/algorithm-compare"
 import { AgingDemo } from "@/components/visuals/aging-demo"
+import { ThreatsQuiz } from "@/components/quizzes/threats-quiz"
+import { AttackFlow } from "@/components/visuals/attack-flow"
 
 type TableData = {
   headers: string[]
@@ -434,7 +436,9 @@ const components = {
   HashDemo,
   AlgorithmCompare,
   AgingDemo,
+  AttackFlow,
 
+  ThreatsQuiz,
   SecurityQuiz,
   SecurityControlsQuiz,
   SecurityPrinciplesQuiz,
