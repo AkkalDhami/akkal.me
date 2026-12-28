@@ -84,7 +84,7 @@ export default function RootLayout({
         "font-sans",
         inter.variable,
         GeistSerif.variable,
-        "selection:bg-taupe-900 selection:text-taupe-50"
+        "selection:bg-primary selection:text-primary-foreground"
       )}
     >
       <body>
