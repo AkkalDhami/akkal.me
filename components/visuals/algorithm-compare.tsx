@@ -123,7 +123,7 @@ export function AlgorithmCompare() {
       </div>
 
       <p className="mb-2 text-sm font-semibold">Gantt chart</p>
-      <div className="flex h-12 overflow-hidden rounded-lg border bg-muted/30">
+      <div className="flex h-12 overflow-hidden border bg-muted/30">
         {algo.blocks.map((b, i) => (
           <div
             key={`${b.name}-${i}`}
