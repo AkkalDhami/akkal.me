@@ -48,6 +48,8 @@ import { AlgorithmCompare } from "@/components/visuals/algorithm-compare"
 import { AgingDemo } from "@/components/visuals/aging-demo"
 import { ThreatsQuiz } from "@/components/quizzes/threats-quiz"
 import { AttackFlow } from "@/components/visuals/attack-flow"
+import { RoundRobinSim } from "@/components/visuals/round-robin-sim"
+import { MlfqDemo } from "@/components/visuals/mlfq-demo"
 
 type TableData = {
   headers: string[]
@@ -437,6 +439,8 @@ const components = {
   AlgorithmCompare,
   AgingDemo,
   AttackFlow,
+  RoundRobinSim,
+  MlfqDemo,
 
   ThreatsQuiz,
   SecurityQuiz,
