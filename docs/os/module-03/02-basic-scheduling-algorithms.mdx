@@ -33,19 +33,22 @@ Remember the formulas: `TAT = CT - AT` and `WT = TAT - BT`.
 
 The simplest rule: the process that arrives first gets the CPU first. The ready queue is a plain **FIFO** queue. It is **non-preemptive**: once a process starts, it runs until it finishes.
 
-```
-       0        7       11  12      16
-       |--------|--------|---|-------|
-CPU    |   P1   |   P2   |P3 |  P4   |
-       |--------|--------|---|-------|
-```
+<GanttChart data="P1:0-7@0, P2:7-11@2, P3:11-12@4, P4:12-16@5" />
+
+{/\* ```
+0 7 11 12 16
+|--------|--------|---|-------|
+CPU | P1 | P2 |P3 | P4 |
+|--------|--------|---|-------|
+
+````
 
 | Process | CT  | TAT | WT  |
 | ------- | --- | --- | --- |
 | P1      | 7   | 7   | 0   |
 | P2      | 11  | 9   | 5   |
 | P3      | 12  | 8   | 7   |
-| P4      | 16  | 11  | 7   |
+| P4      | 16  | 11  | 7   | */}
 
 Average TAT = 8.75. **Average WT = 4.75.**
 
@@ -69,18 +72,7 @@ Always pick the ready process with the **smallest burst time**. This version is 
 
 At time 0 only P1 has arrived, so it runs for 7 units. At time 7, P2, P3, and P4 are ready. P3 is the shortest (1), so it goes first. P2 and P4 tie (4 each), so P2 goes first because it arrived earlier.
 
-```text
-| P1 (0-7) | P3 (7-8) | P2 (8-12) | P4 (12-16) |
-```
-
-| Process | CT  | TAT | WT  |
-| ------- | --- | --- | --- |
-| P1      | 7   | 7   | 0   |
-| P2      | 12  | 10  | 6   |
-| P3      | 8   | 4   | 3   |
-| P4      | 16  | 11  | 7   |
-
-Average TAT = 8.00. **Average WT = 4.00.**
+<GanttChart data="P1:0-7@0, P3:7-8@4, P2:8-12@2, P4:12-16@5" />
 
 - **Good**: SJF gives the **minimum average waiting time** among non-preemptive algorithms. Short jobs finish fast.
 - **Bad 1: you must know the burst time** before the process runs, and the OS cannot know that.
@@ -94,7 +86,7 @@ It looks at the past. A common method is **exponential averaging**:
 
 ```text
 next guess = a x (last real burst) + (1 - a) x (last guess)
-```
+````
 
 `a` is a number between 0 and 1, often 0.5. If `a` is big, the guess follows the latest burst. If it is small, the guess follows the long history. The idea is that a process that was short before will probably be short again.
 
@@ -115,9 +107,10 @@ This is the **preemptive** version of SJF. Whenever a new process arrives, compa
 - Time 5: P3 finishes. P4 arrives (4). The ready jobs have 5 (P1), 2 (P2), and 4 (P4) left. P2 is the shortest.
 - Time 7: P2 finishes. Then P4 (4), then P1 (5).
 
-```text
+{/\* ```text
 | P1 (0-2) | P2 (2-4) | P3 (4-5) | P2 (5-7) | P4 (7-11) | P1 (11-16) |
-```
+
+````
 
 | Process | CT  | TAT | WT  |
 | ------- | --- | --- | --- |
@@ -126,7 +119,9 @@ This is the **preemptive** version of SJF. Whenever a new process arrives, compa
 | P3      | 5   | 1   | 0   |
 | P4      | 11  | 6   | 2   |
 
-Average TAT = 7.00. **Average WT = 3.00.**
+Average TAT = 7.00. **Average WT = 3.00.** */}
+
+<GanttChart data="P1:0-2@0, P2:2-4@2, P3:4-5@4, P2:5-7@2, P4:7-11@5, P1:11-16@0" />
 
 - **Good**: the **lowest average waiting time** of all the algorithms here.
 - **Bad**: more context switches, it still needs burst predictions, and the longest job (P1) suffers the most and can starve.
@@ -150,7 +145,7 @@ Like SJF, it comes in two versions.
 
 ```text
 | P1 (0-7) | P2 (7-11) | P4 (11-15) | P3 (15-16) |
-```
+````
 
 | Process | CT  | TAT | WT  |
 | ------- | --- | --- | --- |
