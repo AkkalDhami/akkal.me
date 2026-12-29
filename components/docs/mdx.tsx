@@ -50,6 +50,7 @@ import { ThreatsQuiz } from "@/components/quizzes/threats-quiz"
 import { AttackFlow } from "@/components/visuals/attack-flow"
 import { RoundRobinSim } from "@/components/visuals/round-robin-sim"
 import { MlfqDemo } from "@/components/visuals/mlfq-demo"
+import { GanttChart } from "../shared/gantt-chart"
 
 type TableData = {
   headers: string[]
@@ -441,6 +442,7 @@ const components = {
   AttackFlow,
   RoundRobinSim,
   MlfqDemo,
+  GanttChart,
 
   ThreatsQuiz,
   SecurityQuiz,
