@@ -35,23 +35,6 @@ The simplest rule: the process that arrives first gets the CPU first. The ready 
 
 <GanttChart data="P1:0-7@0, P2:7-11@2, P3:11-12@4, P4:12-16@5" />
 
-{/\* ```
-0 7 11 12 16
-|--------|--------|---|-------|
-CPU | P1 | P2 |P3 | P4 |
-|--------|--------|---|-------|
-
-````
-
-| Process | CT  | TAT | WT  |
-| ------- | --- | --- | --- |
-| P1      | 7   | 7   | 0   |
-| P2      | 11  | 9   | 5   |
-| P3      | 12  | 8   | 7   |
-| P4      | 16  | 11  | 7   | */}
-
-Average TAT = 8.75. **Average WT = 4.75.**
-
 - **Good**: very simple, easy to implement, and fair in the sense of arrival order. No starvation.
 - **Bad**: the average waiting time can be long. P3 needs only 1 unit but waits 7.
 
@@ -86,7 +69,7 @@ It looks at the past. A common method is **exponential averaging**:
 
 ```text
 next guess = a x (last real burst) + (1 - a) x (last guess)
-````
+```
 
 `a` is a number between 0 and 1, often 0.5. If `a` is big, the guess follows the latest burst. If it is small, the guess follows the long history. The idea is that a process that was short before will probably be short again.
 
@@ -106,21 +89,6 @@ This is the **preemptive** version of SJF. Whenever a new process arrives, compa
 - Time 4: P3 arrives (1). P2 has 2 left. 1 is shorter than 2, so P3 preempts P2.
 - Time 5: P3 finishes. P4 arrives (4). The ready jobs have 5 (P1), 2 (P2), and 4 (P4) left. P2 is the shortest.
 - Time 7: P2 finishes. Then P4 (4), then P1 (5).
-
-{/\* ```text
-| P1 (0-2) | P2 (2-4) | P3 (4-5) | P2 (5-7) | P4 (7-11) | P1 (11-16) |
-
-````
-
-| Process | CT  | TAT | WT  |
-| ------- | --- | --- | --- |
-| P1      | 16  | 16  | 9   |
-| P2      | 7   | 5   | 1   |
-| P3      | 5   | 1   | 0   |
-| P4      | 11  | 6   | 2   |
-
-Average TAT = 7.00. **Average WT = 3.00.**
-*/}
 
 <GanttChart data="P1:0-2@0, P2:2-4@2, P3:4-5@4, P2:5-7@2, P4:7-11@5, P1:11-16@0" />
 
@@ -146,7 +114,7 @@ Like SJF, it comes in two versions.
 
 ```text
 | P1 (0-7) | P2 (7-11) | P4 (11-15) | P3 (15-16) |
-````
+```
 
 | Process | CT  | TAT | WT  |
 | ------- | --- | --- | --- |
