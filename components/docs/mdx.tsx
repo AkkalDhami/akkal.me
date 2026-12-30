@@ -53,6 +53,7 @@ import { MlfqDemo } from "@/components/visuals/mlfq-demo"
 import { GanttChart } from "@/components/shared/gantt-chart"
 import { CfsSim } from "@/components/visuals/cfs-sim"
 import { NiceShare } from "@/components/visuals/nice-share"
+import { SchedulingPractice } from "@/components/visuals/scheduling-practice"
 
 type TableData = {
   headers: string[]
@@ -447,6 +448,7 @@ const components = {
   GanttChart,
   CfsSim,
   NiceShare,
+  SchedulingPractice,
 
   ThreatsQuiz,
   SecurityQuiz,
