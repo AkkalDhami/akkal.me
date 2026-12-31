@@ -56,6 +56,9 @@ import { NiceShare } from "@/components/visuals/nice-share"
 import { SchedulingPractice } from "@/components/visuals/scheduling-practice"
 import { NetworkingBasicsQuiz } from "@/components/quizzes/networking-basics-quiz"
 import { NetworkFlow } from "@/components/visuals/network-flow"
+import { OsiQuiz } from "@/components/quizzes/osi-quiz"
+import { Encapsulation } from "@/components/visuals/encapsulation"
+import { OsiStack } from "@/components/visuals/osi-stack"
 
 type TableData = {
   headers: string[]
@@ -452,6 +455,8 @@ const components = {
   NiceShare,
   SchedulingPractice,
   NetworkFlow,
+  Encapsulation,
+  OsiStack,
 
   ThreatsQuiz,
   SecurityQuiz,
@@ -460,6 +465,7 @@ const components = {
   AuthenticationQuiz,
   CryptographyQuiz,
   NetworkingBasicsQuiz,
+  OsiQuiz,
 }
 
 export function CustomMDX(props: MDXRemoteProps) {
