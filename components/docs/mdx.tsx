@@ -54,6 +54,8 @@ import { GanttChart } from "@/components/shared/gantt-chart"
 import { CfsSim } from "@/components/visuals/cfs-sim"
 import { NiceShare } from "@/components/visuals/nice-share"
 import { SchedulingPractice } from "@/components/visuals/scheduling-practice"
+import { NetworkingBasicsQuiz } from "@/components/quizzes/networking-basics-quiz"
+import { NetworkFlow } from "@/components/visuals/network-flow"
 
 type TableData = {
   headers: string[]
@@ -449,6 +451,7 @@ const components = {
   CfsSim,
   NiceShare,
   SchedulingPractice,
+  NetworkFlow,
 
   ThreatsQuiz,
   SecurityQuiz,
@@ -456,6 +459,7 @@ const components = {
   SecurityPrinciplesQuiz,
   AuthenticationQuiz,
   CryptographyQuiz,
+  NetworkingBasicsQuiz,
 }
 
 export function CustomMDX(props: MDXRemoteProps) {
