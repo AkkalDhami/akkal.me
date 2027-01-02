@@ -59,6 +59,8 @@ import { NetworkFlow } from "@/components/visuals/network-flow"
 import { OsiQuiz } from "@/components/quizzes/osi-quiz"
 import { Encapsulation } from "@/components/visuals/encapsulation"
 import { OsiStack } from "@/components/visuals/osi-stack"
+import { LayerExplorer } from "@/components/visuals/layer-explorer"
+import { PacketJourney } from "@/components/visuals/packet-journey"
 
 type TableData = {
   headers: string[]
@@ -457,6 +459,8 @@ const components = {
   NetworkFlow,
   Encapsulation,
   OsiStack,
+  LayerExplorer,
+  PacketJourney,
 
   ThreatsQuiz,
   SecurityQuiz,
