@@ -61,6 +61,8 @@ import { Encapsulation } from "@/components/visuals/encapsulation"
 import { OsiStack } from "@/components/visuals/osi-stack"
 import { LayerExplorer } from "@/components/visuals/layer-explorer"
 import { PacketJourney } from "@/components/visuals/packet-journey"
+import { RaceStepper } from "@/components/visuals/race-stepper"
+import { RaceSimulator } from "@/components/visuals/race-simulator"
 
 type TableData = {
   headers: string[]
@@ -461,6 +463,8 @@ const components = {
   OsiStack,
   LayerExplorer,
   PacketJourney,
+  RaceStepper,
+  RaceSimulator,
 
   ThreatsQuiz,
   SecurityQuiz,
